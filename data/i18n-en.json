@@ -308,7 +308,12 @@
   "Auto": "Auto",
   "Clair": "Light",
   "Sombre": "Dark",
-  "Textes · des 100 aux 1000 mots les plus utilisés": "Texts · from the 100 to the 1,000 most used words"
+  "Textes · des 100 aux 1000 mots les plus utilisés": "Texts · from the 100 to the 1,000 most used words",
+  "La vraie langue": "Real spoken Chinese",
+  "Interjections et gros mots": "Interjections and swear words",
+  "Ce qu'on entend vraiment, et pourquoi on le dit": "What people really say, and why",
+  "Mots vulgaires (18+)": "Swear words (18+)",
+  "Afficher les gros mots dans « La vraie langue »": "Show swear words in \"Real spoken Chinese\""
  },
  "regex": [
   [
