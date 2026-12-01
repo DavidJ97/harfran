@@ -3,56 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0b1026">
+<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <title>Pandao</title>
+<link rel="stylesheet" href="lib/ionic/css/ionic.bundle.css">
+<link rel="stylesheet" href="lib/ionic/css/palettes/dark.system.css">
+<script type="module" src="lib/ionic/dist/ionic/ionic.esm.js"></script>
 <style>
-/* VOICE: calme, sérieux, encourageant · IDEA: un cahier de calligraphie en verre dépoli sous une lumière chaude
-   PICTURE: le caractère animé, grand, sur sa grille · COLOUR: nuit d'encre, rouge sceau, or · TYPE: Inter + Noto Serif SC (embarquées)
-   LAYOUT: barre du haut (série, étoiles), contenu, barre d'onglets en bas */
+/* Interface : composants Ionic (ionic-team/ionic-framework, MIT), aspect natif iOS / Android, clair ou sombre selon le téléphone.
+   Une seule couleur d'accent (rouge sceau), les couleurs des tons, et les caractères en Noto Serif SC. */
 @font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Han;src:url(fonts/han.woff2) format("woff2");font-display:block}
-:root{--t1:#ff6b7a;--t2:#4ade80;--t3:#60a5fa;--t4:#c084fc;--t5:#9ca3af;--bg1:#0b1026;--bg2:#17123a;--ink:#f4f2fb;--mute:rgba(244,242,251,.64);--glass:rgba(255,255,255,.075);--glass2:rgba(255,255,255,.14);--line:rgba(255,255,255,.16);
-  --gold:#f5b942;--gold2:#ffdb8a;--red:#ff5a6e;--ok:#4ade80;--fire:#ff8a3d;--ice:#7dd3fc;--r:22px;--han:Han,"Noto Serif SC","Songti SC",serif;
-  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+:root{--t1:#e03131;--t2:#2b8a3e;--t3:#1c7ed6;--t4:#9c36b5;--t5:#868e96;
+  --ion-color-primary:#1c1c1e;--ion-color-primary-rgb:28,28,30;--ion-color-primary-contrast:#fff;--ion-color-primary-contrast-rgb:255,255,255;--ion-color-primary-shade:#000;--ion-color-primary-tint:#3a3a3c;
+  --ion-background-color:#f2f2f7;--ion-background-color-rgb:242,242,247;--ion-toolbar-background:#f9f9f9;--ion-tab-bar-background:#f9f9f9;
+  --surface:#fff;--ink:var(--ion-text-color);--mute:rgba(var(--ion-text-color-rgb),.58);--line:rgba(var(--ion-text-color-rgb),.12);--glass:var(--surface);--glass2:rgba(var(--ion-text-color-rgb),.07);
+  --red:var(--ion-color-danger);--ok:#2b8a3e;--fire:#f76707;--ice:#1c7ed6;--r:14px;--han:Han,"Noto Serif SC","Songti SC",serif;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+@media (prefers-color-scheme:dark){:root{--t1:#ff8787;--t2:#69db7c;--t3:#74c0fc;--t4:#da77f2;--t5:#adb5bd;
+  --ion-color-primary:#f2f2f7;--ion-color-primary-rgb:242,242,247;--ion-color-primary-contrast:#000;--ion-color-primary-contrast-rgb:0,0,0;--ion-color-primary-shade:#d5d5d9;--ion-color-primary-tint:#fff;
+  --ion-background-color:#000;--ion-background-color-rgb:0,0,0;--ion-toolbar-background:#121212;--ion-tab-bar-background:#121212;--surface:#1c1c1e;--ok:#69db7c;--fire:#ff922b;--ice:#74c0fc}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{margin:0;height:100%}
-body{color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#0d1a33) fixed;overflow-x:clip;overscroll-behavior:none}
+body{color:var(--ink);font-family:var(--ion-font-family);font-size:16px;line-height:1.5}
 button{font:inherit;color:inherit}
-.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.blobs i{position:absolute;border-radius:50%;filter:blur(70px)}
-.blobs i:nth-child(1){width:420px;height:420px;background:#c81e4b;top:-120px;left:-120px;opacity:.5}
-.blobs i:nth-child(2){width:360px;height:360px;background:#d99a1e;bottom:-100px;right:-80px;opacity:.34}
-.blobs i:nth-child(3){width:300px;height:300px;background:#1f6feb;top:40%;left:55%;opacity:.3}
+
+
+
+
+
 svg.i{width:20px;height:20px;flex:none}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.22)}
+.glass{background:var(--surface);border:0;border-radius:var(--r)}
 .hidden{display:none!important}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(var(--st) + 10px) 16px 10px}
-.top h1{flex:1;margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
-.chip{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+
+ion-tab-button svg.i{width:24px;height:24px;margin-bottom:2px}ion-tab-button ion-badge{font-size:11px}
+.chip{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px;margin-left:6px;border-radius:999px;border:0;background:var(--glass2);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer}
 .chip svg{width:18px;height:18px}
 .chip.fire{color:var(--fire)}.chip.fire.off{color:var(--mute)}
-.chip.star{color:var(--gold2)}.chip.star svg{fill:var(--gold);stroke:var(--gold)}
-main{max-width:640px;margin:0 auto;padding:6px 16px calc(var(--sb) + 104px)}
-.sec{font-size:13px;font-weight:600;color:var(--mute);margin:22px 4px 10px}
-.tabs{position:fixed;left:12px;right:12px;bottom:calc(var(--sb) + 10px);z-index:6;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:24px;max-width:560px;margin:0 auto}
-.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border:0;background:none;border-radius:18px;font-size:11px;font-weight:600;color:var(--mute);cursor:pointer;position:relative}
-.tab.on{color:var(--ink);background:var(--glass2)}
-.tab .dot{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:16px;font-weight:600;font-size:16px;cursor:pointer;background:var(--glass2);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:transform .12s}
-.btn:active{transform:scale(.97)}
-.btn.primary{background:linear-gradient(145deg,var(--gold2),var(--gold));color:#2e1d00;border-color:transparent;box-shadow:0 8px 22px rgba(245,185,66,.32)}
-.btn.primary:disabled{background:var(--glass2);color:var(--mute);box-shadow:none;cursor:default}
-.btn.wide{width:100%}.btn.danger{color:var(--red)}
-.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--glass2);cursor:pointer;flex:none}
+.chip.star{color:var(--ion-color-primary)}.chip.star svg{fill:var(--ion-color-primary);stroke:var(--ion-color-primary)}
+main{max-width:640px;margin:0 auto;padding:8px 16px calc(var(--sb) + 32px)}
+.sec{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.02em;margin:26px 16px 8px}
+
+
+
+
+ion-button{margin:0;--border-radius:12px;--box-shadow:none;font-weight:600;text-transform:none;letter-spacing:0}ion-button[expand=block]{min-height:50px;font-size:16px;white-space:normal}ion-button svg.i{width:19px;height:19px;margin-right:6px}
+.pair ion-button,.pair>*{flex:1}
+
+
+
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:0;background:var(--glass2);color:var(--ink);cursor:pointer;flex:none}
 .today{padding:18px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
-.mascot{display:block;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
-.today .mascot{width:64px;height:64px;animation:bob 3s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mascot{display:block;object-fit:contain}
+.today .mascot{width:56px;height:56px}
+
 .end .mascot{width:132px;height:132px;margin:0 auto 10px}
-.bubble{position:relative;display:inline-block;padding:10px 14px;border-radius:16px;background:var(--glass2);border:1px solid var(--line);font-weight:600;margin-bottom:14px}
+.bubble{position:relative;display:inline-block;padding:10px 14px;border-radius:14px;background:var(--surface);font-weight:600;margin-bottom:14px}
 .empty{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px;margin:12px 4px}.empty img{width:56px;height:56px;flex:none}
 .ring{width:76px;height:76px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -61,35 +68,35 @@ main{max-width:640px;margin:0 auto;padding:6px 16px calc(var(--sb) + 104px)}
 .today h2{margin:0;font-size:20px;letter-spacing:-.01em;line-height:1.2}
 .today p{margin:2px 0 0;color:var(--mute);font-size:14px}
 .next{margin-top:12px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;width:100%;text-align:left}
-.next .han{width:64px;height:64px;flex:none;border-radius:18px;display:grid;place-items:center;font:500 36px var(--han);background:linear-gradient(145deg,#e3344f,#9c1636);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px rgba(200,30,75,.4)}
+.next .han{width:56px;height:56px;flex:none;border-radius:12px;display:grid;place-items:center;font:500 32px var(--han);background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)}
 .next .t{font-weight:700;font-size:17px}.next .s{color:var(--mute);font-size:14px}
-.next .go{margin-left:auto;width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2e1d00}
+.next .go{margin-left:auto;width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)}
 .unit{padding:16px;margin-bottom:12px}
 .unit.lock{opacity:.5}
 .unit-h{display:flex;align-items:center;gap:12px}
 .unit-h .han{font:500 26px var(--han);letter-spacing:.06em;flex:1}
 .unit-h .n{font-size:13px;color:var(--mute);text-align:right}
 .nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.node{height:64px;border-radius:16px;border:1px solid var(--line);background:var(--glass2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-size:12px;color:var(--mute)}
+.node{height:64px;border-radius:12px;border:0;background:var(--glass2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-size:12px;color:var(--mute)}
 .node b{font:500 20px var(--han);color:var(--ink);letter-spacing:.04em}
-.node.done{background:rgba(245,185,66,.14);border-color:rgba(245,185,66,.45)}
-.node.cur{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.25)}
+.node.done{background:rgba(var(--ion-color-primary-rgb),.12)}
+.node.cur{box-shadow:inset 0 0 0 2px var(--ion-color-primary)}
 .node:disabled{cursor:default}
 .big-card{padding:22px;text-align:center}
 .big-card .num{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .big-card p{color:var(--mute);margin:6px 0 16px}
 .known{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
-.k{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;font:500 30px var(--han);position:relative;cursor:pointer}
-.k i{position:absolute;left:8px;right:8px;bottom:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
-.k i:after{content:"";position:absolute;inset:0;width:var(--p);background:var(--gold)}
-.flame{width:96px;height:96px;margin:0 auto 6px;color:var(--fire);filter:drop-shadow(0 8px 24px rgba(255,138,61,.5))}
+.k{aspect-ratio:1;border-radius:12px;border:0;background:var(--surface);display:grid;place-items:center;font:500 30px var(--han);position:relative;cursor:pointer;color:var(--ink)}
+.k i{position:absolute;left:8px;right:8px;bottom:6px;height:3px;border-radius:2px;background:rgba(var(--ion-text-color-rgb),.12);overflow:hidden}
+.k i:after{content:"";position:absolute;inset:0;width:var(--p);background:var(--ion-color-primary)}
+.flame{width:80px;height:80px;margin:0 auto 6px;color:var(--fire)}
 .flame.off{color:var(--mute);filter:none}
 .flame svg{width:100%;height:100%}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
 .day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
-.day span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--glass)}
-.day.on span{background:var(--fire);border-color:var(--fire);color:#2a1200}
-.day.frz span{background:var(--ice);border-color:var(--ice);color:#06263a}
+.day span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ion-background-color)}
+.day.on span{background:var(--fire);color:#fff}
+.day.frz span{background:var(--ice);color:#fff}
 .day.today span{box-shadow:0 0 0 2px var(--ink)}
 .day span svg{width:16px;height:16px;stroke-width:3}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -100,89 +107,89 @@ main{max-width:640px;margin:0 auto;padding:6px 16px calc(var(--sb) + 104px)}
 .li{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--line)}
 .li:last-child{border-bottom:0}
 .li .l{flex:1}.li small{display:block;color:var(--mute);font-size:13px}
-.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.2)}
-.seg button{border:0;background:none;min-width:44px;padding:8px 10px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute)}
-.seg button.on{background:var(--glass2);color:var(--ink)}
-.sw{width:52px;height:32px;border-radius:16px;background:rgba(255,255,255,.18);border:0;position:relative;cursor:pointer;flex:none}
-.sw:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
-.sw.on{background:var(--ok)}.sw.on:after{left:23px}.sw:disabled{opacity:.4}
-select{font:inherit;color:var(--ink);background:var(--glass2);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:16px}
+.seg{display:flex;gap:2px;padding:2px;border-radius:9px;background:rgba(var(--ion-text-color-rgb),.08)}
+.seg button{flex:1;white-space:nowrap;border:0;background:none;min-width:44px;padding:6px 10px;border-radius:7px;font-weight:500;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--surface);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sw{width:51px;height:31px;border-radius:16px;background:rgba(var(--ion-text-color-rgb),.16);border:0;position:relative;cursor:pointer;flex:none}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .2s}
+.sw.on{background:#34c759}.sw.on:after{left:22px}.sw:disabled{opacity:.4}
+select{font:inherit;color:var(--ink);background:var(--glass2);border:0;border-radius:8px;padding:6px 8px;font-size:16px}
 select option{color:#111}
 .credits{font-size:13px;color:var(--mute);line-height:1.6;padding:16px}
 .credits b{color:var(--ink)}
-.session{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#0d1a33);padding:calc(var(--st) + 12px) 16px calc(var(--sb) + 16px)}
+.session{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--ion-background-color);padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 16px)}
 .s-top{display:flex;align-items:center;gap:12px;max-width:600px;width:100%;margin:0 auto}
-.pbar{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
-.pbar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s}
+.pbar{flex:1;height:8px;border-radius:4px;background:rgba(var(--ion-text-color-rgb),.1);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:4px;background:var(--ion-color-primary);transition:width .35s}
 .s-body{flex:1;overflow:auto;max-width:600px;width:100%;margin:0 auto;padding:18px 0;display:flex;flex-direction:column}
 .s-foot{max-width:600px;width:100%;margin:0 auto}
-.kind{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--gold2);margin-bottom:6px}
+.kind{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ion-color-primary);margin-bottom:6px}
 .kind svg{width:14px;height:14px}
 .prompt{font-size:22px;font-weight:700;margin:0 0 16px;letter-spacing:-.01em;line-height:1.25}
 .stage{padding:18px;text-align:center}
 #target{width:min(260px,64vw,36vh);aspect-ratio:1;margin:0 auto;border-radius:18px;border:1px solid var(--line);background:
- linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) center/100% 1px no-repeat,
- linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) center/1px 100% no-repeat,rgba(0,0,0,.18)}
+ linear-gradient(rgba(var(--ion-text-color-rgb),.12),rgba(var(--ion-text-color-rgb),.12)) center/100% 1px no-repeat,
+  linear-gradient(rgba(var(--ion-text-color-rgb),.12),rgba(var(--ion-text-color-rgb),.12)) center/1px 100% no-repeat,var(--surface)}
 #target svg{width:100%;height:100%;display:block}
-.py{font-size:28px;font-weight:700;color:var(--gold2);margin-top:12px}
+.py{font-size:26px;font-weight:600;margin-top:12px}
 .mean{font-size:20px;font-weight:500}
 .meta{font-size:13px;color:var(--mute)}
 .tools{display:flex;gap:10px;justify-content:center;margin-top:14px}
 .hero-han{font:500 120px/1.1 var(--han);text-align:center;margin:8px 0 18px}
-.listen{width:120px;height:120px;border-radius:32px;margin:6px auto 22px;display:grid;place-items:center;background:linear-gradient(145deg,#3b82f6,#1d4ed8);border:0;cursor:pointer;box-shadow:0 10px 26px rgba(59,130,246,.4)}
-.listen svg{width:52px;height:52px;color:#fff}
+.listen{width:112px;height:112px;border-radius:50%;margin:6px auto 22px;display:grid;place-items:center;background:var(--ion-color-primary);border:0;cursor:pointer}
+.listen svg{width:48px;height:48px;color:var(--ion-color-primary-contrast)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{min-height:96px;padding:10px;border-radius:20px;cursor:pointer;transition:transform .12s,border-color .2s,background .2s;font-weight:600;font-size:17px}
+.opt{min-height:96px;padding:10px;border-radius:14px;border:2px solid transparent;cursor:pointer;transition:transform .12s,border-color .2s,background .2s;font-weight:600;font-size:17px;color:var(--ink)}
 .opt.han{font:500 56px/1.2 var(--han)}
 .opt:active{transform:scale(.97)}
-.opt.sel{border-color:var(--gold);background:rgba(245,185,66,.14)}
-.opt.ok{border-color:var(--ok);background:rgba(74,222,128,.18)}
-.opt.no{border-color:var(--red);background:rgba(255,90,110,.16)}
+.opt.sel{border-color:var(--ion-color-primary);background:rgba(var(--ion-color-primary-rgb),.08)}
+.opt.ok{border-color:var(--ok);background:rgba(47,158,68,.12)}
+.opt.no{border-color:var(--red);background:rgba(var(--ion-color-danger-rgb),.1)}
 .fb{border-radius:20px;padding:14px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
-.fb.good{background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.4);color:var(--ok)}
-.fb.bad{background:rgba(255,90,110,.12);border:1px solid rgba(255,90,110,.4);color:var(--red)}
+.fb.good{background:rgba(47,158,68,.12);color:var(--ok)}
+.fb.bad{background:rgba(var(--ion-color-danger-rgb),.1);color:var(--red)}
 .fb b{display:block}.fb small{color:var(--ink);font-size:14px}
 .fb .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:currentColor;flex:none}
-.fb .ic svg{color:#0b1026;stroke-width:3}
+.fb .ic svg{color:#fff;stroke-width:3}
 .wmsg{min-height:22px;font-weight:600;font-size:15px;margin-top:10px;color:var(--mute)}
 .end{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
-.end .badge{width:96px;height:96px;margin:0 auto 16px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#2e1d00;box-shadow:0 10px 30px rgba(245,185,66,.4)}
+.end .badge{width:80px;height:80px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)}
 .end .badge svg{width:48px;height:48px}
-.end .badge.fire{background:linear-gradient(145deg,#ffb36b,var(--fire));box-shadow:0 10px 30px rgba(255,138,61,.45)}
+.end .badge.fire{background:var(--fire)}
 .end h2{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}
 .end p{margin:0 0 4px;color:var(--mute)}
 .end .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
 .end .kpis div{padding:12px}.end .kpis b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.end .kpis small{color:var(--mute);font-size:12px}
 .pop{animation:pop .5s ease}
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:rgba(5,8,20,.6)}
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.4)}
 .modal .box{width:100%;max-width:380px;padding:22px}
 .modal h3{margin:0 0 6px;font-size:20px}.modal p{margin:0 0 14px;color:var(--mute)}
 .pair{display:flex;gap:10px}
 .gate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.onb{text-align:center}.onb .seal{width:96px;height:96px;margin:10px auto 18px;border-radius:26px;display:grid;place-items:center;font:500 56px var(--han);background:linear-gradient(145deg,#e3344f,#9c1636);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 30px rgba(200,30,75,.45)}
+.onb{text-align:center}.onb .seal{width:88px;height:88px;margin:10px auto 18px;border-radius:20px;display:grid;place-items:center;font:500 52px var(--han);background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)}
 .onb h2{font-size:26px;margin:0 0 8px;letter-spacing:-.02em;line-height:1.15}.onb p{color:var(--mute);margin:0 0 20px}
 .goal{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;margin-bottom:10px;cursor:pointer;text-align:left}
 .goal b{flex:1}.goal small{color:var(--mute)}
-.goal.on{border-color:var(--gold);background:rgba(245,185,66,.12)}
+.goal.on{box-shadow:inset 0 0 0 2px var(--ion-color-primary)}
 /* évolution de l'écriture */
 .evo{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
 .evo .g{padding:12px 8px 10px;text-align:center;opacity:0;animation:rise .5s ease forwards}
 .evo .g .pic{width:72px;height:72px;margin:0 auto 6px;display:grid;place-items:center;color:var(--ink)}
 .evo .g .pic svg{width:100%;height:100%}
 .evo .g .pic.han{font:500 60px/1 var(--han)}
-.evo .g.now{border-color:rgba(245,185,66,.55);background:rgba(245,185,66,.1)}
-.evo .g.now .pic{color:var(--gold2)}
+.evo .g.now{box-shadow:inset 0 0 0 2px var(--ion-color-primary)}
+.evo .g.now .pic{color:var(--ion-color-primary)}
 .evo .g b{display:block;font-size:13px}.evo .g small{display:block;font-size:11px;color:var(--mute);line-height:1.3}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ety{padding:16px;margin-top:12px}
-.ety .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--gold2);background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.3);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.ety .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--ion-color-primary);background:rgba(var(--ion-color-primary-rgb),.1);border-radius:999px;padding:2px 10px;margin-bottom:6px}
 .ety p{margin:0;font-size:18px;font-weight:500;line-height:1.4}
 .src{font-size:11px;color:var(--mute);margin-top:10px}
 /* prononciation */
-.mic{width:128px;height:128px;border-radius:50%;margin:8px auto 6px;display:grid;place-items:center;border:0;cursor:pointer;color:#2e1d00;background:linear-gradient(145deg,var(--gold2),var(--gold));box-shadow:0 10px 30px rgba(245,185,66,.4);position:relative}
+.mic{width:120px;height:120px;border-radius:50%;margin:8px auto 6px;display:grid;place-items:center;border:0;cursor:pointer;color:var(--ion-color-primary-contrast);background:var(--ion-color-primary);position:relative}
 .mic svg{width:52px;height:52px}
-.mic.on{background:linear-gradient(145deg,#ff7a8a,var(--red));color:#fff;box-shadow:0 10px 30px rgba(255,90,110,.45)}
+.mic.on{background:var(--red)}
 .mic.on:after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--red);animation:ping 1.2s ease-out infinite}
 @keyframes ping{from{transform:scale(.9);opacity:.9}to{transform:scale(1.25);opacity:0}}
 .mic-l{text-align:center;color:var(--mute);font-size:14px;min-height:20px}
@@ -190,10 +197,10 @@ select option{color:#111}
 .say-target .hz{font:500 84px/1 var(--han)}
 .say-target .py{margin:0;font-size:34px}
 .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.checks div{padding:10px 6px;text-align:center;border-radius:16px;border:1px solid var(--line);background:var(--glass)}
+.checks div{padding:10px 6px;text-align:center;border-radius:12px;background:var(--surface)}
 .checks div b{display:block;font-size:18px}.checks div small{font-size:12px;color:var(--mute)}
-.checks .y{border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.12)}.checks .y b{color:var(--ok)}
-.checks .n{border-color:rgba(255,90,110,.5);background:rgba(255,90,110,.1)}.checks .n b{color:var(--red)}
+.checks .y{background:rgba(47,158,68,.12)}.checks .y b{color:var(--ok)}
+.checks .n{background:rgba(var(--ion-color-danger-rgb),.1)}.checks .n b{color:var(--red)}
 .tips{padding:14px 16px}
 .tips h4{margin:0 0 6px;font-size:15px}
 .tips p{margin:0 0 8px;font-size:15px;line-height:1.45}
@@ -204,17 +211,17 @@ select option{color:#111}
 /* tons, images, comptines, franc-darin */
 .t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
 .pic{display:flex;gap:6px;justify-content:center;align-items:center;margin:4px auto}
-.pic span{width:var(--ps,72px);height:var(--ps,72px);color:var(--gold2);display:block}.pic svg{width:100%;height:100%;display:block}
+.pic span{width:var(--ps,72px);height:var(--ps,72px);color:var(--ion-color-primary);display:block}.pic svg{width:100%;height:100%;display:block}
 .pic i{font-style:normal;color:var(--mute);font-weight:700}
 .picrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
-.fd{margin:12px 0 0;padding:10px 12px;border-radius:14px;background:rgba(245,185,66,.08);border:1px dashed rgba(245,185,66,.35);font-size:17px;line-height:1.5;text-align:center}
-.fd small{display:block;font-size:11px;font-weight:700;color:var(--gold2);margin-bottom:2px}
+.fd{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(var(--ion-color-primary-rgb),.06);font-size:17px;line-height:1.5;text-align:center}
+.fd small{display:block;font-size:11px;font-weight:700;color:var(--ion-color-primary);margin-bottom:2px}
 .fd .fdz{font:500 20px var(--han),serif}.fd .fdp{font-weight:600}
 .chant{padding:14px 10px}.crow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
-.chipz{min-width:54px;min-height:50px;padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s}
+.chipz{min-width:54px;min-height:50px;padding:6px 10px;border-radius:12px;border:0;background:var(--surface);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s;color:var(--ink)}
 .chipz b{font-size:19px}.chipz small{font:500 16px var(--han),serif}
-.chipz.on{background:rgba(245,185,66,.3);border-color:var(--gold);transform:scale(1.12)}
-.chipz.on.echo{background:rgba(74,222,128,.22);border-color:var(--ok)}
+.chipz.on{background:rgba(var(--ion-color-primary-rgb),.18);transform:scale(1.08)}
+.chipz.on.echo{background:rgba(47,158,68,.2)}
 .ptab{display:flex;flex-wrap:wrap;gap:6px}.ptab .chipz{min-width:46px;min-height:42px}
 .tonebtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.tonebtn b{font-size:22px}.tonebtn small{font-size:12px;color:var(--mute);font-weight:500}
 .tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -228,98 +235,103 @@ select option{color:#111}
 .lvc .h{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
 .lvc .h b{font-size:20px;letter-spacing:-.01em}.lvc .h small{color:var(--mute);font-size:12px}
 .lvc .s{font-size:13px;color:var(--mute);margin-top:2px}
-.lvc.cur{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.22)}
+.lvc.cur{box-shadow:inset 0 0 0 2px var(--ion-color-primary)}
 .ctx{padding:16px;text-align:left}
 .sent{display:flex;flex-wrap:wrap;gap:4px 2px;align-items:flex-end;justify-content:center}
 .tok{display:inline-flex;flex-direction:column;align-items:center;padding:4px 4px 2px;border-radius:10px;border:0;background:none;cursor:pointer;font:500 28px/1.25 var(--han),serif;color:var(--ink)}
 .tok small{font:500 12px/1.2 Inter,system-ui,sans-serif;color:var(--mute);min-height:14px}
 .nopy .tok small{visibility:hidden}
-.tok.hl{background:rgba(245,185,66,.18);color:var(--gold2)}
-.tok.nw{text-decoration:underline dotted rgba(103,232,249,.7);text-underline-offset:6px}
+.tok.hl{background:rgba(var(--ion-color-primary-rgb),.18);color:var(--ion-color-primary)}
+.tok.nw{text-decoration:underline dotted rgba(var(--ion-text-color-rgb),.45);text-underline-offset:6px}
 .tok.on{background:var(--glass2)}
 .tokinfo{min-height:0;margin-top:8px;font-size:15px;text-align:center}
-.tokinfo:not(:empty){padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.2)}
-.tokinfo b{font:500 22px var(--han),serif}.tokinfo .py2{color:var(--gold2);margin:0 6px}
+.tokinfo:not(:empty){padding:10px 12px;border-radius:12px;background:var(--glass2)}
+.tokinfo b{font:500 22px var(--han),serif}.tokinfo .py2{color:var(--ion-color-primary);margin:0 6px}
 .trans{margin:12px 0 0;font-size:17px;text-align:center;color:var(--ink)}
 .trans small{color:var(--mute)}
 .blurred .sent{filter:blur(9px);pointer-events:none}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:62px}
-.tile{padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);font:500 24px var(--han),serif;color:var(--ink);cursor:pointer}
+.tile{padding:10px 14px;border-radius:12px;border:0;background:var(--surface);font:500 24px var(--han),serif;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .tile.used{opacity:.25;pointer-events:none}
-.answer{min-height:74px;padding:10px;border-radius:18px;border:1px dashed rgba(255,255,255,.25);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
-.answer.ok{border:1px solid var(--ok);background:rgba(74,222,128,.1)}.answer.no{border:1px solid var(--red);background:rgba(255,90,110,.08)}
+.answer{min-height:74px;padding:10px;border-radius:14px;border:1.5px dashed var(--line);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.answer.ok{border:1.5px solid var(--ok);background:rgba(47,158,68,.08)}.answer.no{border:1.5px solid var(--red);background:rgba(var(--ion-color-danger-rgb),.06)}
 .chars{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font:500 30px var(--han),serif;margin:8px 0}
 .chars span.y{color:var(--ok)}.chars span.n{color:var(--red);text-decoration:underline}
 .sylls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
-.syl{padding:8px 12px;border-radius:14px;border:1px solid var(--line);text-align:center;min-width:72px}
+.syl{padding:8px 12px;border-radius:12px;background:var(--surface);text-align:center;min-width:72px}
 .syl b{display:block;font-size:18px}.syl small{font-size:12px;color:var(--mute)}
-.syl.y{border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.12)}.syl.n{border-color:rgba(255,90,110,.5);background:rgba(255,90,110,.1)}
+.syl.y{background:rgba(47,158,68,.12)}.syl.n{background:rgba(var(--ion-color-danger-rgb),.1)}
 .pair2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.auth{position:fixed;inset:0;z-index:40;overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 20px 28px;background:radial-gradient(120% 80% at 50% 0%,rgba(245,185,66,.12),transparent 60%),rgba(8,11,26,.92)}
+.auth{position:fixed;inset:0;z-index:40;overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 20px 28px;background:var(--ion-background-color)}
 .auth .box{width:100%;max-width:400px;padding:26px 22px}
 .auth .at{margin:0 0 4px;font-size:26px;text-align:center}.auth .as{margin:0 0 20px;text-align:center;color:var(--mute)}
 .field{display:block;margin-bottom:12px}.field>span{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px 4px}
-.inp{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:16px}
-.inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.18)}.inp.bad{border-color:var(--red)}
+.inp{width:100%;min-height:50px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--ion-background-color);color:inherit;font:inherit;font-size:17px}
+.inp:focus{outline:none;border-color:var(--ion-color-primary)}.inp.bad{border-color:var(--red)}
 .pw{position:relative}.pw .inp{padding-right:56px}.pw .eye{position:absolute;right:4px;top:4px;border:0;background:none}
 .hint{display:block;margin:-6px 0 8px 4px;color:var(--mute);font-size:12px}
 .err{color:var(--red);font-size:14px;min-height:20px;margin:2px 4px 10px}.okmsg{color:var(--ok)}
-.link{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:8px;background:none;border:0;color:var(--gold);font:inherit;font-weight:600;cursor:pointer}
+.link{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:8px;background:none;border:0;color:var(--ion-color-primary);font:inherit;font-weight:600;cursor:pointer}
 .link .i{width:18px;height:18px}
-.avatar{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#2e1d00;font-weight:700;font-size:22px}
+.avatar{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast);font-weight:600;font-size:20px}
 .acct-actions{display:grid;gap:10px;padding:14px 0 4px}
 .chartbox{padding:16px;margin-top:12px}.chartbox h3{margin:0 0 12px;font-size:15px}.chartbox .note{margin:10px 0 0}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}.heat i{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.07)}
-.heat .h1{background:rgba(245,185,66,.3)}.heat .h2{background:rgba(245,185,66,.55)}.heat .h3{background:rgba(245,185,66,.8)}.heat .h4{background:var(--gold)}.heat .hf{background:rgba(125,211,252,.5)}.heat .ht{outline:2px solid #fff;outline-offset:-1px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}.heat i{aspect-ratio:1;border-radius:3px;background:rgba(var(--ion-text-color-rgb),.07)}
+.heat .h1{background:rgba(var(--ion-color-primary-rgb),.3)}.heat .h2{background:rgba(var(--ion-color-primary-rgb),.55)}.heat .h3{background:rgba(var(--ion-color-primary-rgb),.8)}.heat .h4{background:var(--ion-color-primary)}.heat .hf{background:var(--ice)}.heat .ht{outline:2px solid var(--ink);outline-offset:-1px}
 .heat-leg{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:8px;font-size:12px;color:var(--mute)}.heat-leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
 .lvrow{display:grid;grid-template-columns:62px 1fr 74px;align-items:center;gap:10px;margin:8px 0;font-size:14px}.lvrow small{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
-.lvrow .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}.lvrow .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
-.reader{position:fixed;inset:0;z-index:25;overflow:auto;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#0d1a33);padding:calc(var(--st) + 12px) 16px calc(var(--sb) + 28px)}
+.lvrow .bar{height:8px;border-radius:4px;background:rgba(var(--ion-text-color-rgb),.08);overflow:hidden}.lvrow .bar i{display:block;height:100%;border-radius:4px;background:var(--ion-color-primary)}
+.reader{position:fixed;inset:0;z-index:25;overflow:auto;background:var(--ion-background-color);padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 28px)}
 .reader .in{max-width:620px;margin:0 auto}
-.ex{padding:14px 16px;margin-top:10px}.ex .who{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+.ex{padding:14px 16px;margin-top:10px}.ex .who{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
 .ln{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:6px 0;cursor:pointer;border-radius:12px}
-.ln.me{margin-top:2px}.ln.on{background:rgba(245,185,66,.12);box-shadow:0 0 0 6px rgba(245,185,66,.12)}
-.ln .zh{font-family:'Noto Serif SC',serif;font-size:24px;line-height:1.35}.ln .pyl{font-size:15px;margin-bottom:2px}.ln .fdl{color:var(--gold);font-size:15px;margin-top:4px}.ln .frl{color:var(--mute);font-size:15px;margin-top:2px}
+.ln.me{margin-top:2px}.ln.on{background:rgba(var(--ion-color-primary-rgb),.12);box-shadow:0 0 0 6px rgba(var(--ion-color-primary-rgb),.12)}
+.ln .zh{font-family:'Noto Serif SC',serif;font-size:24px;line-height:1.35}.ln .pyl{font-size:15px;margin-bottom:2px}.ln .fdl{color:var(--ion-color-primary);font-size:15px;margin-top:4px}.ln .frl{color:var(--mute);font-size:15px;margin-top:2px}
 .m1 .pyl{display:none}.m2 .pyl,.m2 .zh{display:none}.m3 .pyl,.m3 .zh,.m3 .fdl{display:none}.m3 .frl{color:inherit;font-size:17px}
 .rd-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.rd-top .sp{flex:1;color:var(--mute);font-size:14px;text-align:center}
-.rd-era{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.rd-era{color:var(--ion-color-primary);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
 .reader h2{font-size:28px;line-height:1.15;margin:6px 0 18px}
 .q4{display:grid;gap:10px}@media (min-width:560px){.q4{grid-template-columns:1fr 1fr}}
-.q4 .glass{padding:14px 16px}.q4 b{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);margin-bottom:6px}.q4 b .i{width:18px;height:18px}.q4 p{margin:0;line-height:1.5}
+.q4 .glass{padding:14px 16px}.q4 b{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ion-color-primary);margin-bottom:6px}.q4 b .i{width:18px;height:18px}.q4 p{margin:0;line-height:1.5}
 .wit{padding:14px 16px;margin-top:10px}
 .wit-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.wit-h .hz{font-family:'Noto Serif SC',serif;font-size:40px;line-height:1;background:none;border:0;cursor:pointer;padding:0}
 .wit-h p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
 .strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.strip figure{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.05)}
-.strip svg{width:38px;height:38px;color:#f3e9d2}.strip .mod{font-family:'Noto Serif SC',serif;font-size:32px;line-height:38px;height:38px}#reader .fd{display:none}
+.strip figure{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;background:rgba(var(--ion-text-color-rgb),.05)}
+.strip svg{width:38px;height:38px;color:var(--ion-text-color)}.strip .mod{font-family:'Noto Serif SC',serif;font-size:32px;line-height:38px;height:38px}#reader .fd{display:none}
 .strip figcaption{font-size:10px;color:var(--mute);white-space:nowrap}.strip .arr{flex:0 0 auto;align-self:center;color:var(--mute);background:none;padding:0}
-.cmp{padding:14px 16px;margin-top:10px}.cmp b{display:block;color:var(--gold);font-size:14px;margin-bottom:4px}.cmp p{margin:0;line-height:1.5}
-.endq{margin:14px 0 0;padding:14px 16px;border-left:3px solid var(--gold);font-size:17px;line-height:1.45}
+.cmp{padding:14px 16px;margin-top:10px}.cmp b{display:block;color:var(--ion-color-primary);font-size:14px;margin-bottom:4px}.cmp p{margin:0;line-height:1.5}
+.endq{margin:14px 0 0;padding:14px 16px;border-left:3px solid var(--ion-color-primary);font-size:17px;line-height:1.45}
 .filrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
-.filrow:last-child{border-bottom:0}.filrow .n{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(255,255,255,.08)}
-.filrow.done .n{background:var(--ok);color:#06240f}.filrow .t{flex:1}.filrow .t small{display:block;color:var(--mute);font-size:12px}
+.filrow:last-child{border-bottom:0}.filrow .n{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(var(--ion-text-color-rgb),.08)}
+.rows{margin:0 -16px -16px;border-top:1px solid var(--line)}.filrow>small{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}.filrow>svg.i{color:var(--mute);width:18px;height:18px}.filrow .n svg{width:18px;height:18px;color:var(--ion-color-primary)}
+.filrow.done .n{background:var(--ok);color:#fff}.filrow .t{flex:1}.filrow .t small{display:block;color:var(--mute);font-size:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="blobs"><i></i><i></i><i></i></div>
-
-<div class="top">
-  <h1 id="title">Apprendre</h1>
-  <button class="chip fire" id="chipStreak" aria-label="Série"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /> </svg><span id="streakN">0</span></button>
-  <span class="chip star" aria-label="Mots et clés appris"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg><span id="starsN">0</span></span>
-</div>
-
+<ion-app>
+<div class="ion-page">
+<ion-header>
+  <ion-toolbar>
+    <ion-title id="title">Apprendre</ion-title>
+    <ion-buttons slot="end">
+      <button class="chip fire" id="chipStreak" aria-label="Série"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /> </svg><span id="streakN">0</span></button>
+      <span class="chip star" aria-label="Mots et clés appris"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg><span id="starsN">0</span></span>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content id="content">
 <main>
   <section id="v-learn">
     <div class="glass today">
-      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" stroke="#f5b942" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg><b id="ringTxt">0/20</b></div>
+      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" style="stroke:rgba(var(--ion-text-color-rgb),.12)" stroke-width="4"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" style="stroke:var(--ion-color-primary)" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg><b id="ringTxt">0/20</b></div>
       <div><h2 id="todayT">Objectif du jour</h2><p id="todayP"></p></div>
       <img class="mascot" src="img/panda.svg" alt="">
     </div>
     <button class="glass next" id="nextBtn"><div class="han" id="nextHan">一</div><div><div class="t" id="nextT"></div><div class="s" id="nextS"></div></div><span class="go"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></span></button>
     <div class="sec">Mon histoire · à réciter chaque jour</div>
-    <button class="glass essc" id="storyBtn"><img class="mascot" src="img/panda.svg" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Ta conversation, comme une chanson</div><div class="s" id="storyP"></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2e1d00"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></span></button>
+    <button class="glass essc" id="storyBtn"><img class="mascot" src="img/panda.svg" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Ta conversation, comme une chanson</div><div class="s" id="storyP"></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></span></button>
     <div class="sec">1 · Sons et tons</div>
     <div class="tiles3" id="sonsGrid">
       <button class="glass tile3" data-s="tons"><div class="big"><span class="t1">ā</span><span class="t2">á</span><span class="t3">ǎ</span><span class="t4">à</span></div><b>Les 4 tons</b><small>Comptine + exercice</small></button>
@@ -331,7 +343,7 @@ select option{color:#111}
     </div>
     <p class="note" id="sonsP"></p>
     <div class="sec">2 · Phrases essentielles</div>
-    <button class="glass essc" id="essBtn"><img class="mascot" src="img/panda.svg" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Les phrases qui reviennent tout le temps</div><div class="s" id="essP"></div><div class="prog"><i id="essBar" style="width:0"></i></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2e1d00"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></span></button>
+    <button class="glass essc" id="essBtn"><img class="mascot" src="img/panda.svg" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Les phrases qui reviennent tout le temps</div><div class="s" id="essP"></div><div class="prog"><i id="essBar" style="width:0"></i></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></span></button>
     <div class="sec">3 · Mots cadeaux</div>
     <div class="pair2" id="giftGrid">
       <button class="glass tile3" data-g="emprunts"><div class="big">咖啡</div><b>Mots venus d'ailleurs</b><small>kāfēi = café · <span id="giftE"></span></small></button>
@@ -351,7 +363,7 @@ select option{color:#111}
       <h2 style="margin:0 0 4px;font-size:22px">Écouter et lire</h2>
       <p id="lsP">Des phrases choisies pour toi : tu connais déjà presque tous les mots.</p>
       <div class="seg" id="lsMode" style="justify-content:center;margin:0 auto 14px;width:max-content"><button data-m="text">Texte visible</button><button data-m="audio">Écoute d'abord</button></div>
-      <button class="btn primary wide" id="lsBtn"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg> Commencer une écoute (10 phrases)</button>
+      <ion-button expand="block" id="lsBtn"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg> Commencer une écoute (10 phrases)</ion-button>
     </div>
     <div class="stats">
       <div class="glass stat"><b><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /> </svg><span id="lsDone">0</span></b><small>Phrases écoutées</small></div>
@@ -364,19 +376,19 @@ select option{color:#111}
     <div class="glass big-card">
       <div class="num" id="dueN">0</div>
       <p id="dueP"></p>
-      <button class="btn primary wide" id="reviewBtn"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg> Commencer la révision</button>
+      <ion-button expand="block" id="reviewBtn"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg> Commencer la révision</ion-button>
     </div>
     <div class="sec">Les essentiels · ce qu'on entend le plus</div>
     <div class="glass list" style="padding:16px">
-      <div style="display:flex;align-items:baseline;gap:10px"><b id="covN" style="font-size:40px;line-height:1;color:var(--gold);white-space:nowrap">0 %</b><span class="note" style="margin:0" id="covP"></span></div>
+      <div style="display:flex;align-items:baseline;gap:10px"><b id="covN" style="font-size:40px;line-height:1;color:var(--ion-color-primary);white-space:nowrap;flex:none">0 %</b><span class="note" style="margin:0" id="covP"></span></div>
       <div class="lvrow" style="grid-template-columns:1fr"><div class="bar"><i id="covBar" style="width:0"></i></div></div>
-      <div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><b id="covH" style="font-size:28px;line-height:1;color:var(--gold);white-space:nowrap">0 %</b><span class="note" style="margin:0" id="covHP"></span></div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><b id="covH" style="font-size:28px;line-height:1;color:var(--ion-color-primary);white-space:nowrap;flex:none">0 %</b><span class="note" style="margin:0" id="covHP"></span></div>
       <div class="lvrow" style="grid-template-columns:1fr"><div class="bar"><i id="covHBar" style="width:0"></i></div></div>
       <p class="note" style="margin:4px 0 12px">Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Les 600 caractères de base du HSK font près de 80 % des caractères. Chaque carte revient jusqu'à ce que tu la saches.</p>
-      <div style="display:grid;gap:10px">
-        <button class="btn primary wide" id="topW"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg> Mots les plus utilisés · <span id="topWN">0 / 1000</span></button>
-        <button class="btn wide" id="topH"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 20h9" /> <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /> </svg> Les 600 caractères de base · <span id="topHN">0 / 600</span></button>
-        <button class="btn wide" id="topS"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg> Phrases les plus utiles · <span id="topSN">0 / 500</span></button>
+      <div class="rows">
+        <button class="filrow" id="topW"><span class="n"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg></span><span class="t">Mots les plus utilisés</span><small id="topWN">0 / 1000</small><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button>
+        <button class="filrow" id="topH"><span class="n"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 20h9" /> <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /> </svg></span><span class="t">Les 600 caractères de base</span><small id="topHN">0 / 600</small><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button>
+        <button class="filrow" id="topS"><span class="n"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg></span><span class="t">Phrases les plus utiles</span><small id="topSN">0 / 500</small><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button>
       </div>
     </div>
     <div class="sec">Tri rapide : je connais / je ne connais pas</div>
@@ -385,7 +397,7 @@ select option{color:#111}
       <div class="seg" id="triSel" style="flex-wrap:wrap"></div>
       <div class="li"><div class="l">À étudier<small>Mots marqués « je ne connais pas »</small></div><b id="todoN" style="font-size:20px">0</b></div>
       <div class="ptab" id="todoList" style="margin:6px 0 10px"></div>
-      <button class="btn primary wide" id="todoBtn"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </svg> Réviser ma liste à étudier</button>
+      <ion-button expand="block" id="todoBtn"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </svg> Réviser ma liste à étudier</ion-button>
       <div class="li"><div class="l">Mots étudiés<small>Ils reviennent dans les révisions au bon moment</small></div><b id="studN" style="font-size:20px">0</b></div>
     </div>
     <div class="sec" id="knownT">Clés apprises</div>
@@ -409,7 +421,7 @@ select option{color:#111}
     <p class="note">Fais une leçon ou une révision par jour pour garder ta série. Tous les 7 jours, tu gagnes une protection (2 au maximum) : elle sauve ta série si tu oublies un jour.</p>
     <div class="glass chartbox"><h3>Points des 14 derniers jours</h3><div style="height:180px"><canvas id="cXp"></canvas></div></div>
     <div class="glass chartbox"><h3>Activité des 18 dernières semaines</h3><div class="heat" id="heat"></div>
-      <div class="heat-leg">Moins <i style="background:rgba(255,255,255,.07)"></i><i style="background:rgba(245,185,66,.3)"></i><i style="background:rgba(245,185,66,.55)"></i><i style="background:rgba(245,185,66,.8)"></i><i style="background:var(--gold)"></i> Plus</div></div>
+      <div class="heat-leg">Moins <i style="background:rgba(var(--ion-text-color-rgb),.07)"></i><i style="background:rgba(var(--ion-color-primary-rgb),.3)"></i><i style="background:rgba(var(--ion-color-primary-rgb),.55)"></i><i style="background:rgba(var(--ion-color-primary-rgb),.8)"></i><i style="background:var(--ion-color-primary)"></i> Plus</div></div>
     <div class="glass chartbox"><h3>Mots appris par niveau HSK</h3><div id="lvBars"></div></div>
     <div class="glass chartbox"><h3>Solidité de ta mémoire</h3><div style="height:200px"><canvas id="cMem"></canvas></div><p class="note">Plus tu réussis un mot en révision, plus il revient tard. Un mot « solide » revient dans un mois ou plus.</p></div>
   </section>
@@ -445,14 +457,18 @@ select option{color:#111}
     </div>
   </section>
 </main>
-
-<nav class="glass tabs" id="tabs">
-  <button class="tab on" data-v="learn"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg>Apprendre</button>
-  <button class="tab" data-v="listen"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /> </svg>Écouter</button>
-  <button class="tab" data-v="review"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg>Réviser<span class="dot hidden" id="dueDot"></span></button>
-  <button class="tab" data-v="streak"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /> </svg>Progrès</button>
-  <button class="tab" data-v="settings"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /> </svg>Réglages</button>
-</nav>
+</ion-content>
+<ion-footer>
+<ion-tab-bar id="tabs">
+  <ion-tab-button class="tab" tab="learn" data-v="learn" selected><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg><ion-label>Apprendre</ion-label></ion-tab-button>
+  <ion-tab-button class="tab" tab="listen" data-v="listen"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /> </svg><ion-label>Écouter</ion-label></ion-tab-button>
+  <ion-tab-button class="tab" tab="review" data-v="review"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg><ion-label>Réviser</ion-label><ion-badge class="hidden" id="dueDot"></ion-badge></ion-tab-button>
+  <ion-tab-button class="tab" tab="streak" data-v="streak"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /> </svg><ion-label>Progrès</ion-label></ion-tab-button>
+  <ion-tab-button class="tab" tab="settings" data-v="settings"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /> </svg><ion-label>Réglages</ion-label></ion-tab-button>
+</ion-tab-bar>
+</ion-footer>
+</div>
+</ion-app>
 
 <div class="session hidden" id="session">
   <div class="s-top"><button class="icon-btn" id="sClose" aria-label="Quitter"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button><div class="pbar"><i id="sBar"></i></div></div>
@@ -558,7 +574,7 @@ function speak(c){sayW(c)}
 let view='learn';
 const TITLES={learn:'Apprendre',listen:'Écouter et lire',review:'Réviser',streak:'Mon progrès',settings:'Réglages'};
 function go(v){view=v;['learn','listen','review','streak','settings'].forEach(k=>$('v-'+k).classList.toggle('hidden',k!==v));
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$('title').textContent=TITLES[v];window.scrollTo(0,0);render()}
+  document.querySelectorAll('.tab').forEach(t=>t.selected=t.dataset.v===v);$('title').textContent=TITLES[v];try{$('content').scrollToTop()}catch(e){}render()}
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){haptic();go(t.dataset.v)}};
 $('chipStreak').onclick=()=>go('streak');
 
@@ -597,7 +613,7 @@ $('reviewBtn').onclick=()=>{if(due().length+dueW().length+dueP().length)startRev
 const fmtDue=k=>{const d=ddiff(dkey(),k);return d<=0?'aujourd\'hui':d===1?'demain':'dans '+d+' jours'};
 $('known').onclick=e=>{const b=e.target.closest('.k');if(!b)return;const x=BY[b.dataset.c];speak(x.c);
   modal(`<div class="hero-han" style="font-size:96px;margin:0">${x.c}</div><h3 style="text-align:center">${esc(x.p)} · ${esc(x.f)}</h3><p style="text-align:center">${pl(x.n,'trait')} · clé n° ${x.k}. Prochaine révision ${fmtDue(S.learned[x.c].due)}.</p>
-    <div style="display:grid;gap:10px">${x.e||x.g?`<button class="btn wide" id="mStory">${IC.history} Histoire de la clé</button>`:''}${canSpeak()?`<button class="btn wide" id="mSpeak">${IC.mic} M'entraîner à prononcer</button>`:''}<button class="btn primary wide" data-close>Fermer</button></div>`,
+    <div style="display:grid;gap:10px">${x.e||x.g?`<ion-button expand="block" color="light" id="mStory">${IC.history} Histoire de la clé</ion-button>`:''}${canSpeak()?`<ion-button expand="block" color="light" id="mSpeak">${IC.mic} M'entraîner à prononcer</ion-button>`:''}<ion-button expand="block" data-close>Fermer</ion-button></div>`,
     ()=>{const a=$('mStory'),b=$('mSpeak');
       if(a)a.onclick=()=>{closeModal();mode='practice';Q=[{t:'story',x}];begin()};
       if(b)b.onclick=()=>{closeModal();mode='practice';Q=[{t:'speak',x}];begin()}})};
@@ -623,7 +639,7 @@ $('swSound').onclick=()=>{S.sound=!S.sound;save();render()};
 $('remHour').onchange=()=>{S.remHour=+$('remHour').value;save();if(S.rem)schedule()};
 $('swRem').onclick=()=>gate(async()=>{S.rem=!S.rem;save();await schedule();render()});
 $('resetBtn').onclick=()=>gate(()=>modal(`<h3>Effacer la progression ?</h3><p>La série, les clés apprises et les points seront supprimés. C'est définitif.</p>
-  <div class="pair"><button class="btn wide" data-close>Annuler</button><button class="btn wide danger" id="doReset">Effacer</button></div>`,
+  <div class="pair"><ion-button expand="block" color="light" data-close>Annuler</ion-button><ion-button expand="block" color="danger" fill="outline" id="doReset">Effacer</ion-button></div>`,
   ()=>{$('doReset').onclick=()=>{S=Object.assign(fresh(),{onboarded:true,goal:S.goal,sound:S.sound});save();closeModal();render()}}));
 async function schedule(){const N=P('LocalNotifications');if(!N)return;try{
   await N.cancel({notifications:[{id:214}]});if(!S.rem)return;
@@ -636,7 +652,7 @@ function closeModal(){$('modal').classList.add('hidden')}
 $('modal').onclick=e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()};
 function gate(fn){const a=6+(Math.random()*4|0),b=3+(Math.random()*6|0),r=a*b;
   const opts=[r,r+a,r-b].sort(()=>Math.random()-.5);
-  modal(`<h3>Demande à un parent</h3><p>Pour continuer, réponds : combien font ${a} × ${b} ?</p><div class="gate">${opts.map(v=>`<button class="btn" data-v="${v}">${v}</button>`).join('')}</div><button class="btn wide" data-close>Annuler</button>`,
+  modal(`<h3>Demande à un parent</h3><p>Pour continuer, réponds : combien font ${a} × ${b} ?</p><div class="gate">${opts.map(v=>`<ion-button color="light" data-v="${v}">${v}</ion-button>`).join('')}</div><ion-button expand="block" color="light" data-close>Annuler</ion-button>`,
     ()=>{$('modalBox').querySelector('.gate').onclick=e=>{const btn=e.target.closest('[data-v]');if(!btn)return;closeModal();if(+btn.dataset.v===r)fn()}})}
 
 /* ---------- évolution de l'écriture ---------- */
@@ -688,13 +704,13 @@ let FIN_TIP={v:'Dis « u » comme dans « lune » : lèvres en rond et langue en
 const fmtSyl=s=>(s.ini+s.fin).replace(/v/g,'ü');
 function finTip(x){const en=S.lang==='en';if(x.fin==='i'&&['z','c','s','zh','ch','sh','r'].includes(x.ini))return en?TIPS_EN.FINI:'Ici, le « i » ne se dit pas « i » : garde la langue en place après la consonne et fais juste vibrer la voix.';return FIN_TIP[x.fin]||(en?TIPS_EN.FINDEF(x.fin.replace(/v/g,'ü')):`Écoute le modèle et répète lentement la fin du son : « ${x.fin.replace(/v/g,'ü')} ».`)}
 function contour(exp,heard){const pt=p=>p.map(([a,b])=>`${10+a*180},${100-b*18}`).join(' ');
-  return `<svg class="contour" viewBox="0 0 200 110">${[1,2,3,4,5].map(l=>`<line x1="10" x2="190" y1="${100-l*18}" y2="${100-l*18}" stroke="rgba(255,255,255,.1)"/>`).join('')}
+  return `<svg class="contour" viewBox="0 0 200 110">${[1,2,3,4,5].map(l=>`<line x1="10" x2="190" y1="${100-l*18}" y2="${100-l*18}" stroke="rgba(var(--ion-text-color-rgb),.1)"/>`).join('')}
   ${heard&&heard!==exp?`<polyline points="${pt(TONE[heard][3])}" fill="none" stroke="#ff5a6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10"/>`:''}
-  <polyline points="${pt(TONE[exp][3])}" fill="none" stroke="#f5b942" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <div class="legend"><span><i style="background:#f5b942"></i>Ton attendu</span>${heard&&heard!==exp?`<span><i style="background:#ff5a6e"></i>Ton entendu</span>`:''}</div>`}
+  <polyline points="${pt(TONE[exp][3])}" fill="none" style="stroke:var(--ion-color-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="legend"><span><i style="background:var(--ion-color-primary)"></i>Ton attendu</span>${heard&&heard!==exp?`<span><i style="background:#ff5a6e"></i>Ton entendu</span>`:''}</div>`}
 function speakStep(x,B,q){let tries=0;
   const head=kind(IC.mic,'Prononciation')+`<h2 class="prompt">Dis cette clé à voix haute</h2>
-    <div class="say-target"><div class="hz">${x.c}</div><div><div class="py">${esc(x.p)}</div><button class="btn" id="spModel" style="min-height:40px;margin-top:6px">${IC.vol} Modèle</button></div></div>`;
+    <div class="say-target"><div class="hz">${x.c}</div><div><div class="py">${esc(x.p)}</div><ion-button color="light" id="spModel" style="min-height:40px;margin-top:6px">${IC.vol} Modèle</ion-button></div></div>`;
   const idle=(msg)=>{B.innerHTML=head+`<button class="mic" id="micBtn" aria-label="Parler">${IC.mic}</button><div class="mic-l" id="micL">${msg||'Touche le micro, puis parle'}</div>`;
     $('spModel').onclick=()=>speak(x.c);$('micBtn').onclick=go_};
   const go_=async()=>{const m=$('micBtn');if(m.classList.contains('on'))return;try{PLAYER.pause()}catch(e){}
@@ -712,10 +728,10 @@ function speakStep(x,B,q){let tries=0;
     B.innerHTML=head+`<div class="checks"><div class="${a.ok.ini?'y':'n'}"><b>${a.ok.ini?IC.check:IC.x}</b><small>Début</small></div><div class="${a.ok.fin?'y':'n'}"><b>${a.ok.fin?IC.check:IC.x}</b><small>Fin</small></div><div class="${a.ok.tone?'y':'n'}"><b>${a.ok.tone?IC.check:IC.x}</b><small>Ton</small></div></div>
       <div class="glass tips">${all?`<h4 style="color:var(--ok)">Parfait, on a bien entendu « ${esc(x.p)} »</h4><p>${esc(T[0])} : ${esc(T[1])}. Continue comme ça.</p>`:`<h4>On a entendu « ${esc(fmtSyl(a.h))} » au ${H[0]}</h4>${tips}`}${contour(x.tone,a.h.tone)}</div>`;
     $('spModel').onclick=()=>speak(x.c);
-    foot(`<div class="pair"><button class="btn wide" id="spAgain">${IC.mic} Réessayer</button><button class="btn primary wide" id="sNext">Continuer</button></div>`);
-    $('spAgain').onclick=()=>{foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};idle()};
+    foot(`<div class="pair"><ion-button expand="block" color="light" id="spAgain">${IC.mic} Réessayer</ion-button><ion-button expand="block" id="sNext">Continuer</ion-button></div>`);
+    $('spAgain').onclick=()=>{foot(`<ion-button expand="block" color="light" id="sNext">Passer</ion-button>`);$('sNext').onclick=()=>{qi++;step()};idle()};
     $('sNext').onclick=()=>{qi++;step()}};
-  idle();foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>speak(x.c),250)}
+  idle();foot(`<ion-button expand="block" color="light" id="sNext">Passer</ion-button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>speak(x.c),250)}
 
 /* ---------- mandarin : HSK 1-6 (mots, phrases, écoute, production) ---------- */
 let W=null,SE=null;const WL={},TIDX={},HL={};
@@ -742,10 +758,10 @@ function sentHTML(s,hl){return `<div class="sent">${s.tk.map((t,i)=>PUNCT.test(t
 function bindTokens(box,s){box.querySelector('.sent').onclick=e=>{const b=e.target.closest('.tok');if(!b)return;const t=s.tk[+b.dataset.i],w=WL[t[0]];
   box.querySelectorAll('.tok').forEach(o=>o.classList.remove('on'));b.classList.add('on');sayW(t[0]);
   const add=w&&!S.vocab[w.w]&&!isKnown(w.w);
-  box.querySelector('.tokinfo').innerHTML=`<b>${esc(t[0])}</b><span class="py2">${esc(t[1])}</span>${esc(w?meanW(w):(S.lang==='en'?t[3]:t[2]))}${w?` <small style="color:var(--mute)">· HSK ${w.lv}</small>`:''}${add?`<div style="margin-top:8px"><button class="btn" id="addW" style="min-height:40px">${IC.plus} Ajouter à mes révisions</button></div>`:''}`;
+  box.querySelector('.tokinfo').innerHTML=`<b>${esc(t[0])}</b><span class="py2">${esc(t[1])}</span>${esc(w?meanW(w):(S.lang==='en'?t[3]:t[2]))}${w?` <small style="color:var(--mute)">· HSK ${w.lv}</small>`:''}${add?`<div style="margin-top:8px"><ion-button color="light" id="addW" style="min-height:40px">${IC.plus} Ajouter à mes révisions</ion-button></div>`:''}`;
   const a=box.querySelector('#addW');if(a)a.onclick=()=>{S.vocab[w.w]={box:1,due:addDays(dkey(),1)};save();a.outerHTML='<small style="color:var(--ok)">Ajouté aux révisions</small>';b.classList.remove('nw')}}}
 function ctxBox(s,hl,opt={}){return `<div class="glass ctx${opt.blur?' blurred':''}" id="ctx">${sentHTML(s,hl)}<div class="tokinfo"></div>${opt.blur?'':fdBox(s)}
-  <div class="tools" style="flex-wrap:wrap"><button class="btn" id="sSay">${IC.vol} Phrase</button><button class="btn" id="sSlow">${IC.snail} Lent</button>${opt.blur?`<button class="btn" id="sShow">${IC.eye} Texte</button>`:''}<button class="btn" id="sTr">${IC.languages} Sens</button></div>
+  <div class="tools" style="flex-wrap:wrap"><ion-button color="light" id="sSay">${IC.vol} Phrase</ion-button><ion-button color="light" id="sSlow">${IC.snail} Lent</ion-button>${opt.blur?`<ion-button color="light" id="sShow">${IC.eye} Texte</ion-button>`:''}<ion-button color="light" id="sTr">${IC.languages} Sens</ion-button></div>
   <p class="trans hidden" id="trans">${tr(s)}</p></div>`}
 function bindCtx(s){const c=$('ctx');bindTokens(c,s);$('sSay').onclick=()=>sayS(s);$('sSlow').onclick=()=>sayS(s,.7);$('sTr').onclick=()=>$('trans').classList.toggle('hidden');
   if($('sShow'))$('sShow').onclick=()=>{c.classList.remove('blurred');$('sShow').remove()}}
@@ -755,9 +771,9 @@ function syls(t){return pinyinPro.pinyin(t.replace(/[^㐀-鿿]/g,''),{type:'arra
 const MSTEP={
   disc(q,B){const w=q.x,s=q.s;
     B.innerHTML=kind(IC.sparkles,`Nouveau mot · HSK ${w.lv}`)+`<div class="glass stage">${picSlot(w.w,80)}<div class="hero-han" style="font-size:${w.w.length>2?56:76}px;margin:0">${colorHz(w.w)}</div><div class="py">${colorPy(pyOf(w.w))}</div><div class="mean">${esc(meanW(w))}</div>
-      <div class="tools"><button class="btn" id="wSay">${IC.vol} Écouter</button></div></div>${s?`<div class="sec">En contexte</div>${ctxBox(s,w.w)}`:''}`;
+      <div class="tools"><ion-button color="light" id="wSay">${IC.vol} Écouter</ion-button></div></div>${s?`<div class="sec">En contexte</div>${ctxBox(s,w.w)}`:''}`;
     $('wSay').onclick=()=>sayW(w.w);if(s)bindCtx(s);setTimeout(()=>sayW(w.w),250);
-    foot(`<button class="btn primary wide" id="sNext">Continuer</button>`);$('sNext').onclick=()=>{qi++;step()}},
+    foot(`<ion-button expand="block" id="sNext">Continuer</ion-button>`);$('sNext').onclick=()=>{qi++;step()}},
   wmean(q,B){const w=q.x;chooseW(B,q,kind(IC.book,'Comprendre')+`<h2 class="prompt">Que veut dire ce mot ?</h2><div class="hero-han" style="font-size:72px">${colorHz(w.w)}</div>`,o=>esc(firstW(o)),false)},
   wfr(q,B){const w=q.x;chooseW(B,q,kind(IC.book,'Reconnaître')+`<h2 class="prompt">Comment dit-on « ${esc(firstW(w))} » ?</h2>${picSlot(w.w,64)}`,o=>colorHz(o.w),true)},
   wlisten(q,B){const w=q.x;chooseW(B,q,kind(IC.ear,'Écouter')+`<h2 class="prompt">Quel mot entends-tu ?</h2><button class="listen" id="lBtn" aria-label="Écouter">${IC.vol}</button>`,o=>colorHz(o.w),true);$('lBtn').onclick=()=>sayW(w.w);setTimeout(()=>sayW(w.w),250)},
@@ -765,7 +781,7 @@ const MSTEP={
     B.innerHTML=kind(IC.puzzle,'Construire la phrase')+`<h2 class="prompt">Dis en chinois : « ${S.lang==='en'?esc(s.en):s.fr?esc(s.fr):s.tk.map(t=>esc(t[2].split(',')[0])).join(' · ')} »</h2><div class="answer" id="ans"></div><div class="tiles" id="tiles">${tiles.map((o,k)=>`<button class="tile" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>`;
     const draw=()=>{$('ans').innerHTML=ans.map((k,j)=>`<button class="tile" data-j="${j}">${esc(tiles[k].t)}</button>`).join('');
       $('tiles').querySelectorAll('.tile').forEach(b=>b.classList.toggle('used',ans.includes(+b.dataset.k)));$('chk').disabled=ans.length!==tiles.length};
-    foot(`<button class="btn primary wide" id="chk" disabled>Vérifier</button>`);
+    foot(`<ion-button expand="block" id="chk" disabled>Vérifier</ion-button>`);
     $('tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.classList.contains('used'))return;haptic();ans.push(+b.dataset.k);sayW(tiles[+b.dataset.k].t);draw()};
     $('ans').onclick=e=>{const b=e.target.closest('.tile');if(!b||$('chk').dataset.done)return;ans.splice(+b.dataset.j,1);draw()};
     $('chk').onclick=()=>{$('chk').dataset.done=1;const ok=ans.map(k=>tiles[k].t).join('')===words.join('');$('ans').classList.add(ok?'ok':'no');sayS(s);
@@ -782,11 +798,11 @@ const MSTEP={
       B.innerHTML=head+`<div class="glass tips"><h4 style="color:${ok?'var(--ok)':'var(--red)'}">${Math.round(best.sc*100)} % de la phrase reconnue</h4>
         <div class="chars">${[...target].map((c,i)=>`<span class="${best.m[i]?'y':'n'}">${c}</span>`).join('')}</div>
         <p>${ok?'Très bien. Répète-la encore une fois en suivant le rythme du modèle.':`À retravailler : ${miss.slice(0,6).map(c=>`${c} (${pinyinPro.pinyin(c)})`).join(', ')}. Écoute la version lente, puis réessaie.`}</p><p style="color:var(--mute)">On a entendu : « ${esc(best.h||'—')} »</p></div>`;
-      bindCtx(s);foot(`<div class="pair"><button class="btn wide" id="spAgain">${IC.mic} Réessayer</button><button class="btn primary wide" id="sNext">Continuer</button></div>`);
-      $('spAgain').onclick=()=>{foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};idle()};$('sNext').onclick=()=>{qi++;step()}};
-    idle();foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>sayS(s),300)},
+      bindCtx(s);foot(`<div class="pair"><ion-button expand="block" color="light" id="spAgain">${IC.mic} Réessayer</ion-button><ion-button expand="block" id="sNext">Continuer</ion-button></div>`);
+      $('spAgain').onclick=()=>{foot(`<ion-button expand="block" color="light" id="sNext">Passer</ion-button>`);$('sNext').onclick=()=>{qi++;step()};idle()};$('sNext').onclick=()=>{qi++;step()}};
+    idle();foot(`<ion-button expand="block" color="light" id="sNext">Passer</ion-button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>sayS(s),300)},
   wspeak(q,B){const w=q.x,T=syls(w.w);let tries=0;
-    const head=kind(IC.mic,'Prononciation')+`<h2 class="prompt">Dis ce mot à voix haute</h2><div class="say-target"><div class="hz" style="font-size:${w.w.length>2?48:72}px">${esc(w.w)}</div><div><div class="py">${esc(w.p)}</div><button class="btn" id="spModel" style="min-height:40px;margin-top:6px">${IC.vol} Modèle</button></div></div>`;
+    const head=kind(IC.mic,'Prononciation')+`<h2 class="prompt">Dis ce mot à voix haute</h2><div class="say-target"><div class="hz" style="font-size:${w.w.length>2?48:72}px">${esc(w.w)}</div><div><div class="py">${esc(w.p)}</div><ion-button color="light" id="spModel" style="min-height:40px;margin-top:6px">${IC.vol} Modèle</ion-button></div></div>`;
     const idle=m=>{B.innerHTML=head+`<button class="mic" id="micBtn" aria-label="Parler">${IC.mic}</button><div class="mic-l" id="micL">${m||'Touche le micro, puis parle'}</div>`;$('spModel').onclick=()=>sayW(w.w);$('micBtn').onclick=go_};
     const go_=async()=>{const m=$('micBtn');if(m.classList.contains('on'))return;m.classList.add('on');$('micL').textContent='Je t\'écoute…';let res;
       try{res=await listen()}catch(e){idle(e==='refus'?'Autorise le micro dans les réglages du téléphone.':'Le micro n\'est pas disponible ici.');return}
@@ -804,20 +820,20 @@ const MSTEP={
       B.innerHTML=head+`<div class="sylls">${best.cmp.map(c=>{const g=c.ok.ini&&c.ok.fin&&c.ok.tone;return `<div class="syl ${g?'y':'n'}"><b>${fmtSyl(c.t)}${c.t.tone}</b><small>${c.h?'entendu : '+fmtSyl(c.h)+c.h.tone:'non entendu'}</small></div>`}).join('')}</div>
         <div class="glass tips">${all?`<h4 style="color:var(--ok)">Parfait, on a bien entendu « ${esc(w.p)} »</h4>`:`<h4>Presque. Voici quoi corriger :</h4>${tip}`}</div>`;
       $('spModel').onclick=()=>sayW(w.w);
-      foot(`<div class="pair"><button class="btn wide" id="spAgain">${IC.mic} Réessayer</button><button class="btn primary wide" id="sNext">Continuer</button></div>`);
-      $('spAgain').onclick=()=>{foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};idle()};$('sNext').onclick=()=>{qi++;step()}};
-    idle();foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>sayW(w.w),250)},
+      foot(`<div class="pair"><ion-button expand="block" color="light" id="spAgain">${IC.mic} Réessayer</ion-button><ion-button expand="block" id="sNext">Continuer</ion-button></div>`);
+      $('spAgain').onclick=()=>{foot(`<ion-button expand="block" color="light" id="sNext">Passer</ion-button>`);$('sNext').onclick=()=>{qi++;step()};idle()};$('sNext').onclick=()=>{qi++;step()}};
+    idle();foot(`<ion-button expand="block" color="light" id="sNext">Passer</ion-button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>sayW(w.w),250)},
   read(q,B){const s=q.s,blur=S.lmode==='audio';
     B.innerHTML=kind(IC.headphones,`Écoute · HSK ${s.lv} · ${Math.round(coverage(s)*100)} % de mots connus`)+`<h2 class="prompt">${blur?'Écoute d\'abord. Tu comprends ?':'Lis et écoute. Tu comprends ?'}</h2>`+ctxBox(s,null,{blur});
     bindCtx(s);setTimeout(()=>sayS(s),300);
-    foot(`<div class="pair"><button class="btn wide" id="rNo">Pas compris</button><button class="btn primary wide" id="rYes">Compris</button></div>`);
+    foot(`<div class="pair"><ion-button expand="block" color="light" id="rNo">Pas compris</ion-button><ion-button expand="block" id="rYes">Compris</ion-button></div>`);
     const done=ok=>{S.seen.push(s.id);if(S.seen.length>800)S.seen=S.seen.slice(-800);S.heard=(S.heard||0)+1;if(ok)firstOk++;if(!ok)$('trans').classList.remove('hidden');
-      if(!ok){foot(`<button class="btn primary wide" id="sNext">Continuer</button>`);$('sNext').onclick=()=>{qi++;step()};$('ctx').classList.remove('blurred')}else{qi++;step()}};
+      if(!ok){foot(`<ion-button expand="block" id="sNext">Continuer</ion-button>`);$('sNext').onclick=()=>{qi++;step()};$('ctx').classList.remove('blurred')}else{qi++;step()}};
     $('rNo').onclick=()=>done(false);$('rYes').onclick=()=>done(true)}
 };
 function chooseW(B,q,head,label,han){const w=q.x,opts=shuffle([w,...wdis(w,3)]);
   B.innerHTML=head+`<div class="opts">${opts.map(o=>`<button class="glass opt${han?' han':''}" data-v="${esc(o.w)}" style="${han&&o.w.length>2?'font-size:36px':''}">${label(o)}</button>`).join('')}</div>`;
-  let sel=null,locked=false;foot(`<button class="btn primary wide" id="chk" disabled>Vérifier</button>`);
+  let sel=null,locked=false;foot(`<ion-button expand="block" id="chk" disabled>Vérifier</ion-button>`);
   B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;haptic();B.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;$('chk').disabled=false};
   $('chk').onclick=()=>{if(!sel||locked)return;locked=true;const ok=sel===w.w;
     B.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');if(o.dataset.v===w.w)o.classList.add('ok');else if(o.dataset.v===sel)o.classList.add('no')});
@@ -838,7 +854,7 @@ async function startHsk(lv){await hskData();const i=S.hl[lv]||0,ws=HL[lv].slice(
 async function startListen(){await hskData();const lv=curLv(),seen=new Set(S.seen);
   let pool=SE.filter(s=>s.lv<=lv&&!seen.has(s.id)).map(s=>({s,c:coverage(s)}));
   let good=pool.filter(o=>o.c>=.9);if(good.length<10)good=pool.filter(o=>o.c>=.8);
-  if(good.length<5)return modal(`<h3>Encore quelques leçons</h3><p>Pour que l'écoute soit utile, tu dois comprendre presque tous les mots d'une phrase. Fais encore quelques leçons du HSK ${lv} : les phrases se débloquent au fur et à mesure.</p><div class="pair"><button class="btn wide" data-close>Fermer</button><button class="btn primary wide" id="goLes">Faire une leçon</button></div>`,()=>{$('goLes').onclick=()=>{closeModal();startHsk(lv)}});
+  if(good.length<5)return modal(`<h3>Encore quelques leçons</h3><p>Pour que l'écoute soit utile, tu dois comprendre presque tous les mots d'une phrase. Fais encore quelques leçons du HSK ${lv} : les phrases se débloquent au fur et à mesure.</p><div class="pair"><ion-button expand="block" color="light" data-close>Fermer</ion-button><ion-button expand="block" id="goLes">Faire une leçon</ion-button></div>`,()=>{$('goLes').onclick=()=>{closeModal();startHsk(lv)}});
   const pick=shuffle(good).sort((a,b)=>b.c-a.c).slice(0,40);
   mode='listen';Q=shuffle(pick).slice(0,10).map(o=>({t:'read',s:o.s,x:{c:'r'+o.s.id}}));if(!Q.length)return;begin()}
 async function renderHsk(){await hskData();const cl=curLv();
@@ -869,7 +885,7 @@ function applyLang(){const en=S.lang==='en';document.documentElement.lang=en?'en
   INI_TIP=en?TIPS_EN.INI:TIPS_FR.INI;FIN_TIP=en?TIPS_EN.FIN:TIPS_FR.FIN;
   ITEMS.forEach(x=>{if(x.ffr==null){x.ffr=x.f;x.efr=x.e}x.f=en?(x.fe||x.ffr):x.ffr;x.e=en?x.ee:x.efr});
   translate(document.body)}
-const EN={"Apprendre": "Learn", "Écouter": "Listen", "Réviser": "Review", "Série": "Streak", "Réglages": "Settings", "Ma série": "My streak", "Écouter et lire": "Listen & read", "Objectif du jour": "Daily goal", "Objectif atteint": "Goal reached", "Série gardée aujourd'hui": "Streak kept today", "Bravo. Tu peux continuer pour aller plus loin.": "Well done. You can keep going to go further.", "Mandarin · HSK 1 à 6": "Mandarin · HSK 1 to 6", "Fondations · les 214 clés, de 1 à 17 traits": "Foundations · the 214 radicals, from 1 to 17 strokes", "Déjà acquis": "Already known", "Terminé": "Completed", "Terminée": "Done", "À faire": "Up next", "Verrouillée": "Locked", "Parcours terminé": "Path completed", "Continue avec les révisions": "Keep going with reviews", "Des phrases choisies pour toi : tu connais déjà presque tous les mots.": "Sentences picked for you: you already know almost every word.", "Texte visible": "Show text", "Écoute d'abord": "Listen first", "Commencer une écoute (10 phrases)": "Start listening (10 sentences)", "Phrases écoutées": "Sentences heard", "Mots connus": "Words known", "La méthode : on apprend surtout en comprenant beaucoup de chinois un peu au-dessus de son niveau (entrée compréhensible), puis en s'obligeant à produire des phrases (sortie). Ici, chaque phrase contient au moins 90 % de mots que tu connais déjà. Touche un mot inconnu pour voir son sens et l'ajouter à tes révisions.": "The method: you mostly learn by understanding lots of Chinese just above your level (comprehensible input), then by pushing yourself to produce sentences (output). Every sentence here is made of words you mostly know already. Tap an unknown word to see its meaning and add it to your reviews.", "Fais encore quelques leçons : les phrases se débloquent quand tu connais au moins 80 % de leurs mots.": "Do a few more lessons: sentences unlock once you know at least 80% of their words.", "Commencer la révision": "Start review", "Clés apprises": "Radicals learned", "Fais ta première leçon pour débloquer les révisions.": "Do your first lesson to unlock reviews.", "Rien à revoir pour l'instant. Reviens demain.": "Nothing to review right now. Come back tomorrow.", "Les clés que tu apprends dans le parcours apparaîtront ici. Chaque clé revient au bon moment pour que tu ne l'oublies pas.": "Radicals you learn will appear here. Each one comes back at the right time so you don't forget it.", "Meilleure série": "Best streak", "Protections de série": "Streak freezes", "Jours d'étude": "Study days", "Points au total": "Total points", "Fais une leçon ou une révision par jour pour garder ta série. Tous les 7 jours, tu gagnes une protection (2 au maximum) : elle sauve ta série si tu oublies un jour.": "Do one lesson or review a day to keep your streak. Every 7 days you earn a streak freeze (2 max): it saves your streak if you miss a day.", "Fais une leçon pour lancer ta série.": "Do a lesson to start your streak.", "jour. Ta série a commencé.": "day. Your streak has started.", "jours d'affilée. Série gardée aujourd'hui.": "days in a row. Streak kept today.", "Apprentissage": "Learning", "Langue": "Language", "Interface et traductions": "Interface and translations", "Points à gagner chaque jour": "Points to earn each day", "Sons": "Sound", "Prononciation et effets": "Pronunciation and effects", "Rappel quotidien": "Daily reminder", "Une notification pour ne pas perdre la série": "A notification so you don't lose your streak", "Disponible dans l'application mobile": "Available in the mobile app", "Heure du rappel": "Reminder time", "Rappel": "Reminder", "Données": "Data", "Confidentialité": "Privacy", "Aucun compte, aucune publicité, aucun suivi. La progression reste sur cet appareil. Pour la prononciation, la voix est analysée par le service vocal du téléphone (Apple ou Google), sans être enregistrée.": "No account, no ads, no tracking. Your progress stays on this device. For pronunciation, your voice is processed by the phone's speech service (Apple or Google) and is not recorded.", "Effacer la progression": "Reset progress", "Réservé aux parents": "Adults only", "Effacer": "Reset", "À propos": "About", "Effacer la progression ?": "Reset progress?", "La série, les clés apprises et les points seront supprimés. C'est définitif.": "Your streak, radicals, words and points will be deleted. This cannot be undone.", "Ordre des traits : Hanzi Writer (MIT), données Make Me a Hanzi (Arphic Public License).": "Stroke order: Hanzi Writer (MIT), Make Me a Hanzi data (Arphic Public License).", "Liste des clés et traductions : chinese-radicals, Nicolas Jaussaud.": "Radical list and translations: chinese-radicals, Nicolas Jaussaud.", "Enregistrements audio : mp3-chinese-pinyin-sound (domaine public).": "Syllable recordings: mp3-chinese-pinyin-sound (public domain).", "Vocabulaire HSK : complete-hsk-vocabulary (MIT). Dictionnaire français : CFDICT, Chine-Informations.com (CC BY-SA 3.0). Phrases graduées : hsk-sentences-audio (CC BY-SA 4.0), traductions françaises HSK 1-3 réalisées pour l'app (CC BY-SA 4.0).": "HSK vocabulary: complete-hsk-vocabulary (MIT). French dictionary: CFDICT, Chine-Informations.com (CC BY-SA 3.0). Graded sentences: hsk-sentences-audio (CC BY-SA 4.0), French translations of HSK 1-3 made for the app (CC BY-SA 4.0).", "Formes anciennes : hanzi-glyphs-svg (CC0 ; os oraculaires : Li & Bian, CC BY 4.0). Origines : Make Me a Hanzi. Pinyin : pinyin-pro (MIT).": "Ancient forms: hanzi-glyphs-svg (CC0; oracle bone: Li & Bian, CC BY 4.0). Origins: Make Me a Hanzi. Pinyin: pinyin-pro (MIT).", "Polices : Inter et Noto Serif SC (SIL Open Font License). Icônes : Lucide (ISC). Mascotte Bao : Fluent Emoji de Microsoft (MIT).": "Fonts: Inter and Noto Serif SC (SIL Open Font License). Icons: Lucide (ISC). Bao the mascot: Microsoft Fluent Emoji (MIT).", "Enregistrements : phrases hsk-sentences-audio (CC BY-SA 4.0) ; mots audio-cmn, voix de Yue Tan, Shtooka (CC BY-SA).": "Recordings: sentences from hsk-sentences-audio (CC BY-SA 4.0); words from audio-cmn, voice of Yue Tan, Shtooka (CC BY-SA).", "Formes anciennes : hanzi-glyphs-svg (os oraculaires : Li & Bian, CC BY 4.0 ; autres : CC0). Origine : Make Me a Hanzi.": "Ancient forms: hanzi-glyphs-svg (oracle bone: Li & Bian, CC BY 4.0; others: CC0). Origin: Make Me a Hanzi.", "· version 2.0": "· version 2.0", "Apprends le mandarin avec Pandao": "Learn Mandarin with Pandao", "Nǐ hǎo ! Moi, c'est Bao.": "Nǐ hǎo! I'm Bao.", "Du HSK 1 au HSK 6 : écouter beaucoup, comprendre, puis parler et écrire. Avec en bonus les 214 clés des caractères.": "From HSK 1 to HSK 6: listen a lot, understand, then speak and write. Plus the 214 radicals behind every character.", "Ton niveau": "Your level", "Je débute": "I'm a beginner", "J'ai le niveau HSK 1": "I have HSK 1", "J'ai le niveau HSK 2": "I have HSK 2", "J'ai le niveau HSK 3": "I have HSK 3", "J'ai le niveau HSK 4 ou plus": "I have HSK 4 or more", "Combien de temps par jour ?": "How much time per day?", "Tranquille": "Casual", "Régulier": "Regular", "Sérieux": "Serious", "Commencer la première leçon": "Start the first lesson", "Langue de l'app": "App language", "Continuer": "Continue", "Vérifier": "Check", "Passer": "Skip", "Réessayer": "Try again", "Terminer": "Finish", "Fermer": "Close", "Annuler": "Cancel", "Quitter": "Quit", "Faire une leçon": "Do a lesson", "Bien joué": "Well done", "Pas encore": "Not yet", "Je ne sais pas": "I don't know", "Compris": "Got it", "Pas compris": "Didn't get it", "Nouvelle clé": "New radical", "Histoire de la clé": "Radical history", "Écriture": "Writing", "Reconnaître": "Recognize", "Comprendre": "Understand", "Prononciation": "Pronunciation", "Construire la phrase": "Build the sentence", "Répéter (shadowing)": "Repeat (shadowing)", "En contexte": "In context", "Phrase": "Sentence", "Lent": "Slow", "Sens": "Meaning", "Texte": "Text", "Revoir": "Replay", "Modèle": "Model", "Parler": "Speak", "Mot à mot :": "Word by word:", "Que veut dire ce mot ?": "What does this word mean?", "Que veut dire cette clé ?": "What does this radical mean?", "Quel mot entends-tu ?": "Which word do you hear?", "Quelle clé entends-tu ?": "Which radical do you hear?", "Dis ce mot à voix haute": "Say this word out loud", "Dis cette clé à voix haute": "Say this radical out loud", "Écoute, puis répète la phrase": "Listen, then repeat the sentence", "Lis et écoute. Tu comprends ?": "Read and listen. Do you understand?", "Écoute d'abord. Tu comprends ?": "Listen first. Do you understand?", "Touche le micro, puis parle": "Tap the mic, then speak", "Touche le micro, puis dis toute la phrase": "Tap the mic, then say the whole sentence", "Je t'écoute…": "Listening…", "Je n'ai rien entendu. Parle plus fort, près du micro.": "I didn't hear anything. Speak louder, close to the mic.", "Autorise le micro dans les réglages du téléphone.": "Allow the microphone in your phone settings.", "Le micro n'est pas disponible ici.": "The microphone isn't available here.", "Début": "Start", "Fin": "End", "Ton": "Tone", "Début du son": "Start of the sound", "Fin du son": "End of the sound", "Ton attendu": "Expected tone", "Ton entendu": "Tone heard", "Presque. Voici quoi corriger :": "Almost. Here's what to fix:", "Très bien. Répète-la encore une fois en suivant le rythme du modèle.": "Very good. Repeat it once more following the model's rhythm.", "Trace les traits dans l'ordre.": "Trace the strokes in order.", "Sans modèle cette fois. Un indice apparaît après 3 erreurs.": "No outline this time. A hint appears after 3 mistakes.", "Pas tout à fait. Regarde où le trait commence.": "Not quite. Look at where the stroke starts.", "Tracé parfait.": "Perfect strokes.", "Regarde bien, tu la retrouveras plus loin.": "Watch closely, it will come back later.", "Ajouter à mes révisions": "Add to my reviews", "Ajouté aux révisions": "Added to reviews", "M'entraîner à prononcer": "Practice pronunciation", "Leçon terminée": "Lesson complete", "Révision terminée": "Review complete", "Écoute terminée": "Listening complete", "Objectif du jour atteint.": "Daily goal reached.", "Ta série continue. Reviens demain.": "Your streak continues. Come back tomorrow.", "Continue comme ça.": "Keep it up.", "Une protection a sauvé ta série.": "A streak freeze saved your streak.", "7 jours de suite : tu gagnes une protection de série.": "7 days in a row: you earned a streak freeze.", "points": "points", "du premier coup": "on first try", "compris": "understood", "clés apprises": "radicals learned", "mots appris": "words learned", "Bravo !": "Great job!", "Super !": "Awesome!", "Génial !": "Brilliant!", "Bien joué !": "Well done!", "Continue comme ça !": "Keep it up!", "Demande à un parent": "Ask an adult", "Encore quelques leçons": "A few more lessons", "Quitter la leçon ?": "Quit the lesson?", "Quitter la révision ?": "Quit the review?", "Quitter l'écoute ?": "Quit listening?", "Ta progression dans cette séance sera perdue.": "Your progress in this session will be lost.", "Os oraculaires": "Oracle bone", "Bronze": "Bronze", "Petit sceau": "Small seal", "Chancellerie": "Clerical", "Aujourd'hui": "Today", "écriture régulière": "regular script", "Dessin": "Picture", "On a dessiné la chose elle-même.": "The thing itself was drawn.", "Idée": "Idea", "On a dessiné une idée avec des traits.": "An idea drawn with strokes.", "Sens et son": "Meaning + sound", "Une partie donne le sens, l'autre le son.": "One part gives the meaning, the other the sound.", "Mots et clés appris": "Words and radicals learned", "Série gardée aujourd'hui.": "Streak kept today.", "Pandao": "Pandao", "1 · Sons et tons": "1 · Sounds and tones", "2 · Phrases essentielles": "2 · Essential phrases", "3 · Mots cadeaux": "3 · Free words", "4 · Mandarin · HSK 1 à 6": "4 · Mandarin · HSK 1 to 6", "5 · Fondations · les 214 clés, de 1 à 17 traits": "5 · Foundations · the 214 radicals, from 1 to 17 strokes", "Les 4 tons": "The 4 tones", "Comptine + exercice": "Chant + practice", "Comptines": "Chants", "Initiales": "Initials", "Finales": "Finals", "Compter": "Counting", "De 1 à 10": "From 1 to 10", "Virelangue": "Tongue twister", "Tableau": "Chart", "Tous les sons": "All the sounds", "Les phrases qui reviennent tout le temps": "Phrases you'll use all the time", "Mots venus d'ailleurs": "Borrowed words", "Mots images": "Picture words", "kāfēi = café ·": "kāfēi = coffee ·", "« cerveau électrique » ·": "\"electric brain\" ·", "Tri rapide : je connais / je ne connais pas": "Quick sort: I know it / I don't", "Choisis un niveau : les mots défilent, tu dis si tu les connais. Ceux que tu ne connais pas reviennent jusqu'à ce que tu les saches.": "Pick a level: words go by and you say whether you know them. The ones you don't know come back until you do.", "À étudier": "To study", "Mots marqués « je ne connais pas »": "Words marked \"I don't know it\"", "Réviser ma liste à étudier": "Review my to-study list", "Mots étudiés": "Words studied", "Ils reviennent dans les révisions au bon moment": "They come back in reviews at the right time", "Tri terminé": "Sort complete", "Les quatre tons": "The four tones", "Les initiales": "Initials", "Les finales": "Finals", "Compter de 1 à 10": "Count from 1 to 10", "Maman monte à cheval": "Mom rides a horse", "Que veut dire cette phrase ?": "What does this phrase mean?", "Phrase essentielle": "Essential phrase", "Saluer et remercier": "Greetings and thanks", "Parler de soi": "About yourself", "Comprendre et se faire comprendre": "Understanding and being understood", "Poser des questions": "Asking questions", "Acheter et commander": "Buying and ordering", "Manger et boire": "Eating and drinking", "Se déplacer": "Getting around", "Le temps qu'il fait": "The weather", "Comment ça va": "How you feel", "Au quotidien": "Everyday life", "Progrès": "Progress", "Mon progrès": "My progress", "Points des 14 derniers jours": "Points over the last 14 days", "Activité des 18 dernières semaines": "Activity over the last 18 weeks", "Moins": "Less", "Plus": "More", "Mots appris par niveau HSK": "Words learned per HSK level", "Solidité de ta mémoire": "How well you remember", "Plus tu réussis un mot en révision, plus il revient tard. Un mot « solide » revient dans un mois ou plus.": "The more often you get a word right in review, the later it comes back. A \"strong\" word comes back in a month or more.", "Compte": "Account", "Aucune publicité, aucun suivi. Ta progression est liée à ton compte et n'est jamais vendue. Pour la prononciation, la voix est analysée par le service vocal du téléphone (Apple ou Google), sans être enregistrée.": "No ads, no tracking. Your progress is tied to your account and is never sold. For pronunciation, your voice is analysed by the phone's speech service (Apple or Google) and is not recorded.", "Retour": "Back", "Mot de passe": "Password", "Courriel": "Email", "Le mandarin du HSK 1 au HSK 6, avec Bao.": "Mandarin from HSK 1 to HSK 6, with Bao.", "Créer un compte": "Create an account", "J'ai déjà un compte": "I already have an account", "Continuer sans compte": "Continue without an account", "Ta progression sera sauvegardée dans ton compte.": "Your progress will be saved to your account.", "Prénom": "First name", "8 caractères minimum": "At least 8 characters", "Créer mon compte": "Create my account", "Se connecter": "Sign in", "Content de te revoir.": "Good to see you again.", "Mot de passe oublié ?": "Forgot your password?", "Mot de passe oublié": "Forgot password", "Écris ton courriel : tu recevras un lien pour choisir un nouveau mot de passe.": "Enter your email and we'll send you a link to choose a new password.", "Envoyer le lien": "Send the link", "Regarde tes courriels": "Check your email", "Nous t'avons envoyé un lien. Ouvre-le, puis reviens te connecter.": "We sent you a link. Open it, then come back and sign in.", "Afficher le mot de passe": "Show password", "Sauvegarde": "Backup", "Synchronisée avec ton compte sur tous tes appareils": "Synced with your account on all your devices", "Enregistrée dans ton compte sur cet appareil": "Saved to your account on this device", "Se déconnecter": "Sign out", "Supprimer mon compte": "Delete my account", "Pas connecté": "Not signed in", "Crée un compte pour sauvegarder ta progression": "Create an account to save your progress", "Créer un compte ou se connecter": "Create an account or sign in", "Se déconnecter ?": "Sign out?", "Ta progression reste dans ton compte. Tu la retrouveras en te reconnectant.": "Your progress stays in your account. You'll get it back when you sign in again.", "Supprimer ton compte ?": "Delete your account?", "Ton compte et toute ta progression seront supprimés. C'est définitif.": "Your account and all your progress will be deleted. This can't be undone.", "Supprimer définitivement": "Delete permanently", "6 · Fondations · les 214 clés, de 1 à 17 traits": "6 · Foundations · the 214 radicals, from 1 to 17 strokes", "5 · Le fil du temps · pourquoi les caractères ont cette forme": "5 · Through time · why characters look the way they do", "Les essentiels · ce qu'on entend le plus": "The essentials · what you hear the most", "Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Chaque carte revient jusqu'à ce que tu la saches.": "The 1,000 most used words make up about 70% of what people say every day. Each card comes back until you know it.", "Mots les plus utilisés ·": "Most used words ·", "Phrases les plus utiles ·": "Most useful sentences ·", "Séance terminée": "Session complete", "Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Les 600 caractères de base du HSK font près de 80 % des caractères. Chaque carte revient jusqu'à ce que tu la saches.": "The 1,000 most used words make up about 70% of what people say every day. The 600 core HSK characters make up almost 80% of the characters. Each card comes back until you know it.", "Les 600 caractères de base ·": "The 600 core characters ·", "Mon histoire · à réciter chaque jour": "My story · recite it every day", "Ta conversation, comme une chanson": "Your conversation, like a song", "Histoire récitée": "Story recited"};
+const EN={"Apprendre": "Learn", "Écouter": "Listen", "Réviser": "Review", "Série": "Streak", "Réglages": "Settings", "Ma série": "My streak", "Écouter et lire": "Listen & read", "Objectif du jour": "Daily goal", "Objectif atteint": "Goal reached", "Série gardée aujourd'hui": "Streak kept today", "Bravo. Tu peux continuer pour aller plus loin.": "Well done. You can keep going to go further.", "Mandarin · HSK 1 à 6": "Mandarin · HSK 1 to 6", "Fondations · les 214 clés, de 1 à 17 traits": "Foundations · the 214 radicals, from 1 to 17 strokes", "Déjà acquis": "Already known", "Terminé": "Completed", "Terminée": "Done", "À faire": "Up next", "Verrouillée": "Locked", "Parcours terminé": "Path completed", "Continue avec les révisions": "Keep going with reviews", "Des phrases choisies pour toi : tu connais déjà presque tous les mots.": "Sentences picked for you: you already know almost every word.", "Texte visible": "Show text", "Écoute d'abord": "Listen first", "Commencer une écoute (10 phrases)": "Start listening (10 sentences)", "Phrases écoutées": "Sentences heard", "Mots connus": "Words known", "La méthode : on apprend surtout en comprenant beaucoup de chinois un peu au-dessus de son niveau (entrée compréhensible), puis en s'obligeant à produire des phrases (sortie). Ici, chaque phrase contient au moins 90 % de mots que tu connais déjà. Touche un mot inconnu pour voir son sens et l'ajouter à tes révisions.": "The method: you mostly learn by understanding lots of Chinese just above your level (comprehensible input), then by pushing yourself to produce sentences (output). Every sentence here is made of words you mostly know already. Tap an unknown word to see its meaning and add it to your reviews.", "Fais encore quelques leçons : les phrases se débloquent quand tu connais au moins 80 % de leurs mots.": "Do a few more lessons: sentences unlock once you know at least 80% of their words.", "Commencer la révision": "Start review", "Clés apprises": "Radicals learned", "Fais ta première leçon pour débloquer les révisions.": "Do your first lesson to unlock reviews.", "Rien à revoir pour l'instant. Reviens demain.": "Nothing to review right now. Come back tomorrow.", "Les clés que tu apprends dans le parcours apparaîtront ici. Chaque clé revient au bon moment pour que tu ne l'oublies pas.": "Radicals you learn will appear here. Each one comes back at the right time so you don't forget it.", "Meilleure série": "Best streak", "Protections de série": "Streak freezes", "Jours d'étude": "Study days", "Points au total": "Total points", "Fais une leçon ou une révision par jour pour garder ta série. Tous les 7 jours, tu gagnes une protection (2 au maximum) : elle sauve ta série si tu oublies un jour.": "Do one lesson or review a day to keep your streak. Every 7 days you earn a streak freeze (2 max): it saves your streak if you miss a day.", "Fais une leçon pour lancer ta série.": "Do a lesson to start your streak.", "jour. Ta série a commencé.": "day. Your streak has started.", "jours d'affilée. Série gardée aujourd'hui.": "days in a row. Streak kept today.", "Apprentissage": "Learning", "Langue": "Language", "Interface et traductions": "Interface and translations", "Points à gagner chaque jour": "Points to earn each day", "Sons": "Sound", "Prononciation et effets": "Pronunciation and effects", "Rappel quotidien": "Daily reminder", "Une notification pour ne pas perdre la série": "A notification so you don't lose your streak", "Disponible dans l'application mobile": "Available in the mobile app", "Heure du rappel": "Reminder time", "Rappel": "Reminder", "Données": "Data", "Confidentialité": "Privacy", "Aucun compte, aucune publicité, aucun suivi. La progression reste sur cet appareil. Pour la prononciation, la voix est analysée par le service vocal du téléphone (Apple ou Google), sans être enregistrée.": "No account, no ads, no tracking. Your progress stays on this device. For pronunciation, your voice is processed by the phone's speech service (Apple or Google) and is not recorded.", "Effacer la progression": "Reset progress", "Réservé aux parents": "Adults only", "Effacer": "Reset", "À propos": "About", "Effacer la progression ?": "Reset progress?", "La série, les clés apprises et les points seront supprimés. C'est définitif.": "Your streak, radicals, words and points will be deleted. This cannot be undone.", "Ordre des traits : Hanzi Writer (MIT), données Make Me a Hanzi (Arphic Public License).": "Stroke order: Hanzi Writer (MIT), Make Me a Hanzi data (Arphic Public License).", "Liste des clés et traductions : chinese-radicals, Nicolas Jaussaud.": "Radical list and translations: chinese-radicals, Nicolas Jaussaud.", "Enregistrements audio : mp3-chinese-pinyin-sound (domaine public).": "Syllable recordings: mp3-chinese-pinyin-sound (public domain).", "Vocabulaire HSK : complete-hsk-vocabulary (MIT). Dictionnaire français : CFDICT, Chine-Informations.com (CC BY-SA 3.0). Phrases graduées : hsk-sentences-audio (CC BY-SA 4.0), traductions françaises HSK 1-3 réalisées pour l'app (CC BY-SA 4.0).": "HSK vocabulary: complete-hsk-vocabulary (MIT). French dictionary: CFDICT, Chine-Informations.com (CC BY-SA 3.0). Graded sentences: hsk-sentences-audio (CC BY-SA 4.0), French translations of HSK 1-3 made for the app (CC BY-SA 4.0).", "Formes anciennes : hanzi-glyphs-svg (CC0 ; os oraculaires : Li & Bian, CC BY 4.0). Origines : Make Me a Hanzi. Pinyin : pinyin-pro (MIT).": "Ancient forms: hanzi-glyphs-svg (CC0; oracle bone: Li & Bian, CC BY 4.0). Origins: Make Me a Hanzi. Pinyin: pinyin-pro (MIT).", "Polices : Inter et Noto Serif SC (SIL Open Font License). Icônes : Lucide (ISC). Mascotte Bao : Fluent Emoji de Microsoft (MIT).": "Fonts: Inter and Noto Serif SC (SIL Open Font License). Icons: Lucide (ISC). Bao the mascot: Microsoft Fluent Emoji (MIT).", "Enregistrements : phrases hsk-sentences-audio (CC BY-SA 4.0) ; mots audio-cmn, voix de Yue Tan, Shtooka (CC BY-SA).": "Recordings: sentences from hsk-sentences-audio (CC BY-SA 4.0); words from audio-cmn, voice of Yue Tan, Shtooka (CC BY-SA).", "Formes anciennes : hanzi-glyphs-svg (os oraculaires : Li & Bian, CC BY 4.0 ; autres : CC0). Origine : Make Me a Hanzi.": "Ancient forms: hanzi-glyphs-svg (oracle bone: Li & Bian, CC BY 4.0; others: CC0). Origin: Make Me a Hanzi.", "· version 2.0": "· version 2.0", "Apprends le mandarin avec Pandao": "Learn Mandarin with Pandao", "Nǐ hǎo ! Moi, c'est Bao.": "Nǐ hǎo! I'm Bao.", "Du HSK 1 au HSK 6 : écouter beaucoup, comprendre, puis parler et écrire. Avec en bonus les 214 clés des caractères.": "From HSK 1 to HSK 6: listen a lot, understand, then speak and write. Plus the 214 radicals behind every character.", "Ton niveau": "Your level", "Je débute": "I'm a beginner", "J'ai le niveau HSK 1": "I have HSK 1", "J'ai le niveau HSK 2": "I have HSK 2", "J'ai le niveau HSK 3": "I have HSK 3", "J'ai le niveau HSK 4 ou plus": "I have HSK 4 or more", "Combien de temps par jour ?": "How much time per day?", "Tranquille": "Casual", "Régulier": "Regular", "Sérieux": "Serious", "Commencer la première leçon": "Start the first lesson", "Langue de l'app": "App language", "Continuer": "Continue", "Vérifier": "Check", "Passer": "Skip", "Réessayer": "Try again", "Terminer": "Finish", "Fermer": "Close", "Annuler": "Cancel", "Quitter": "Quit", "Faire une leçon": "Do a lesson", "Bien joué": "Well done", "Pas encore": "Not yet", "Je ne sais pas": "I don't know", "Compris": "Got it", "Pas compris": "Didn't get it", "Nouvelle clé": "New radical", "Histoire de la clé": "Radical history", "Écriture": "Writing", "Reconnaître": "Recognize", "Comprendre": "Understand", "Prononciation": "Pronunciation", "Construire la phrase": "Build the sentence", "Répéter (shadowing)": "Repeat (shadowing)", "En contexte": "In context", "Phrase": "Sentence", "Lent": "Slow", "Sens": "Meaning", "Texte": "Text", "Revoir": "Replay", "Modèle": "Model", "Parler": "Speak", "Mot à mot :": "Word by word:", "Que veut dire ce mot ?": "What does this word mean?", "Que veut dire cette clé ?": "What does this radical mean?", "Quel mot entends-tu ?": "Which word do you hear?", "Quelle clé entends-tu ?": "Which radical do you hear?", "Dis ce mot à voix haute": "Say this word out loud", "Dis cette clé à voix haute": "Say this radical out loud", "Écoute, puis répète la phrase": "Listen, then repeat the sentence", "Lis et écoute. Tu comprends ?": "Read and listen. Do you understand?", "Écoute d'abord. Tu comprends ?": "Listen first. Do you understand?", "Touche le micro, puis parle": "Tap the mic, then speak", "Touche le micro, puis dis toute la phrase": "Tap the mic, then say the whole sentence", "Je t'écoute…": "Listening…", "Je n'ai rien entendu. Parle plus fort, près du micro.": "I didn't hear anything. Speak louder, close to the mic.", "Autorise le micro dans les réglages du téléphone.": "Allow the microphone in your phone settings.", "Le micro n'est pas disponible ici.": "The microphone isn't available here.", "Début": "Start", "Fin": "End", "Ton": "Tone", "Début du son": "Start of the sound", "Fin du son": "End of the sound", "Ton attendu": "Expected tone", "Ton entendu": "Tone heard", "Presque. Voici quoi corriger :": "Almost. Here's what to fix:", "Très bien. Répète-la encore une fois en suivant le rythme du modèle.": "Very good. Repeat it once more following the model's rhythm.", "Trace les traits dans l'ordre.": "Trace the strokes in order.", "Sans modèle cette fois. Un indice apparaît après 3 erreurs.": "No outline this time. A hint appears after 3 mistakes.", "Pas tout à fait. Regarde où le trait commence.": "Not quite. Look at where the stroke starts.", "Tracé parfait.": "Perfect strokes.", "Regarde bien, tu la retrouveras plus loin.": "Watch closely, it will come back later.", "Ajouter à mes révisions": "Add to my reviews", "Ajouté aux révisions": "Added to reviews", "M'entraîner à prononcer": "Practice pronunciation", "Leçon terminée": "Lesson complete", "Révision terminée": "Review complete", "Écoute terminée": "Listening complete", "Objectif du jour atteint.": "Daily goal reached.", "Ta série continue. Reviens demain.": "Your streak continues. Come back tomorrow.", "Continue comme ça.": "Keep it up.", "Une protection a sauvé ta série.": "A streak freeze saved your streak.", "7 jours de suite : tu gagnes une protection de série.": "7 days in a row: you earned a streak freeze.", "points": "points", "du premier coup": "on first try", "compris": "understood", "clés apprises": "radicals learned", "mots appris": "words learned", "Bravo !": "Great job!", "Super !": "Awesome!", "Génial !": "Brilliant!", "Bien joué !": "Well done!", "Continue comme ça !": "Keep it up!", "Demande à un parent": "Ask an adult", "Encore quelques leçons": "A few more lessons", "Quitter la leçon ?": "Quit the lesson?", "Quitter la révision ?": "Quit the review?", "Quitter l'écoute ?": "Quit listening?", "Ta progression dans cette séance sera perdue.": "Your progress in this session will be lost.", "Os oraculaires": "Oracle bone", "Bronze": "Bronze", "Petit sceau": "Small seal", "Chancellerie": "Clerical", "Aujourd'hui": "Today", "écriture régulière": "regular script", "Dessin": "Picture", "On a dessiné la chose elle-même.": "The thing itself was drawn.", "Idée": "Idea", "On a dessiné une idée avec des traits.": "An idea drawn with strokes.", "Sens et son": "Meaning + sound", "Une partie donne le sens, l'autre le son.": "One part gives the meaning, the other the sound.", "Mots et clés appris": "Words and radicals learned", "Série gardée aujourd'hui.": "Streak kept today.", "Pandao": "Pandao", "1 · Sons et tons": "1 · Sounds and tones", "2 · Phrases essentielles": "2 · Essential phrases", "3 · Mots cadeaux": "3 · Free words", "4 · Mandarin · HSK 1 à 6": "4 · Mandarin · HSK 1 to 6", "5 · Fondations · les 214 clés, de 1 à 17 traits": "5 · Foundations · the 214 radicals, from 1 to 17 strokes", "Les 4 tons": "The 4 tones", "Comptine + exercice": "Chant + practice", "Comptines": "Chants", "Initiales": "Initials", "Finales": "Finals", "Compter": "Counting", "De 1 à 10": "From 1 to 10", "Virelangue": "Tongue twister", "Tableau": "Chart", "Tous les sons": "All the sounds", "Les phrases qui reviennent tout le temps": "Phrases you'll use all the time", "Mots venus d'ailleurs": "Borrowed words", "Mots images": "Picture words", "kāfēi = café ·": "kāfēi = coffee ·", "« cerveau électrique » ·": "\"electric brain\" ·", "Tri rapide : je connais / je ne connais pas": "Quick sort: I know it / I don't", "Choisis un niveau : les mots défilent, tu dis si tu les connais. Ceux que tu ne connais pas reviennent jusqu'à ce que tu les saches.": "Pick a level: words go by and you say whether you know them. The ones you don't know come back until you do.", "À étudier": "To study", "Mots marqués « je ne connais pas »": "Words marked \"I don't know it\"", "Réviser ma liste à étudier": "Review my to-study list", "Mots étudiés": "Words studied", "Ils reviennent dans les révisions au bon moment": "They come back in reviews at the right time", "Tri terminé": "Sort complete", "Les quatre tons": "The four tones", "Les initiales": "Initials", "Les finales": "Finals", "Compter de 1 à 10": "Count from 1 to 10", "Maman monte à cheval": "Mom rides a horse", "Que veut dire cette phrase ?": "What does this phrase mean?", "Phrase essentielle": "Essential phrase", "Saluer et remercier": "Greetings and thanks", "Parler de soi": "About yourself", "Comprendre et se faire comprendre": "Understanding and being understood", "Poser des questions": "Asking questions", "Acheter et commander": "Buying and ordering", "Manger et boire": "Eating and drinking", "Se déplacer": "Getting around", "Le temps qu'il fait": "The weather", "Comment ça va": "How you feel", "Au quotidien": "Everyday life", "Progrès": "Progress", "Mon progrès": "My progress", "Points des 14 derniers jours": "Points over the last 14 days", "Activité des 18 dernières semaines": "Activity over the last 18 weeks", "Moins": "Less", "Plus": "More", "Mots appris par niveau HSK": "Words learned per HSK level", "Solidité de ta mémoire": "How well you remember", "Plus tu réussis un mot en révision, plus il revient tard. Un mot « solide » revient dans un mois ou plus.": "The more often you get a word right in review, the later it comes back. A \"strong\" word comes back in a month or more.", "Compte": "Account", "Aucune publicité, aucun suivi. Ta progression est liée à ton compte et n'est jamais vendue. Pour la prononciation, la voix est analysée par le service vocal du téléphone (Apple ou Google), sans être enregistrée.": "No ads, no tracking. Your progress is tied to your account and is never sold. For pronunciation, your voice is analysed by the phone's speech service (Apple or Google) and is not recorded.", "Retour": "Back", "Mot de passe": "Password", "Courriel": "Email", "Le mandarin du HSK 1 au HSK 6, avec Bao.": "Mandarin from HSK 1 to HSK 6, with Bao.", "Créer un compte": "Create an account", "J'ai déjà un compte": "I already have an account", "Continuer sans compte": "Continue without an account", "Ta progression sera sauvegardée dans ton compte.": "Your progress will be saved to your account.", "Prénom": "First name", "8 caractères minimum": "At least 8 characters", "Créer mon compte": "Create my account", "Se connecter": "Sign in", "Content de te revoir.": "Good to see you again.", "Mot de passe oublié ?": "Forgot your password?", "Mot de passe oublié": "Forgot password", "Écris ton courriel : tu recevras un lien pour choisir un nouveau mot de passe.": "Enter your email and we'll send you a link to choose a new password.", "Envoyer le lien": "Send the link", "Regarde tes courriels": "Check your email", "Nous t'avons envoyé un lien. Ouvre-le, puis reviens te connecter.": "We sent you a link. Open it, then come back and sign in.", "Afficher le mot de passe": "Show password", "Sauvegarde": "Backup", "Synchronisée avec ton compte sur tous tes appareils": "Synced with your account on all your devices", "Enregistrée dans ton compte sur cet appareil": "Saved to your account on this device", "Se déconnecter": "Sign out", "Supprimer mon compte": "Delete my account", "Pas connecté": "Not signed in", "Crée un compte pour sauvegarder ta progression": "Create an account to save your progress", "Créer un compte ou se connecter": "Create an account or sign in", "Se déconnecter ?": "Sign out?", "Ta progression reste dans ton compte. Tu la retrouveras en te reconnectant.": "Your progress stays in your account. You'll get it back when you sign in again.", "Supprimer ton compte ?": "Delete your account?", "Ton compte et toute ta progression seront supprimés. C'est définitif.": "Your account and all your progress will be deleted. This can't be undone.", "Supprimer définitivement": "Delete permanently", "6 · Fondations · les 214 clés, de 1 à 17 traits": "6 · Foundations · the 214 radicals, from 1 to 17 strokes", "5 · Le fil du temps · pourquoi les caractères ont cette forme": "5 · Through time · why characters look the way they do", "Les essentiels · ce qu'on entend le plus": "The essentials · what you hear the most", "Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Chaque carte revient jusqu'à ce que tu la saches.": "The 1,000 most used words make up about 70% of what people say every day. Each card comes back until you know it.", "Mots les plus utilisés ·": "Most used words ·", "Phrases les plus utiles ·": "Most useful sentences ·", "Séance terminée": "Session complete", "Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Les 600 caractères de base du HSK font près de 80 % des caractères. Chaque carte revient jusqu'à ce que tu la saches.": "The 1,000 most used words make up about 70% of what people say every day. The 600 core HSK characters make up almost 80% of the characters. Each card comes back until you know it.", "Les 600 caractères de base ·": "The 600 core characters ·", "Mon histoire · à réciter chaque jour": "My story · recite it every day", "Ta conversation, comme une chanson": "Your conversation, like a song", "Histoire récitée": "Story recited", "Mots les plus utilisés": "Most used words", "Les 600 caractères de base": "The 600 core characters", "Phrases les plus utiles": "Most useful sentences"};
 const ENR=[["Unité (\\d+)", "Unit $1"], ["(\\d+) h", "$1:00"], ["(\\d+) mots", "$1 words"], ["1 trait", "1 stroke"], ["(\\d+) traits", "$1 strokes"], ["(\\d+)–(\\d+) traits", "$1–$2 strokes"], ["1 séance · (\\d+) min", "1 session · $1 min"], ["(\\d+) séances · (\\d+) min", "$1 sessions · $2 min"], ["On commence au HSK (\\d)", "Start at HSK $1"], ["HSK (\\d) · Leçon (\\d+) sur (\\d+)", "HSK $1 · Lesson $2 of $3"], ["Leçon (\\d+) sur (\\d+)", "Lesson $1 of $2"], ["Unité (\\d+) · Leçon (\\d+)", "Unit $1 · Lesson $2"], ["Clés apprises · (\\d+) sur 214", "Radicals learned · $1 of 214"], ["(\\d+) traits? · clé n° (\\d+) sur 214", "$1 stroke(s) · radical no. $2 of 214"], ["(\\d+) traits? · clé n° (\\d+)\\. Prochaine révision demain\\.", "$1 stroke(s) · radical no. $2. Next review tomorrow."], ["(\\d+) traits? · clé n° (\\d+)\\. Prochaine révision aujourd'hui\\.", "$1 stroke(s) · radical no. $2. Next review today."], ["(\\d+) traits? · clé n° (\\d+)\\. Prochaine révision dans (\\d+) jours\\.", "$1 stroke(s) · radical no. $2. Next review in $3 days."], ["(\\d+) phrases sont prêtes pour toi : tu y connais au moins 80 % des mots\\.", "$1 sentences are ready for you: you know at least 80% of their words."], ["(\\d+) % de la phrase reconnue", "$1% of the sentence recognized"], ["(\\d+) jours? de série", "$1-day streak"], ["Encore (\\d+) points\\. Une leçon ou une révision rapporte 10 points\\.", "$1 more points. A lesson or review earns 10 points."], ["jours? d'affilée\\. Fais une leçon aujourd'hui pour la garder\\.", "day(s) in a row. Do a lesson today to keep it."], ["D'où vient (.+) « (.+) » \\?", "Where does $1 \"$2\" come from?"], ["Dis en chinois : « (.+) »", "Say in Chinese: \"$1\""], ["Écris « (.+) »", "Write \"$1\""], ["Quelle clé veut dire « (.+) » \\?", "Which radical means \"$1\"?"], ["Comment dit-on « (.+) » \\?", "How do you say \"$1\"?"], ["La bonne phrase : (.+)", "The correct sentence: $1"], ["La bonne réponse : (.+) \\((.+)\\), « (.+) »\\.", "The correct answer: $1 ($2), \"$3\"."], ["On a entendu « (.+) » au (.+)", "We heard \"$1\" with the $2"], ["On a entendu : « (.*) »", "We heard: \"$1\""], ["Parfait, on a bien entendu « (.+) »", "Perfect, we clearly heard \"$1\""], ["Début de « (.+) »", "Start of \"$1\""], ["Fin de « (.+) »", "End of \"$1\""], ["Ton de « (.+) »", "Tone of \"$1\""], [": tu as dit « (.*?) », il faut « (.*?) »\\. (.*)", ": you said \"$1\", it should be \"$2\". $3"], [": tu as dit « (.*?) »\\. (.*)", ": you said \"$1\". $2"], [": tu as fait le (.+?) \\((.+?)\\), il faut le (.+?) \\((.+?)\\)\\. (.*)", ": you used the $1 ($2); it should be the $3 ($4). $5"], [": tu as fait le (.+?), il faut le (.+?) \\((.+?)\\)\\. (.*)", ": you used the $1; it should be the $2 ($3). $4"], ["(.+) : (.+)\\. Continue comme ça\\.", "$1: $2. Keep it up."], ["entendu : (.+)", "heard: $1"], ["non entendu", "not heard"], ["Pour continuer, réponds : combien font (\\d+) × (\\d+) \\?", "To continue, answer: what is $1 × $2?"], ["Pour que l'écoute soit utile, tu dois comprendre presque tous les mots d'une phrase\\. Fais encore quelques leçons du HSK (\\d) : les phrases se débloquent au fur et à mesure\\.", "Listening only helps when you understand almost every word. Do a few more HSK $1 lessons: sentences unlock as you go."], ["à revoir aujourd'hui : (\\d+) mots?, (\\d+) clés?", "to review today: $1 word(s), $2 radical(s)"], ["Écoute · HSK (\\d) · (\\d+) % de mots connus", "Listening · HSK $1 · $2% known words"], ["Nouveau mot · HSK (\\d)", "New word · HSK $1"], ["· HSK (\\d)", "· HSK $1"], ["À retravailler : (.+)\\. Écoute la version lente, puis réessaie\\.", "Work on: $1. Listen to the slow version, then try again."], ["vers (\\d+) av\\. J\\.-C\\.", "c. $1 BC"], ["Bien\\. Encore (\\d+) traits?\\.", "Good. $1 more stroke(s)."], ["(\\d+) erreurs? de tracé\\.", "$1 stroke mistake(s)."]].map(([a,b])=>[new RegExp('^'+a+'$'),b]);
 function trText(v){const k=v.trim();if(!k)return v;let r=EN[k];if(r==null)for(const[re,rp]of ENR){if(re.test(k)){r=k.replace(re,rp);break}}return r==null?v:v.replace(k,r)}
 function translate(root){if(!S||S.lang!=='en'||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
@@ -938,13 +954,13 @@ Object.assign(MSTEP,{
       <div class="row" style="flex-wrap:wrap;justify-content:center;margin:12px 0">
         <div class="seg" id="chMode"><button data-m="0" class="${echo?'':'on'}">${tx('Écouter','Listen')}</button><button data-m="1" class="${echo?'on':''}">${tx('Écho : tu répètes','Echo: you repeat')}</button></div>
         <div class="seg" id="chSpeed"><button data-v="0" class="${slow?'':'on'}">${tx('Normal','Normal')}</button><button data-v="1" class="${slow?'on':''}">${tx('Lent','Slow')}</button></div></div>
-      <button class="btn primary wide" id="chPlay">${IC.play} ${tx('Lancer la comptine','Start the chant')}</button>
+      <ion-button expand="block" id="chPlay">${IC.play} ${tx('Lancer la comptine','Start the chant')}</ion-button>
       <p class="note">${tx('Tape le rythme avec la main et répète à voix haute. En mode écho, un temps vide te laisse redire chaque son. Touche un son pour l\'entendre seul.','Tap the beat and repeat out loud. In echo mode, an empty beat lets you say each sound back. Tap a sound to hear it alone.')}</p>`;
       $('chPlay').onclick=()=>{$('chPlay').innerHTML=IC.square+' '+tx('Arrêter','Stop');if($('chPlay').dataset.on){delete $('chPlay').dataset.on;stopChant();$('chPlay').innerHTML=IC.play+' '+tx('Lancer la comptine','Start the chant');return}$('chPlay').dataset.on=1;playChant(c,{echo,slow})};
       $('chMode').onclick=e=>{const b=e.target.closest('button');if(b){echo=b.dataset.m==='1';stopChant();draw()}};
       $('chSpeed').onclick=e=>{const b=e.target.closest('button');if(b){slow=b.dataset.v==='1';stopChant();draw()}};
       B.querySelector('.chant').onclick=e=>{const b=e.target.closest('.chipz');if(b){stopChant();playSyl(b.dataset.s)}}};
-    draw();foot(`<button class="btn primary wide" id="sNext">${tx('Continuer','Continue')}</button>`);$('sNext').onclick=()=>{stopChant();qi++;step()}},
+    draw();foot(`<ion-button expand="block" id="sNext">${tx('Continuer','Continue')}</ion-button>`);$('sNext').onclick=()=>{stopChant();qi++;step()}},
   tonequiz(q,B){const base=DRILL[Math.random()*DRILL.length|0];let tone=1+(Math.random()*4|0),syl=base+tone;
     B.innerHTML=kind(IC.ear,tx('Les tons','Tones'))+`<h2 class="prompt">${tx('Quel ton entends-tu ?','Which tone do you hear?')}</h2><button class="listen" id="lBtn" aria-label="Écouter">${IC.vol}</button>
       <div class="opts">${[1,2,3,4].map(n=>`<button class="glass opt tonebtn t${n}" data-v="${n}">${TONEBTN(n)}<b>${n}</b><small>${esc(TONE[n][1])}</small></button>`).join('')}</div>`;
@@ -955,27 +971,27 @@ Object.assign(MSTEP,{
   pdisc(q,B){const s=q.s,keys=s.tk.map(t=>t[0]).filter(w=>!PUNCT.test(w)&&!PART.fr[w]).slice(0,3);
     B.innerHTML=kind(IC.message,tx('Phrase essentielle','Essential phrase'))+`<div class="glass ctx" id="ctx">${sentHTML(s,null)}<div class="tokinfo"></div>${fdBox(s)}
       <p class="trans" id="trans">${esc(S.lang==='en'?s.en:s.fr)}</p><div class="picrow">${keys.map(k=>picSlot(k,54)).join('')}</div>
-      <div class="tools"><button class="btn" id="sSay">${IC.vol} ${tx('Écouter','Listen')}</button><button class="btn" id="sSlow">${IC.snail} ${tx('Lent','Slow')}</button></div></div>
+      <div class="tools"><ion-button color="light" id="sSay">${IC.vol} ${tx('Écouter','Listen')}</ion-button><ion-button color="light" id="sSlow">${IC.snail} ${tx('Lent','Slow')}</ion-button></div></div>
       <p class="note">${tx('Le franc-darin, c\'est le français rangé dans l\'ordre du chinois. Lis-le, puis répète la phrase chinoise à voix haute.','The second line is English in Chinese word order. Read it, then say the Chinese out loud.')}</p>`;
     bindTokens($('ctx'),s);$('sSay').onclick=()=>sayS(s);$('sSlow').onclick=()=>sayS(s,.7);$('trans').classList.remove('hidden');setTimeout(()=>sayS(s),300);
-    foot(`<button class="btn primary wide" id="sNext">${tx('Continuer','Continue')}</button>`);$('sNext').onclick=()=>{qi++;step()}},
+    foot(`<ion-button expand="block" id="sNext">${tx('Continuer','Continue')}</ion-button>`);$('sNext').onclick=()=>{qi++;step()}},
   pmean(q,B){const s=q.s,opts=shuffle([s,...shuffle(ESS.filter(o=>o.id!==s.id)).slice(0,3)]),L=o=>esc(S.lang==='en'?o.en:o.fr);
     B.innerHTML=kind(IC.ear,tx('Comprendre à l\'oreille','Understand by ear'))+`<h2 class="prompt">${tx('Que veut dire cette phrase ?','What does this phrase mean?')}</h2><button class="listen" id="lBtn" aria-label="Écouter">${IC.vol}</button>
       <div class="opts" style="grid-template-columns:1fr">${opts.map(o=>`<button class="glass opt" data-v="${o.id}" style="min-height:64px">${L(o)}</button>`).join('')}</div>`;
-    $('lBtn').onclick=()=>sayS(s);setTimeout(()=>sayS(s),250);let sel=null,locked=false;foot(`<button class="btn primary wide" id="chk" disabled>${tx('Vérifier','Check')}</button>`);
+    $('lBtn').onclick=()=>sayS(s);setTimeout(()=>sayS(s),250);let sel=null,locked=false;foot(`<ion-button expand="block" id="chk" disabled>${tx('Vérifier','Check')}</ion-button>`);
     B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;B.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;$('chk').disabled=false};
     $('chk').onclick=()=>{if(!sel||locked)return;locked=true;const ok=sel===s.id;B.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');if(o.dataset.v===s.id)o.classList.add('ok');else if(o.dataset.v===sel)o.classList.add('no')});
       answer(ok,{c:s.id},`${s.zh} · ${s.py}`)}},
   tri(q,B){const x=q.x;let shown=false;
     const draw=()=>{B.innerHTML=kind(IC.layers,tx('Tri des mots','Word sort'))+`<div class="glass stage tricard">${picSlot(x.w,84)}<div class="hero-han" style="font-size:${x.w.length>2?54:76}px;margin:6px 0 0">${colorHz(x.w)}</div><div class="py">${colorPy(x.py)}</div>
       ${shown?`<div class="mean">${esc(x.mean)}</div>${x.extra?`<p class="meta" style="margin-top:6px">${x.extra}</p>`:''}`:`<p class="meta">${tx('Tu connais ce mot ?','Do you know this word?')}</p>`}
-      <div class="tools"><button class="btn" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</button></div></div>`;$('wSay').onclick=()=>sayT(x)};
+      <div class="tools"><ion-button color="light" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</ion-button></div></div>`;$('wSay').onclick=()=>sayT(x)};
     draw();setTimeout(()=>sayT(x),250);
-    foot(`<div class="pair"><button class="btn wide" id="tNo">${tx('Je ne connais pas','I don\'t know it')}</button><button class="btn primary wide" id="tYes">${tx('Je connais','I know it')}</button></div>`);
-    $('tYes').onclick=()=>{triKnown(x);sfx.ok();haptic('ok');if(!shown){shown=true;draw();foot(`<button class="btn primary wide" id="sNext">${tx('Continuer','Continue')}</button>`);$('sNext').onclick=()=>{qi++;step()}}else{qi++;step()}};
+    foot(`<div class="pair"><ion-button expand="block" color="light" id="tNo">${tx('Je ne connais pas','I don\'t know it')}</ion-button><ion-button expand="block" id="tYes">${tx('Je connais','I know it')}</ion-button></div>`);
+    $('tYes').onclick=()=>{triKnown(x);sfx.ok();haptic('ok');if(!shown){shown=true;draw();foot(`<ion-button expand="block" id="sNext">${tx('Continuer','Continue')}</ion-button>`);$('sNext').onclick=()=>{qi++;step()}}else{qi++;step()}};
     $('tNo').onclick=()=>{x.miss=true;S.todo[x.k]=1;save();shown=true;draw();haptic();
       Q.splice(Math.min(qi+4,Q.length),0,{t:'tri',x});
-      foot(`<button class="btn primary wide" id="sNext">${tx('Continuer','Continue')}</button>`);$('sNext').onclick=()=>{qi++;step()}}}
+      foot(`<ion-button expand="block" id="sNext">${tx('Continuer','Continue')}</ion-button>`);$('sNext').onclick=()=>{qi++;step()}}}
 });
 function sayT(x){if(x.file)playSrc(x.file);else sayW(x.w)}
 function triKnown(x){delete S.todo[x.k];const box=x.miss?1:2;if(x.kind==='g'){S.gift[x.w]={box,due:addDays(dkey(),INT[box])}}
@@ -1007,22 +1023,22 @@ async function startTop(kind){const T=await topData(),t=dkey();let items;
 $('topW').onclick=()=>startTop('w');$('topH').onclick=()=>startTop('h');$('topS').onclick=()=>startTop('s');
 MSTEP.card=(q,B)=>{let shown=false;const isW=q.k==='w',isH=q.k==='h',x=q.x,s=q.s;
   if(isH){const draw=()=>{B.innerHTML=kind(IC.pen,tx('Caractère de base','Core character'))+`<div class="glass stage tricard"><div class="hero-han" style="font-size:96px;margin:4px 0 0">${colorHz(x.c)}</div><div class="py">${colorPy(pyOf(x.c))}</div>
-      ${shown?`<div class="mean">${esc((S.lang==='en'?x.en:x.fr)||x.fr||x.en)}</div>${x.ex.length?`<p class="meta" style="margin:10px 0 6px">${tx('On le retrouve dans','You find it in')}</p><div style="display:grid;gap:6px">${x.ex.map(w=>`<button class="btn" data-w="${esc(w)}" style="justify-content:flex-start;min-height:44px;text-align:left"><b style="font-family:'Noto Serif SC',serif;font-size:20px">${colorHz(w)}</b><span style="color:var(--mute);font-size:14px">${esc(WL[w]?meanW(WL[w]).split(/[,;]/)[0]:'')}</span></button>`).join('')}</div>`:''}`:`<p class="meta">${tx('Tu sais ce que ce caractère veut dire ?','Do you know what this character means?')}</p>`}
-      <div class="tools"><button class="btn" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</button></div></div>`;$('wSay').onclick=()=>sayW(x.c);B.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>sayW(b.dataset.w))};
+      ${shown?`<div class="mean">${esc((S.lang==='en'?x.en:x.fr)||x.fr||x.en)}</div>${x.ex.length?`<p class="meta" style="margin:10px 0 6px">${tx('On le retrouve dans','You find it in')}</p><div style="display:grid;gap:6px">${x.ex.map(w=>`<ion-button color="light" data-w="${esc(w)}" style="justify-content:flex-start;min-height:44px;text-align:left"><b style="font-family:'Noto Serif SC',serif;font-size:20px">${colorHz(w)}</b><span style="color:var(--mute);font-size:14px">${esc(WL[w]?meanW(WL[w]).split(/[,;]/)[0]:'')}</span></ion-button>`).join('')}</div>`:''}`:`<p class="meta">${tx('Tu sais ce que ce caractère veut dire ?','Do you know what this character means?')}</p>`}
+      <div class="tools"><ion-button color="light" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</ion-button></div></div>`;$('wSay').onclick=()=>sayW(x.c);B.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>sayW(b.dataset.w))};
     const grade=ok=>{gradeH(x.c,ok);save();if(ok){if(!q.retry)firstOk++;sfx.ok();haptic('ok')}else{haptic();if(!q.retry)Q.splice(Math.min(qi+4,Q.length),0,Object.assign({},q,{retry:true}))}qi++;step()};
     draw();setTimeout(()=>sayW(x.c),250);
-    foot(`<button class="btn primary wide" id="cShow">${IC.eye} ${tx('Voir le sens','Show the meaning')}</button>`);
-    $('cShow').onclick=()=>{shown=true;draw();foot(`<div class="pair"><button class="btn wide" id="cNo">${tx('À revoir','Again')}</button><button class="btn primary wide" id="cYes">${tx('Je sais','I know it')}</button></div>`);$('cNo').onclick=()=>grade(false);$('cYes').onclick=()=>grade(true)};return}
+    foot(`<ion-button expand="block" id="cShow">${IC.eye} ${tx('Voir le sens','Show the meaning')}</ion-button>`);
+    $('cShow').onclick=()=>{shown=true;draw();foot(`<div class="pair"><ion-button expand="block" color="light" id="cNo">${tx('À revoir','Again')}</ion-button><ion-button expand="block" id="cYes">${tx('Je sais','I know it')}</ion-button></div>`);$('cNo').onclick=()=>grade(false);$('cYes').onclick=()=>grade(true)};return}
   const ex=isW?(TIDX[x.w]||[]).map(i=>SE[i]).filter(e=>e.fr&&e.zh.length<=14)[0]:null;
   const draw=()=>{if(isW){B.innerHTML=kind(IC.sparkles,tx('Mot très utilisé','Very common word'))+`<div class="glass stage tricard">${picSlot(x.w,84)}<div class="hero-han" style="font-size:${x.w.length>2?54:76}px;margin:6px 0 0">${colorHz(x.w)}</div><div class="py">${colorPy(pyOf(x.w))}</div>
       ${shown?`<div class="mean">${esc(meanW(x))}</div>${ex?`<p class="meta" style="margin-top:8px;font-size:17px">${colorHz(ex.zh)}</p>${fdBox(ex)}<p class="meta" style="margin-top:6px">${esc(S.lang==='en'?ex.en:ex.fr)}</p>`:''}`:`<p class="meta">${tx('Tu sais ce que ça veut dire ?','Do you know what it means?')}</p>`}
-      <div class="tools"><button class="btn" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</button></div></div>`;$('wSay').onclick=()=>sayW(x.w)}
+      <div class="tools"><ion-button color="light" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</ion-button></div></div>`;$('wSay').onclick=()=>sayW(x.w)}
     else{B.innerHTML=kind(IC.message,tx('Phrase utile','Useful sentence'))+`<h2 class="prompt">${shown?tx('Tu l\'avais comprise ?','Did you understand it?'):tx('Écoute, puis répète à voix haute.','Listen, then repeat it out loud.')}</h2>`+ctxBox(s,null);bindCtx(s);if(shown)$('trans').classList.remove('hidden')}};
   const grade=ok=>{const nw=isW?!S.vocab[x.w]:!S.phr[s.id];if(isW)gradeW(x.w,ok);else gradeP(s.id,ok);if(ok&&nw&&!q.retry){const L=isW?S.vocab[x.w]:S.phr[s.id];L.box=2;L.due=addDays(dkey(),INT[2])}save();
     if(ok){if(!q.retry)firstOk++;sfx.ok();haptic('ok')}else{haptic();if(!q.retry)Q.splice(Math.min(qi+4,Q.length),0,Object.assign({},q,{retry:true}))}qi++;step()};
   draw();setTimeout(()=>isW?sayW(x.w):sayS(s),250);
-  foot(`<button class="btn primary wide" id="cShow">${IC.eye} ${tx('Voir le sens','Show the meaning')}</button>`);
-  $('cShow').onclick=()=>{shown=true;draw();foot(`<div class="pair"><button class="btn wide" id="cNo">${tx('À revoir','Again')}</button><button class="btn primary wide" id="cYes">${tx('Je sais','I know it')}</button></div>`);
+  foot(`<ion-button expand="block" id="cShow">${IC.eye} ${tx('Voir le sens','Show the meaning')}</ion-button>`);
+  $('cShow').onclick=()=>{shown=true;draw();foot(`<div class="pair"><ion-button expand="block" color="light" id="cNo">${tx('À revoir','Again')}</ion-button><ion-button expand="block" id="cYes">${tx('Je sais','I know it')}</ion-button></div>`);
     $('cNo').onclick=()=>grade(false);$('cYes').onclick=()=>grade(true)}};
 
 /* données des nouvelles parties */
@@ -1065,7 +1081,7 @@ function showTable(){const ini='b p m f d t n l g k h j q x zh ch sh r z c s y w
   modal(`<h3>${tx('Le pinyin à toucher','Tap the pinyin')}</h3><p>${tx('Touche un son pour l\'entendre, puis ses quatre tons.','Tap a sound to hear it, then its four tones.')}</p>
     <div class="sec" style="margin-top:4px">${tx('Initiales','Initials')}</div><div class="ptab">${ini.map(i=>`<button class="chipz" data-s="${iniS[i]}">${i}</button>`).join('')}</div>
     <div class="sec">${tx('Finales','Finals')}</div><div class="ptab">${fin.map(([l,s])=>`<button class="chipz" data-s="${s}">${l}</button>`).join('')}</div>
-    <div class="ptab" id="toneRow" style="margin-top:10px"></div><button class="btn primary wide" data-close style="margin-top:12px">${tx('Fermer','Close')}</button>`,
+    <div class="ptab" id="toneRow" style="margin-top:10px"></div><ion-button expand="block" data-close style="margin-top:12px">${tx('Fermer','Close')}</ion-button>`,
     ()=>{$('modalBox').onclick=async e=>{const b=e.target.closest('.chipz');if(!b)return;const base=b.dataset.s.replace(/\d$/,'');const n=b.dataset.s.match(/\d$/)?b.dataset.s:(base==='er'?'er2':base==='ri'?'ri4':base+'1');playSyl(n);
       if(!b.dataset.s.match(/\d$/))$('toneRow').innerHTML=[1,2,3,4].map(t=>`<button class="chipz" data-s="${base}${t}"><b class="t${t}">${base}${t}</b></button>`).join('')}})}
 async function renderLists(){const ks=Object.keys(S.todo);$('todoN').textContent=ks.length;$('studN').textContent=Object.keys(S.vocab).length+Object.keys(S.gift).length;
@@ -1088,7 +1104,7 @@ async function startReview(){await hskData();mode='review';const wt=['wmean','wf
     ...(await extraData(),dueP().slice(0,6).map(id=>ESS.find(s=>s.id===id)||SEB[id]).filter(Boolean).map(s=>({t:Math.random()<.5?'pmean':'build',x:{c:s.id},s,k:'p'})))]);begin()}
 function begin(){qi=0;n0=Q.filter(q=>!['intro','story','disc','read','chant','pdisc'].includes(q.t)).length;firstOk=0;missed=new Set();$('sClose').classList.remove('hidden');$('session').classList.remove('hidden');step()}
 $('sClose').onclick=()=>{if(qi>=Q.length)return closeSession();
-  modal(`<h3>Quitter ${mode==='review'?'la révision':mode==='listen'?'l\'écoute':'la leçon'} ?</h3><p>Ta progression dans cette séance sera perdue.</p><div class="pair"><button class="btn wide" data-close>Continuer</button><button class="btn wide danger" id="quitBtn">Quitter</button></div>`,
+  modal(`<h3>Quitter ${mode==='review'?'la révision':mode==='listen'?'l\'écoute':'la leçon'} ?</h3><p>Ta progression dans cette séance sera perdue.</p><div class="pair"><ion-button expand="block" color="light" data-close>Continuer</ion-button><ion-button expand="block" color="danger" fill="outline" id="quitBtn">Quitter</ion-button></div>`,
     ()=>{$('quitBtn').onclick=()=>{closeModal();closeSession()}})};
 function closeSession(){stopChant();try{writer&&writer.cancelQuiz()}catch(e){}$('session').classList.add('hidden');render()}
 const bar=()=>{$('sBar').style.width=(Math.min(qi,Q.length)/Q.length*100)+'%'};
@@ -1099,19 +1115,19 @@ function step(){bar();if(qi>=Q.length)return finish();const q=Q[qi],x=q.x,B=$('s
   if(MSTEP[q.t])return MSTEP[q.t](q,B);
   if(q.t==='intro'){
     B.innerHTML=kind(IC.sparkles,'Nouvelle clé')+`<div class="glass stage"><div id="target"></div><div class="py">${colorPy(x.p)}</div><div class="mean">${esc(x.f)}</div><div class="meta">${pl(x.n,'trait')} · clé n° ${x.k} sur 214</div>
-      <div class="tools"><button class="btn" id="tSay">${IC.vol} Écouter</button><button class="btn" id="tAnim">${IC.eye} Revoir</button></div></div>`;
+      <div class="tools"><ion-button color="light" id="tSay">${IC.vol} Écouter</ion-button><ion-button color="light" id="tAnim">${IC.eye} Revoir</ion-button></div></div>`;
     mkWriter(x,true);setTimeout(()=>{writer.animateCharacter();speak(x.c)},250);
     $('tSay').onclick=()=>speak(x.c);$('tAnim').onclick=()=>{writer.hideCharacter();writer.animateCharacter()};
-    foot(`<button class="btn primary wide" id="sNext">Continuer</button>`);$('sNext').onclick=()=>{qi++;step()};return}
+    foot(`<ion-button expand="block" id="sNext">Continuer</ion-button>`);$('sNext').onclick=()=>{qi++;step()};return}
   if(q.t==='story'){
     B.innerHTML=kind(IC.history,'Histoire de la clé')+`<h2 class="prompt">D'où vient ${x.c} « ${esc(first(x.f))} » ?</h2><div id="evoBox"></div>`;
     glyphs().then(g=>{if($('evoBox'))$('evoBox').innerHTML=evoHTML(x,g)});
-    foot(`<button class="btn primary wide" id="sNext">Continuer</button>`);$('sNext').onclick=()=>{qi++;step()};return}
+    foot(`<ion-button expand="block" id="sNext">Continuer</ion-button>`);$('sNext').onclick=()=>{qi++;step()};return}
   if(q.t==='speak')return speakStep(x,B,q);
   if(q.t==='write'){
     B.innerHTML=kind(IC.pen,'Écriture')+`<h2 class="prompt">Écris « ${esc(first(x.f))} »</h2><div class="glass stage"><div id="target"></div><div class="py">${esc(x.p)}</div><div class="wmsg" id="wmsg">${q.outline?'Trace les traits dans l\'ordre.':'Sans modèle cette fois. Un indice apparaît après 3 erreurs.'}</div></div>`;
     mkWriter(x,q.outline);let miss=0;
-    foot(`<button class="btn wide" id="skipW">Je ne sais pas</button>`);
+    foot(`<ion-button expand="block" color="light" id="skipW">Je ne sais pas</ion-button>`);
     $('skipW').onclick=()=>{try{writer.cancelQuiz()}catch(e){}answer(false,x,'Regarde bien, tu la retrouveras plus loin.')};
     writer.quiz({showHintAfterMisses:q.outline?2:3,
       onMistake:()=>{miss++;haptic('no');$('wmsg').textContent='Pas tout à fait. Regarde où le trait commence.'},
@@ -1125,7 +1141,7 @@ function step(){bar();if(qi>=Q.length)return finish();const q=Q[qi],x=q.x,B=$('s
   B.innerHTML=head+`<div class="opts">${opts.map(o=>`<button class="glass opt${isHan?' han':''}" data-v="${o.c}">${isHan?o.c:esc(first(o.f))}</button>`).join('')}</div>`;
   if(q.t==='listen'){$('lBtn').onclick=()=>speak(x.c);setTimeout(()=>speak(x.c),250)}
   let sel=null,locked=false;
-  foot(`<button class="btn primary wide" id="chk" disabled>Vérifier</button>`);
+  foot(`<ion-button expand="block" id="chk" disabled>Vérifier</ion-button>`);
   B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;haptic();
     B.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;$('chk').disabled=false};
   $('chk').onclick=()=>{if(!sel||locked)return;locked=true;const ok=sel===x.c;
@@ -1134,14 +1150,14 @@ function step(){bar();if(qi>=Q.length)return finish();const q=Q[qi],x=q.x,B=$('s
 
 function mkWriter(x,outline){const size=$('target').clientWidth||240;
   writer=HanziWriter.create('target',x.c,{width:size,height:size,padding:size*.08,showOutline:outline,showCharacter:false,
-    strokeColor:'#f4f2fb',radicalColor:'#f5b942',outlineColor:'rgba(255,255,255,.14)',drawingColor:'#67e8f9',highlightColor:'#ffdb8a',drawingWidth:Math.max(8,size/16),
+    strokeColor:TH().ink,radicalColor:TH().primary,outlineColor:TH().faint,drawingColor:TH().t3,highlightColor:TH().primary,drawingWidth:Math.max(8,size/16),
     strokeAnimationSpeed:.9,delayBetweenStrokes:300,charDataLoader:(c,ok)=>ok(STROKES[c])})}
 
 function answer(ok,x,detail){const q=Q[qi],id=x.c+q.t;
   if(!q.retry){if(ok)firstOk++;if(mode==='review')(q.k==='w'?gradeW:q.k==='p'?gradeP:grade)(q.k==='p'?q.s.id:x.c,ok&&!missed.has(x.c))}
   if(!ok){missed.add(x.c);if(!q.retry)Q.push(Object.assign({},q,{retry:true,outline:q.t==='write'?true:q.outline}))}
   ok?(sfx.ok(),haptic('ok')):(sfx.no(),haptic('no'));
-  foot(`<div class="fb ${ok?'good':'bad'}"><span class="ic">${ok?IC.check:IC.x}</span><div><b>${ok?'Bien joué':'Pas encore'}</b><small>${esc(detail)}</small></div></div><button class="btn primary wide" id="sNext">Continuer</button>`);
+  foot(`<div class="fb ${ok?'good':'bad'}"><span class="ic">${ok?IC.check:IC.x}</span><div><b>${ok?'Bien joué':'Pas encore'}</b><small>${esc(detail)}</small></div></div><ion-button expand="block" id="sNext">Continuer</ion-button>`);
   $('sNext').onclick=()=>{qi++;step()}}
 
 function finish(){bar();if(mode==='practice')return closeSession();
@@ -1157,7 +1173,7 @@ function finish(){bar();if(mode==='practice')return closeSession();
   $('sBody').innerHTML=`<div class="end"><img class="mascot pop" src="img/panda.svg" alt=""><div class="bubble">${pick(CHEER)}</div><div class="badge${r.changed?' fire':''}" style="width:56px;height:56px;border-radius:18px;margin-top:-6px">${r.changed?IC.flame:IC.trophy}</div>
     <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'||mode==='hsk'||mode==='ess'||mode==='sons'?'Leçon terminée':mode==='listen'?'Écoute terminée':mode==='tri'?'Tri terminé':mode==='top'?'Séance terminée':mode==='story'?'Histoire récitée':'Révision terminée'}</h2><p>${msg}</p>
     <div class="kpis"><div class="glass"><b>+10</b><small>points</small></div><div class="glass"><b>${acc}%</b><small>${mode==='listen'?'compris':'du premier coup'}</small></div><div class="glass"><b>${mode==='lesson'?Object.keys(S.learned).length:Object.keys(S.vocab).length}</b><small>${mode==='lesson'?'clés apprises':'mots appris'}</small></div></div></div>`;
-  foot(`<button class="btn primary wide" id="sDone">Terminer</button>`);$('sDone').onclick=closeSession}
+  foot(`<ion-button expand="block" id="sDone">Terminer</ion-button>`);$('sDone').onclick=closeSession}
 
 const CHEER=['Bravo !','Super !','Génial !','Bien joué !','Continue comme ça !'];const pick=a=>a[Math.random()*a.length|0];
 /* ---------- comptes : Supabase quand config.js est rempli, sinon comptes enregistrés sur l'appareil ---------- */
@@ -1202,21 +1218,21 @@ function openAuth(v){$('auth').classList.remove('hidden');const B=$('authBox');
   const mail=`<label class="field"><span>Courriel</span><input class="inp" id="aMail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></label>`;
   B.innerHTML={
     welcome:`<img class="mascot" src="img/panda.svg" alt="" style="width:120px;height:120px;margin:0 auto 8px;display:block"><h2 class="at">Pandao</h2><p class="as">Le mandarin du HSK 1 au HSK 6, avec Bao.</p>
-      <button class="btn primary wide" type="button" data-a="signup">Créer un compte</button>
-      <button class="btn wide" type="button" data-a="signin" style="margin-top:10px">J'ai déjà un compte</button>
+      <ion-button expand="block" type="button" data-a="signup">Créer un compte</ion-button>
+      <ion-button expand="block" color="light" type="button" data-a="signin" style="margin-top:10px">J'ai déjà un compte</ion-button>
       <button class="link" type="button" id="aGuest">Continuer sans compte</button>`,
     signup:`<h2 class="at">Créer un compte</h2><p class="as">Ta progression sera sauvegardée dans ton compte.</p>
       <form id="aForm" novalidate><label class="field"><span>Prénom</span><input class="inp" id="aName" autocomplete="given-name" maxlength="40"></label>
       ${mail}${pw('aPw','new-password')}<small class="hint">8 caractères minimum</small>
-      <div class="err" id="aErr"></div><button class="btn primary wide" id="aGo">Créer mon compte</button></form>${back}`,
+      <div class="err" id="aErr"></div><ion-button expand="block" type="submit" id="aGo">Créer mon compte</ion-button></form>${back}`,
     signin:`<h2 class="at">Se connecter</h2><p class="as">Content de te revoir.</p>
       <form id="aForm" novalidate>${mail}${pw('aPw','current-password')}
-      <div class="err" id="aErr"></div><button class="btn primary wide" id="aGo">Se connecter</button></form>
+      <div class="err" id="aErr"></div><ion-button expand="block" type="submit" id="aGo">Se connecter</ion-button></form>
       ${CLOUD?'<button class="link" type="button" data-a="forgot">Mot de passe oublié ?</button>':''}${back}`,
     forgot:`<h2 class="at">Mot de passe oublié</h2><p class="as">Écris ton courriel : tu recevras un lien pour choisir un nouveau mot de passe.</p>
-      <form id="aForm" novalidate>${mail}<div class="err" id="aErr"></div><button class="btn primary wide" id="aGo">Envoyer le lien</button></form>${back}`,
+      <form id="aForm" novalidate>${mail}<div class="err" id="aErr"></div><ion-button expand="block" type="submit" id="aGo">Envoyer le lien</ion-button></form>${back}`,
     sent:`<img class="mascot" src="img/panda.svg" alt="" style="width:96px;height:96px;margin:0 auto 8px;display:block"><h2 class="at">Regarde tes courriels</h2><p class="as">Nous t'avons envoyé un lien. Ouvre-le, puis reviens te connecter.</p>
-      <button class="btn primary wide" type="button" data-a="signin">Se connecter</button>`}[v];
+      <ion-button expand="block" type="button" data-a="signin">Se connecter</ion-button>`}[v];
   translate(B);const f=$('aForm');if(f){const first=f.querySelector('input');setTimeout(()=>first.focus(),50);f.onsubmit=e=>{e.preventDefault();submitAuth(v)}}
   const g=$('aGuest');if(g)g.onclick=()=>{store.set(GUEST,'1');closeAuth();startApp()}}
 $('authBox').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){haptic();openAuth(a.dataset.a);return}
@@ -1255,25 +1271,25 @@ async function boot(){try{USER=await AUTH.session()}catch(e){USER=null}
 function renderAcct(){const A=$('acct');
   A.innerHTML=USER?`<div class="li"><div class="avatar">${esc((USER.name||'?')[0].toUpperCase())}</div><div class="l">${esc(USER.name)}<small>${esc(USER.email)}</small></div></div>
     <div class="li"><div class="l">Sauvegarde<small>${CLOUD?'Synchronisée avec ton compte sur tous tes appareils':'Enregistrée dans ton compte sur cet appareil'}</small></div><span style="color:var(--ok)">${CLOUD?IC.cloud:IC.phone}</span></div>
-    <div class="acct-actions"><button class="btn wide" id="aOut">${IC.logout}Se déconnecter</button><button class="btn wide danger" id="aDel">${IC.trash}Supprimer mon compte</button></div>`
+    <div class="acct-actions"><ion-button expand="block" color="light" id="aOut">${IC.logout}Se déconnecter</ion-button><ion-button expand="block" color="danger" fill="outline" id="aDel">${IC.trash}Supprimer mon compte</ion-button></div>`
   :`<div class="li"><div class="l">Pas connecté<small>Crée un compte pour sauvegarder ta progression</small></div></div>
-    <div class="acct-actions"><button class="btn primary wide" id="aIn">${IC.user}Créer un compte ou se connecter</button></div>`;
+    <div class="acct-actions"><ion-button expand="block" id="aIn">${IC.user}Créer un compte ou se connecter</ion-button></div>`;
   translate(A);
   const i=$('aIn'),o=$('aOut'),d=$('aDel');
   if(i)i.onclick=()=>openAuth('welcome');
-  if(o)o.onclick=()=>modal(`<h3>Se déconnecter ?</h3><p>Ta progression reste dans ton compte. Tu la retrouveras en te reconnectant.</p><div style="display:grid;gap:10px"><button class="btn primary wide" id="doOut">Se déconnecter</button><button class="btn wide" data-close>Annuler</button></div>`,
+  if(o)o.onclick=()=>modal(`<h3>Se déconnecter ?</h3><p>Ta progression reste dans ton compte. Tu la retrouveras en te reconnectant.</p><div style="display:grid;gap:10px"><ion-button expand="block" id="doOut">Se déconnecter</ion-button><ion-button expand="block" color="light" data-close>Annuler</ion-button></div>`,
     ()=>{$('doOut').onclick=async()=>{clearTimeout(pushT);await AUTH.push().catch(()=>{});await AUTH.signOut();store.del(GUEST);location.reload()}});
-  if(d)d.onclick=()=>modal(`<h3>Supprimer ton compte ?</h3><p>Ton compte et toute ta progression seront supprimés. C'est définitif.</p><div style="display:grid;gap:10px"><button class="btn wide danger" id="doDel">Supprimer définitivement</button><button class="btn primary wide" data-close>Annuler</button></div>`,
+  if(d)d.onclick=()=>modal(`<h3>Supprimer ton compte ?</h3><p>Ton compte et toute ta progression seront supprimés. C'est définitif.</p><div style="display:grid;gap:10px"><ion-button expand="block" color="danger" fill="outline" id="doDel">Supprimer définitivement</ion-button><ion-button expand="block" data-close>Annuler</ion-button></div>`,
     ()=>{$('doDel').onclick=async()=>{$('doDel').disabled=true;try{await AUTH.remove();store.del(GUEST);location.reload()}catch(e){$('doDel').disabled=false;$('doDel').textContent=tx(AERR.net,AERR_EN.net)}}})}
 
 /* page Progrès : graphiques */
 let CH={};
 async function renderCharts(){const t=dkey(),C=window.Chart;
   const days=Array.from({length:14},(_,i)=>addDays(t,i-13));
-  if(C){C.defaults.color='rgba(255,255,255,.62)';C.defaults.font.family='Inter,system-ui,sans-serif';C.defaults.borderColor='rgba(255,255,255,.08)';
+  const T=TH();if(C){C.defaults.color=T.mute;C.defaults.font.family=cssv('--ion-font-family')||'system-ui';C.defaults.borderColor=T.faint;
     CH.xp&&CH.xp.destroy();
     CH.xp=new C($('cXp'),{type:'bar',data:{labels:days.map(k=>{const d=dparse(k);return d.getDate()+'/'+(d.getMonth()+1)}),
-      datasets:[{data:days.map(k=>S.xpDay[k]||0),backgroundColor:days.map(k=>(S.xpDay[k]||0)>=S.goal?'#f5b942':'rgba(245,185,66,.45)'),borderRadius:6,maxBarThickness:22}]},
+      datasets:[{data:days.map(k=>S.xpDay[k]||0),backgroundColor:days.map(k=>(S.xpDay[k]||0)>=S.goal?T.primary:T.pa(.4)),borderRadius:6,maxBarThickness:22}]},
       options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' '+tx('points','points')}}},
         scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:7}},y:{beginAtZero:true,ticks:{precision:0}}}}})}
   const dow=(new Date().getDay()+6)%7,start=addDays(t,-dow-17*7);
@@ -1285,8 +1301,8 @@ async function renderCharts(){const t=dkey(),C=window.Chart;
   const boxes=[...Object.values(S.vocab),...Object.values(S.learned)].map(v=>v.box);
   const mem=[boxes.filter(b=>b<=2).length,boxes.filter(b=>b===3||b===4).length,boxes.filter(b=>b>=5).length];
   if(C){CH.mem&&CH.mem.destroy();const L=[tx('Nouveaux','New'),tx('En cours','Learning'),tx('Solides','Strong')];
-    CH.mem=new C($('cMem'),{type:'doughnut',data:{labels:L,datasets:[{data:mem.some(Boolean)?mem:[1],backgroundColor:mem.some(Boolean)?['#7dd3fc','#c084fc','#f5b942']:['rgba(255,255,255,.1)'],borderWidth:0}]},
-      options:{maintainAspectRatio:false,animation:false,cutout:'64%',plugins:{tooltip:{enabled:mem.some(Boolean)},legend:{position:'right',labels:{boxWidth:12,generateLabels:ch=>L.map((l,i)=>({text:l+' · '+mem[i],fillStyle:['#7dd3fc','#c084fc','#f5b942'][i],strokeStyle:'transparent',fontColor:'rgba(255,255,255,.75)',index:i}))}}}}})}}
+    CH.mem=new C($('cMem'),{type:'doughnut',data:{labels:L,datasets:[{data:mem.some(Boolean)?mem:[1],backgroundColor:mem.some(Boolean)?[T.t3,T.t4,T.primary]:[T.faint],borderWidth:0}]},
+      options:{maintainAspectRatio:false,animation:false,cutout:'64%',plugins:{tooltip:{enabled:mem.some(Boolean)},legend:{position:'right',labels:{boxWidth:12,generateLabels:ch=>L.map((l,i)=>({text:l+' · '+mem[i],fillStyle:[T.t3,T.t4,T.primary][i],strokeStyle:'transparent',fontColor:T.ink,index:i}))}}}}})}}
 
 /* ---------- le fil du temps ---------- */
 let FIL=null;
@@ -1308,8 +1324,8 @@ async function openFil(i){const F=await filData(),c=F[i];if(!c)return;const R=$(
       :`<div class="q4">${card('who','Qui écrit ?','Who writes?',c.who)}${card('need','Pour quel besoin ?','For what need?',c.need)}${card('tool','Avec quel outil ?','With what tool?',c.tool)}${card('form','Ce que ça change à la forme','What it does to the shape',c.form)}</div>`}
     ${wit?`<div class="sec">${tx('Caractères témoins','Witness characters')}</div>${wit}`:''}
     <div class="sec">${tx('Lis-le en chinois','Read it in Chinese')}</div>${ctxBox(c.s,null)}
-    <div style="display:grid;gap:10px;margin-top:18px">${S.fil[c.id]?'':`<button class="btn primary wide" id="rdDone">${IC.check}${tx("J'ai lu ce chapitre · +10 points",'I read this chapter · +10 points')}</button>`}
-      ${i+1<F.length?`<button class="btn wide" id="rdNext">${tx('Chapitre suivant','Next chapter')} ${IC.next}</button>`:''}</div>`;
+    <div style="display:grid;gap:10px;margin-top:18px">${S.fil[c.id]?'':`<ion-button expand="block" id="rdDone">${IC.check}${tx("J'ai lu ce chapitre · +10 points",'I read this chapter · +10 points')}</ion-button>`}
+      ${i+1<F.length?`<ion-button expand="block" color="light" id="rdNext">${tx('Chapitre suivant','Next chapter')} ${IC.next}</ion-button>`:''}</div>`;
   bindCtx(c.s);
   R.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>sayW(b.dataset.say));
   $('rdClose').onclick=closeFil;
@@ -1318,6 +1334,10 @@ async function openFil(i){const F=await filData(),c=F[i];if(!c)return;const R=$(
     $('rdDone').outerHTML=`<p style="text-align:center;color:var(--ok);margin:4px 0">${tx('Chapitre lu · +10 points','Chapter read · +10 points')}</p>`;renderFil()}}
 function closeFil(){$('reader').classList.add('hidden');render()}
 
+/* couleurs du thème lues dans le CSS (pour les dessins sur canvas : graphiques, tracé des caractères) */
+const cssv=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+const TH=()=>{const ink=cssv('--ion-text-color')||'#000',inkR=cssv('--ion-text-color-rgb')||'0,0,0',pR=cssv('--ion-color-primary-rgb')||'28,28,30';
+  return{ink,mute:`rgba(${inkR},.55)`,faint:`rgba(${inkR},.12)`,primary:cssv('--ion-color-primary')||'#1c1c1e',pa:a=>`rgba(${pR},${a})`,t3:cssv('--t3'),t4:cssv('--t4')}};
 /* ---------- mon histoire : la conversation à réciter chaque jour ---------- */
 function renderStoryCard(){const n=(S.story||[]).length,today=(S.story||[]).includes(dkey());
   $('storyP').textContent=today?tx(`Récitée aujourd'hui · ${n} jour${n>1?'s':''} en tout`,`Recited today · ${n} day${n>1?'s':''} in total`):n?tx(`Récitée ${n} jour${n>1?'s':''} · à réciter aujourd'hui`,`Recited ${n} day${n>1?'s':''} · recite it today`):tx('Les questions qu\'on va te poser et tes réponses, en français, franc-darin et chinois.','The questions people will ask you and your answers, in French, Chinese word order and Chinese.')}
@@ -1330,7 +1350,7 @@ async function openStory(){await extraData();const R=$('readerIn');$('reader').c
     <div class="rd-era">${tx('À réciter chaque jour','Recite it every day')}</div><h2>${tx('Ta conversation, comme une chanson','Your conversation, like a song')}</h2>
     <p class="note" style="margin-top:-8px">${tx('Écoute-la, répète chaque ligne à voix haute, puis cache le chinois petit à petit. Au bout de quelques semaines, les réponses sortent toutes seules.','Listen, repeat each line out loud, then hide the Chinese little by little. After a few weeks, the answers come out on their own.')}</p>
     <div class="seg" id="smask" style="margin:12px 0">${M.map((m,i)=>`<button data-m="${i}" class="${(S.smask||0)===i?'on':''}">${m}</button>`).join('')}</div>
-    <div class="pair"><button class="btn primary wide" id="song">${IC.music} ${tx('Chanson','Song')}</button><button class="btn wide" id="talk">${IC.message} ${tx('Conversation','Conversation')}</button></div>
+    <div class="pair"><ion-button expand="block" id="song">${IC.music} ${tx('Chanson','Song')}</ion-button><ion-button expand="block" color="light" id="talk">${IC.message} ${tx('Conversation','Conversation')}</ion-button></div>
     <div id="lines" class="m${S.smask||0}">${HIST.map((x,i)=>`<div class="glass ex">${x.q?`<p class="who">${tx('On te dit','They say')}</p>${lineHTML(x.q,false,i+'q')}`:''}<p class="who"${x.q?' style="margin-top:8px"':''}>${x.q?tx('Tu réponds','You answer'):tx('Si tu ne comprends pas','If you don\'t understand')}</p>${lineHTML(x.a,true,i+'a')}</div>`).join('')}</div>`;
   const line=k=>HIST[+k.slice(0,-1)][k.slice(-1)];
   $('lines').onclick=e=>{const b=e.target.closest('.ln');if(!b)return;stopSong();mark(b.dataset.k);playSrc(line(b.dataset.k).file)};
@@ -1352,8 +1372,8 @@ MSTEP.talk=(q,B)=>{let shown=false;
     +(shown?`<div class="glass ex m0"><p class="who">${tx('Ta réponse','Your answer')}</p>${lineHTML(q.s,true,'a')}</div>`:`<div class="glass ex"><p class="who">${tx('Réponds à voix haute','Answer out loud')}</p><p style="margin:4px 0 0;color:var(--mute)">${(S.smask||0)<3?esc(S.lang==='en'?q.s.en:q.s.fr):tx('Essaie sans aide.','Try without help.')}</p></div>`);
     B.querySelectorAll('.ln').forEach(b=>b.onclick=()=>playSrc(b.dataset.k==='q'?q.q.file:q.s.file))};
   draw();if(q.q)setTimeout(()=>playSrc(q.q.file),250);
-  foot(`<button class="btn primary wide" id="cShow">${IC.eye} ${tx('Voir la réponse','Show the answer')}</button>`);
-  $('cShow').onclick=()=>{shown=true;draw();playSrc(q.s.file);foot(`<div class="pair"><button class="btn wide" id="cNo">${tx('À revoir','Again')}</button><button class="btn primary wide" id="cYes">${tx('Je l\'ai dit','I said it')}</button></div>`);
+  foot(`<ion-button expand="block" id="cShow">${IC.eye} ${tx('Voir la réponse','Show the answer')}</ion-button>`);
+  $('cShow').onclick=()=>{shown=true;draw();playSrc(q.s.file);foot(`<div class="pair"><ion-button expand="block" color="light" id="cNo">${tx('À revoir','Again')}</ion-button><ion-button expand="block" id="cYes">${tx('Je l\'ai dit','I said it')}</ion-button></div>`);
     $('cNo').onclick=()=>{haptic();if(!q.retry)Q.push(Object.assign({},q,{retry:true}));qi++;step()};
     $('cYes').onclick=()=>{if(!q.retry)firstOk++;sfx.ok();haptic('ok');qi++;step()}}};
 
@@ -1368,7 +1388,7 @@ function onboarding(){$('session').classList.remove('hidden');$('sBar').style.wi
     $('sBody').querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{g=+x.dataset.g;haptic();draw()});
     $('sBody').querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{b=+x.dataset.b;haptic();draw()});
     $('onbLang').onclick=e=>{const x=e.target.closest('button');if(!x||x.dataset.l===S.lang)return;S.lang=x.dataset.l;save();location.reload()}};
-  draw();foot(`<button class="btn primary wide" id="onbGo">Commencer la première leçon</button>`);
+  draw();foot(`<ion-button expand="block" id="onbGo">Commencer la première leçon</ion-button>`);
   $('onbGo').onclick=()=>{S.goal=g;S.base=b;S.onboarded=true;save();b>1?startHsk(b):startSons('tons')}}
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)render()});

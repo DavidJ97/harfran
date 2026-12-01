@@ -287,7 +287,10 @@
   "Les 600 caractères de base ·": "The 600 core characters ·",
   "Mon histoire · à réciter chaque jour": "My story · recite it every day",
   "Ta conversation, comme une chanson": "Your conversation, like a song",
-  "Histoire récitée": "Story recited"
+  "Histoire récitée": "Story recited",
+  "Mots les plus utilisés": "Most used words",
+  "Les 600 caractères de base": "The 600 core characters",
+  "Phrases les plus utiles": "Most useful sentences"
  },
  "regex": [
   [

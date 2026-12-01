@@ -125,6 +125,11 @@ subprocess.run(["pyftsubset", HAN_OTF, f"--text={text}", "--flavor=woff2",
                 f"--output-file={OUT}/fonts/han.woff2", "--layout-features=*"], check=True)
 
 os.makedirs(f"{OUT}/lib", exist_ok=True)
+shutil.rmtree(f"{OUT}/lib/ionic", ignore_errors=True)  # Ionic (MIT) : composants d'interface natifs
+shutil.copytree("node_modules/@ionic/core/dist/ionic", f"{OUT}/lib/ionic/dist/ionic")
+os.makedirs(f"{OUT}/lib/ionic/css/palettes", exist_ok=True)
+shutil.copy("node_modules/@ionic/core/css/ionic.bundle.css", f"{OUT}/lib/ionic/css/ionic.bundle.css")
+shutil.copy("node_modules/@ionic/core/css/palettes/dark.system.css", f"{OUT}/lib/ionic/css/palettes/dark.system.css")
 shutil.copy("node_modules/chart.js/dist/chart.umd.js", f"{OUT}/lib/chart.umd.js")
 shutil.copy("node_modules/@supabase/supabase-js/dist/umd/supabase.js", f"{OUT}/lib/supabase.js")
 if not os.path.exists(f"{OUT}/config.js"):
