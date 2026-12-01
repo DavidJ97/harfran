@@ -58,9 +58,10 @@ for lv in range(1, 7):
         if s in seen:
             continue
         seen.add(s)
-        f0 = w["forms"][0]
+        BAD = r"(surname|variant of|abbr\.|used in|old variant|see |CL:|Japanese variant)"
+        f0 = next((f for f in w["forms"] if any(not re.match(BAD, m) for m in f["meanings"])), w["forms"][0])
         mean = fr(s, f0["transcriptions"]["numeric"]) or charwise(s)
-        ms = [re.sub(r"\s*\([^)]*\)", "", m).strip() for m in f0["meanings"] if not re.match(r"(surname|variant of|abbr\.|used in|old variant|see |CL:)", m)]
+        ms = [re.sub(r"\s*\([^)]*\)", "", m).strip() for m in f0["meanings"] if not re.match(BAD, m)]
         en = "; ".join([m for m in ms if m][:2]) or "; ".join(f0["meanings"][:1])
         words.append({"w": s, "p": f0["transcriptions"]["pinyin"], "n": f0["transcriptions"]["numeric"],
                       "lv": lv, "fq": w.get("frequency") or 99999, "fr": mean, "en": en})

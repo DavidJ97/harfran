@@ -1,0 +1,1212 @@
+{
+"_doc": "Images faites main pour les mots grammaticaux et abstraits. f:<nom Fluent Emoji> ou l:<nom Lucide>. Une même icône garde toujours le même sens (ex. l:ban = négation).",
+"我": [
+"f:Person raising hand"
+],
+"你": [
+"f:Backhand index pointing right"
+],
+"您": [
+"f:Backhand index pointing right",
+"f:Crown"
+],
+"他": [
+"f:Man"
+],
+"她": [
+"f:Woman"
+],
+"它": [
+"f:Dog face"
+],
+"我们": [
+"f:Person raising hand",
+"f:People hugging"
+],
+"你们": [
+"f:Backhand index pointing right",
+"f:People hugging"
+],
+"他们": [
+"f:Man",
+"f:People hugging"
+],
+"她们": [
+"f:Woman",
+"f:People hugging"
+],
+"的": [
+"l:link"
+],
+"了": [
+"l:circle-check"
+],
+"吗": [
+"l:circle-help"
+],
+"呢": [
+"l:message-circle-question"
+],
+"吧": [
+"l:thumbs-up"
+],
+"着": [
+"l:loader"
+],
+"过": [
+"l:history"
+],
+"得": [
+"l:arrow-right"
+],
+"地": [
+"l:wand-sparkles"
+],
+"不": [
+"l:ban"
+],
+"没": [
+"l:ban",
+"l:package-open"
+],
+"没有": [
+"l:ban",
+"l:package-open"
+],
+"别": [
+"f:Raised hand"
+],
+"是": [
+"l:equal"
+],
+"有": [
+"f:Open hands"
+],
+"在": [
+"f:Round pushpin"
+],
+"和": [
+"l:plus"
+],
+"也": [
+"l:copy-plus"
+],
+"都": [
+"l:infinity"
+],
+"很": [
+"l:chevrons-up"
+],
+"太": [
+"l:triangle-alert",
+"l:chevrons-up"
+],
+"最": [
+"f:Trophy"
+],
+"更": [
+"l:trending-up"
+],
+"还": [
+"l:repeat"
+],
+"再": [
+"l:repeat-1"
+],
+"又": [
+"l:repeat"
+],
+"就": [
+"l:zap"
+],
+"才": [
+"l:hourglass"
+],
+"但是": [
+"l:split"
+],
+"可是": [
+"l:split"
+],
+"但": [
+"l:split"
+],
+"因为": [
+"l:link-2",
+"l:arrow-left"
+],
+"所以": [
+"l:arrow-right"
+],
+"如果": [
+"l:git-branch"
+],
+"虽然": [
+"l:scale"
+],
+"或者": [
+"l:git-fork"
+],
+"还是": [
+"l:git-fork"
+],
+"然后": [
+"l:arrow-right-to-line"
+],
+"已经": [
+"l:clock",
+"l:circle-check"
+],
+"正在": [
+"l:loader"
+],
+"一起": [
+"f:People hugging"
+],
+"一定": [
+"l:badge-check"
+],
+"可能": [
+"l:circle-dashed"
+],
+"也许": [
+"l:circle-dashed"
+],
+"应该": [
+"l:list-checks"
+],
+"必须": [
+"l:octagon-alert"
+],
+"能": [
+"f:Flexed biceps"
+],
+"会": [
+"f:Light bulb"
+],
+"可以": [
+"l:circle-check-big"
+],
+"要": [
+"l:target"
+],
+"想": [
+"f:Thought balloon"
+],
+"需要": [
+"l:hand-helping"
+],
+"什么": [
+"l:circle-help"
+],
+"谁": [
+"l:user-round-search"
+],
+"哪": [
+"l:search"
+],
+"哪儿": [
+"l:map-pin",
+"l:circle-help"
+],
+"哪里": [
+"l:map-pin",
+"l:circle-help"
+],
+"怎么": [
+"l:settings",
+"l:circle-help"
+],
+"怎么样": [
+"l:thumbs-up",
+"l:circle-help"
+],
+"为什么": [
+"l:circle-help",
+"l:lightbulb"
+],
+"多少": [
+"l:hash",
+"l:circle-help"
+],
+"几": [
+"l:hash"
+],
+"这": [
+"f:Backhand index pointing down"
+],
+"那": [
+"f:Backhand index pointing right"
+],
+"这儿": [
+"f:Backhand index pointing down",
+"f:Round pushpin"
+],
+"那儿": [
+"f:Backhand index pointing right",
+"f:Round pushpin"
+],
+"这里": [
+"f:Backhand index pointing down",
+"f:Round pushpin"
+],
+"那里": [
+"f:Backhand index pointing right",
+"f:Round pushpin"
+],
+"这个": [
+"f:Backhand index pointing down"
+],
+"那个": [
+"f:Backhand index pointing right"
+],
+"个": [
+"l:box"
+],
+"本": [
+"f:Closed book"
+],
+"杯": [
+"f:Cup with straw"
+],
+"张": [
+"f:Page facing up"
+],
+"件": [
+"f:T-shirt"
+],
+"块": [
+"f:Coin"
+],
+"次": [
+"l:repeat-1"
+],
+"些": [
+"l:layers"
+],
+"点": [
+"f:Mantelpiece clock"
+],
+"岁": [
+"f:Birthday cake"
+],
+"把": [
+"f:Raised hand",
+"l:arrow-right"
+],
+"被": [
+"l:arrow-left"
+],
+"给": [
+"f:Wrapped gift"
+],
+"对": [
+"l:check"
+],
+"从": [
+"l:log-out"
+],
+"到": [
+"l:log-in"
+],
+"向": [
+"l:navigation"
+],
+"跟": [
+"f:People hugging"
+],
+"比": [
+"l:scale"
+],
+"为": [
+"l:target"
+],
+"关于": [
+"f:Speech balloon",
+"l:target"
+],
+"今天": [
+"f:Calendar"
+],
+"明天": [
+"f:Calendar",
+"l:arrow-right"
+],
+"昨天": [
+"f:Calendar",
+"l:arrow-left"
+],
+"现在": [
+"f:Watch"
+],
+"时候": [
+"f:Mantelpiece clock"
+],
+"以后": [
+"l:arrow-right"
+],
+"以前": [
+"l:arrow-left"
+],
+"好": [
+"f:Thumbs up"
+],
+"大": [
+"l:maximize-2"
+],
+"小": [
+"l:minimize-2"
+],
+"多": [
+"l:chevrons-up"
+],
+"少": [
+"l:chevrons-down"
+],
+"上": [
+"l:arrow-up"
+],
+"下": [
+"l:arrow-down"
+],
+"里": [
+"l:square-dashed"
+],
+"中": [
+"l:circle-dot"
+],
+"左": [
+"l:arrow-left"
+],
+"右": [
+"l:arrow-right"
+],
+"前": [
+"l:arrow-up"
+],
+"后": [
+"l:arrow-down"
+],
+"一": [
+"l:dice-1"
+],
+"二": [
+"l:dice-2"
+],
+"两": [
+"l:dice-2"
+],
+"三": [
+"l:dice-3"
+],
+"四": [
+"l:dice-4"
+],
+"五": [
+"l:dice-5"
+],
+"六": [
+"l:dice-6"
+],
+"七": [
+"l:hash"
+],
+"八": [
+"l:hash"
+],
+"九": [
+"l:hash"
+],
+"十": [
+"l:hash"
+],
+"说": [
+"f:Speaking head"
+],
+"看": [
+"f:Eyes"
+],
+"听": [
+"f:Ear"
+],
+"吃": [
+"f:Fork and knife with plate"
+],
+"喝": [
+"f:Cup with straw"
+],
+"去": [
+"l:log-out"
+],
+"来": [
+"l:log-in"
+],
+"走": [
+"f:Person walking"
+],
+"跑": [
+"f:Person running"
+],
+"坐": [
+"f:Chair"
+],
+"买": [
+"f:Shopping cart"
+],
+"卖": [
+"f:Money with wings"
+],
+"做": [
+"f:Hammer and wrench"
+],
+"学": [
+"f:Books"
+],
+"学习": [
+"f:Books"
+],
+"工作": [
+"f:Briefcase"
+],
+"喜欢": [
+"f:Red heart"
+],
+"爱": [
+"f:Red heart"
+],
+"知道": [
+"f:Light bulb"
+],
+"认识": [
+"f:Handshake"
+],
+"觉得": [
+"f:Thought balloon"
+],
+"睡觉": [
+"f:Sleeping face"
+],
+"起床": [
+"f:Bed",
+"l:arrow-up"
+],
+"打电话": [
+"f:Telephone receiver"
+],
+"回": [
+"l:undo-2"
+],
+"开": [
+"l:lock-open"
+],
+"关": [
+"l:lock"
+],
+"等": [
+"f:Hourglass not done"
+],
+"找": [
+"f:Magnifying glass tilted left"
+],
+"写": [
+"f:Writing hand"
+],
+"读": [
+"f:Open book"
+],
+"问": [
+"l:circle-help"
+],
+"告诉": [
+"f:Speaking head",
+"f:Ear"
+],
+"帮助": [
+"f:Handshake"
+],
+"帮": [
+"f:Handshake"
+],
+"请": [
+"f:Folded hands"
+],
+"谢谢": [
+"f:Folded hands"
+],
+"对不起": [
+"f:Pensive face"
+],
+"没关系": [
+"f:Slightly smiling face"
+],
+"再见": [
+"f:Waving hand"
+],
+"你好": [
+"f:Waving hand"
+],
+"欢迎": [
+"f:Open hands"
+],
+"真": [
+"l:badge-check"
+],
+"年": [
+"f:Spiral calendar"
+],
+"用": [
+"f:Hammer and wrench"
+],
+"天": [
+"f:Sun"
+],
+"出": [
+"l:log-out"
+],
+"事": [
+"f:Clipboard"
+],
+"时间": [
+"f:Hourglass done"
+],
+"打": [
+"f:Oncoming fist"
+],
+"快": [
+"f:Rocket"
+],
+"话": [
+"f:Speech balloon"
+],
+"起来": [
+"f:Person standing"
+],
+"起": [
+"l:arrow-up"
+],
+"非常": [
+"l:chevrons-up",
+"l:chevrons-up"
+],
+"东西": [
+"f:Package"
+],
+"重要": [
+"f:Red exclamation mark"
+],
+"出来": [
+"l:log-out"
+],
+"行": [
+"f:OK hand"
+],
+"放": [
+"f:Raised hand",
+"f:Package"
+],
+"朋友": [
+"f:People hugging"
+],
+"住": [
+"f:House"
+],
+"拿": [
+"f:Raised hand"
+],
+"高": [
+"l:arrow-up-to-line"
+],
+"正": [
+"l:check"
+],
+"先": [
+"f:1st place medal"
+],
+"准备": [
+"f:Backpack"
+],
+"进": [
+"l:log-in"
+],
+"国家": [
+"f:Classical building"
+],
+"小时": [
+"f:Hourglass done"
+],
+"穿": [
+"f:T-shirt"
+],
+"们": [
+"f:People hugging"
+],
+"身上": [
+"f:Person standing"
+],
+"干": [
+"f:Desert"
+],
+"外": [
+"l:square-arrow-out-up-right"
+],
+"妈": [
+"f:Woman"
+],
+"妈妈": [
+"f:Woman"
+],
+"错": [
+"f:Cross mark"
+],
+"难": [
+"f:Weary face"
+],
+"间": [
+"l:between-horizontal-start"
+],
+"回家": [
+"f:House",
+"f:Person walking"
+],
+"真的": [
+"l:badge-check"
+],
+"远": [
+"f:Milky way"
+],
+"儿子": [
+"f:Boy"
+],
+"明白": [
+"f:Light bulb"
+],
+"记得": [
+"f:Brain"
+],
+"歌": [
+"f:Musical notes"
+],
+"半": [
+"l:circle-slash-2"
+],
+"中国": [
+"f:Classical building",
+"f:Red paper lantern"
+],
+"元": [
+"f:Coin"
+],
+"楼": [
+"f:Office building"
+],
+"介绍": [
+"f:Handshake",
+"f:Speaking head"
+],
+"下午": [
+"f:Sun",
+"f:Mantelpiece clock"
+],
+"出去": [
+"f:Door",
+"f:Person walking"
+],
+"唱": [
+"f:Microphone"
+],
+"医生": [
+"f:Stethoscope"
+],
+"今年": [
+"f:Spiral calendar",
+"f:Round pushpin"
+],
+"忙": [
+"f:Man juggling"
+],
+"女儿": [
+"f:Girl"
+],
+"去年": [
+"f:Spiral calendar",
+"f:Left arrow"
+],
+"热": [
+"f:Hot face"
+],
+"试": [
+"f:Test tube"
+],
+"第": [
+"f:1st place medal"
+],
+"差": [
+"f:Thumbs down"
+],
+"教": [
+"f:Teacher"
+],
+"不用": [
+"l:ban",
+"f:hammer and wrench"
+],
+"忘": [
+"f:Face with spiral eyes"
+],
+"认真": [
+"f:Face with monocle"
+],
+"冷": [
+"f:Cold face"
+],
+"常": [
+"l:repeat"
+],
+"早上": [
+"f:Sunrise"
+],
+"哥": [
+"f:Man"
+],
+"累": [
+"f:Tired face"
+],
+"打开": [
+"l:lock-open"
+],
+"病人": [
+"f:Face with thermometer"
+],
+"休息": [
+"f:Person in lotus position"
+],
+"班": [
+"f:School"
+],
+"坏": [
+"f:Thumbs down"
+],
+"一边": [
+"l:panel-left"
+],
+"洗": [
+"f:Soap"
+],
+"忘记": [
+"f:Face with spiral eyes"
+],
+"饿": [
+"f:Fork and knife with plate",
+"f:Face with open mouth"
+],
+"上班": [
+"f:Briefcase",
+"f:Right arrow"
+],
+"姐姐": [
+"f:Woman"
+],
+"课": [
+"f:Notebook"
+],
+"国": [
+"f:Classical building"
+],
+"一半": [
+"l:circle-slash-2"
+],
+"家人": [
+"f:People hugging"
+],
+"有时": [
+"l:circle-dashed"
+],
+"小姐": [
+"f:Woman"
+],
+"进去": [
+"f:Door",
+"f:Right arrow"
+],
+"哥哥": [
+"f:Man"
+],
+"没什么": [
+"f:Slightly smiling face"
+],
+"路上": [
+"f:Motorway"
+],
+"考试": [
+"f:Memo"
+],
+"有时候": [
+"l:circle-dashed"
+],
+"旁边": [
+"l:panel-right"
+],
+"同学": [
+"f:Student"
+],
+"进来": [
+"f:Door",
+"f:Left arrow"
+],
+"见面": [
+"f:Handshake"
+],
+"女生": [
+"f:Girl"
+],
+"星期": [
+"f:Spiral calendar"
+],
+"妹妹": [
+"f:Girl"
+],
+"生气": [
+"f:Pouting face"
+],
+"一会儿": [
+"f:Hourglass not done"
+],
+"记住": [
+"f:Brain"
+],
+"知识": [
+"f:Books",
+"f:Brain"
+],
+"机场": [
+"f:Airplane departure"
+],
+"学院": [
+"f:School"
+],
+"老人": [
+"f:Old man"
+],
+"那边": [
+"f:Backhand index pointing right"
+],
+"弟弟": [
+"f:Boy"
+],
+"在家": [
+"f:House"
+],
+"明年": [
+"f:Spiral calendar",
+"f:Right arrow"
+],
+"妹": [
+"f:Girl"
+],
+"中午": [
+"f:Sun",
+"f:Mantelpiece clock"
+],
+"干什么": [
+"l:circle-help"
+],
+"常常": [
+"l:repeat"
+],
+"这边": [
+"f:Backhand index pointing down"
+],
+"男生": [
+"f:Boy"
+],
+"奶奶": [
+"f:Old woman"
+],
+"唱歌": [
+"f:Microphone",
+"f:Musical notes"
+],
+"女朋友": [
+"f:Woman",
+"f:Red heart"
+],
+"上课": [
+"f:School",
+"f:Right arrow"
+],
+"爷爷": [
+"f:Old man"
+],
+"新年": [
+"f:Fireworks"
+],
+"男朋友": [
+"f:Man",
+"f:Red heart"
+],
+"下班": [
+"f:Briefcase",
+"f:Left arrow"
+],
+"姐": [
+"f:Woman"
+],
+"白天": [
+"f:Sun"
+],
+"晚饭": [
+"f:Crescent moon",
+"f:Steaming bowl"
+],
+"开玩笑": [
+"f:Face with tears of joy"
+],
+"国外": [
+"f:Globe showing Europe-Africa"
+],
+"商场": [
+"f:Department store"
+],
+"楼下": [
+"f:Office building",
+"f:Down arrow"
+],
+"外国": [
+"f:Globe showing Europe-Africa"
+],
+"生病": [
+"f:Face with thermometer"
+],
+"大学生": [
+"f:Student"
+],
+"北京": [
+"f:Classical building"
+],
+"有用": [
+"f:Hammer and wrench",
+"f:Thumbs up"
+],
+"午饭": [
+"f:Sun",
+"f:Steaming bowl"
+],
+"机票": [
+"f:Airplane",
+"f:Ticket"
+],
+"楼上": [
+"f:Office building",
+"f:Up arrow"
+],
+"打球": [
+"f:Basketball"
+],
+"放假": [
+"f:Beach with umbrella"
+],
+"有名": [
+"f:Star"
+],
+"中文": [
+"f:Scroll"
+],
+"弟": [
+"f:Boy"
+],
+"电视机": [
+"f:Television"
+],
+"早饭": [
+"f:Sunrise",
+"f:Bread"
+],
+"一点儿": [
+"l:minimize-2"
+],
+"放学": [
+"f:School",
+"f:Person walking"
+],
+"半天": [
+"f:Sun",
+"f:Hourglass not done"
+],
+"星期天": [
+"f:Spiral calendar",
+"f:Sun"
+],
+"看病": [
+"f:Stethoscope"
+],
+"前天": [
+"f:Spiral calendar",
+"f:Left arrow",
+"f:Left arrow"
+],
+"后天": [
+"f:Spiral calendar",
+"f:Right arrow",
+"f:Right arrow"
+],
+"渴": [
+"f:Droplet"
+],
+"下课": [
+"f:School",
+"f:Left arrow"
+],
+"请假": [
+"f:Beach with umbrella",
+"f:Folded hands"
+],
+"外语": [
+"f:Globe showing Europe-Africa",
+"f:Speech balloon"
+],
+"没事儿": [
+"f:Slightly smiling face"
+],
+"小学生": [
+"f:Child"
+],
+"外边": [
+"l:square-arrow-out-up-right"
+],
+"中学生": [
+"f:Student"
+],
+"星期日": [
+"f:Spiral calendar",
+"f:Sun"
+],
+"课本": [
+"f:Closed book"
+],
+"汉语": [
+"f:Scroll",
+"f:Speaking head"
+],
+"打车": [
+"f:Taxi"
+],
+"不客气": [
+"f:Slightly smiling face"
+],
+"下边": [
+"l:arrow-down"
+],
+"汉字": [
+"f:Scroll"
+],
+"请进": [
+"f:Door",
+"f:Folded hands"
+],
+"好玩儿": [
+"f:Video game"
+],
+"前边": [
+"l:arrow-up"
+],
+"教学楼": [
+"f:School"
+],
+"网友": [
+"f:Globe with meridians",
+"f:People hugging"
+],
+"半年": [
+"f:Spiral calendar"
+],
+"面条儿": [
+"f:Steaming bowl"
+],
+"手": [
+"f:Raised hand"
+],
+"头": [
+"f:Bust in silhouette"
+],
+"脚": [
+"f:Foot"
+],
+"眼睛": [
+"f:Eye"
+],
+"嘴": [
+"f:Mouth"
+],
+"耳朵": [
+"f:Ear"
+],
+"人": [
+"f:Person standing"
+],
+"家": [
+"f:House"
+],
+"学校": [
+"f:School"
+],
+"老师": [
+"f:Teacher"
+],
+"学生": [
+"f:Student"
+],
+"医院": [
+"f:Hospital"
+],
+"饭店": [
+"f:Fork and knife with plate"
+],
+"商店": [
+"f:Convenience store"
+],
+"米饭": [
+"f:Cooked rice"
+],
+"茶": [
+"f:Teacup without handle"
+],
+"水": [
+"f:Droplet"
+],
+"钱": [
+"f:Coin"
+],
+"书": [
+"f:Closed book"
+],
+"红": [
+"f:Red circle"
+],
+"白": [
+"f:White circle"
+],
+"黑": [
+"f:Black circle"
+],
+"火": [
+"f:Fire"
+],
+"车": [
+"f:Automobile"
+],
+"电脑": [
+"f:Desktop computer"
+],
+"东": [
+"l:arrow-right"
+],
+"西": [
+"l:arrow-left"
+],
+"南": [
+"l:arrow-down"
+],
+"北": [
+"l:arrow-up"
+]
+}
