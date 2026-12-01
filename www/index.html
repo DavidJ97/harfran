@@ -330,6 +330,7 @@ select option{color:#111}
       <div><h2 id="todayT">Objectif du jour</h2><p id="todayP"></p></div>
       <img class="mascot" src="img/bao.png" alt="">
     </div>
+    <button class="glass next" id="d600Btn"><div class="han" style="font:700 20px var(--ion-font-family);letter-spacing:-.02em">600</div><div><div class="t">Défi des 600 caractères</div><div class="s" id="d600P"></div></div><span class="go"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></span></button>
     <button class="glass next" id="nextBtn"><div class="han" id="nextHan">一</div><div><div class="t" id="nextT"></div><div class="s" id="nextS"></div></div><span class="go"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></span></button>
     <div class="sec">Mon histoire</div>
     <button class="glass essc" id="storyBtn"><img class="mascot" src="img/bao.png" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Ta conversation à réciter</div><div class="s" id="storyP"></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></span></button>
@@ -586,6 +587,7 @@ function render(){
   ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings})[view]()}
 
 function renderLearn(){renderHsk().then(renderV3);renderFil();renderStoryCard();
+  {const D=Object.assign({best:0,today:{}},S.d600||{}),t=D.today&&D.today[dkey()];$('d600P').textContent=t!=null?tx(`Aujourd'hui ${t} · record ${D.best}`,`Today ${t} · best ${D.best}`):tx(`Record ${D.best} · pas encore joué aujourd'hui`,`Best ${D.best} · not played today`)}
   const xp=xpToday(),g=S.goal,p=Math.min(1,xp/g);
   $('ringArc').style.strokeDashoffset=97.4*(1-p);$('ringTxt').textContent=Math.min(xp,g)+'/'+g;
   $('todayT').textContent=p>=1?'Objectif atteint':doneToday()?'Série gardée aujourd\'hui':'Objectif du jour';
@@ -1021,7 +1023,7 @@ async function startTop(kind){const T=await topData(),t=dkey();let items;
   else{const due=T.s.filter(id=>S.phr[id]&&S.phr[id].due<=t),nw=T.s.filter(id=>!S.phr[id]);
     items=[...due.slice(0,4),...nw].slice(0,8).map(id=>({t:'card',s:SEB[id],x:{c:id},k:'p'})).filter(q=>q.s)}
   if(!items.length)return;mode='top';Q=items;begin()}
-$('topW').onclick=()=>startTop('w');$('topH').onclick=()=>start600();$('topS').onclick=()=>startTop('s');
+$('topW').onclick=()=>startTop('w');$('topH').onclick=()=>start600();$('d600Btn').onclick=()=>{haptic();start600()};$('topS').onclick=()=>startTop('s');
 MSTEP.card=(q,B)=>{let shown=false;const isW=q.k==='w',isH=q.k==='h',x=q.x,s=q.s;
   if(isH){const draw=()=>{B.innerHTML=kind(IC.pen,tx('Caractère de base','Core character'))+`<div class="glass stage tricard"><div class="hero-han" style="font-size:96px;margin:4px 0 0">${colorHz(x.c)}</div><div class="py">${colorPy(pyOf(x.c))}</div>
       ${shown?`<div class="mean">${esc((S.lang==='en'?x.en:x.fr)||x.fr||x.en)}</div>${x.ex.length?`<p class="meta" style="margin:10px 0 6px">${tx('On le retrouve dans','You find it in')}</p><div style="display:grid;gap:6px">${x.ex.map(w=>`<ion-button color="light" data-w="${esc(w)}" style="justify-content:flex-start;min-height:44px;text-align:left"><b style="font-family:'Noto Serif SC',serif;font-size:20px">${colorHz(w)}</b><span style="color:var(--mute);font-size:14px">${esc(WL[w]?meanW(WL[w]).split(/[,;]/)[0]:'')}</span></ion-button>`).join('')}</div>`:''}`:`<p class="meta">${tx('Tu sais ce que ce caractère veut dire ?','Do you know what this character means?')}</p>`}
@@ -1104,7 +1106,7 @@ async function startReview(){await hskData();mode='review';const wt=['wmean','wf
     ...dueW().slice(0,14).map(w=>({t:wt[Math.random()*wt.length|0],x:WL[w],k:'w'})).filter(q=>q.x),
     ...(await extraData(),dueP().slice(0,6).map(id=>ESS.find(s=>s.id===id)||SEB[id]).filter(Boolean).map(s=>({t:Math.random()<.5?'pmean':'build',x:{c:s.id},s,k:'p'})))]);begin()}
 function begin(){qi=0;n0=Q.filter(q=>!['intro','story','disc','read','chant','pdisc'].includes(q.t)).length;firstOk=0;missed=new Set();$('sClose').classList.remove('hidden');$('session').classList.remove('hidden');step()}
-$('sClose').onclick=()=>{if(qi>=Q.length||mode==='d600'){save();return closeSession()}
+$('sClose').onclick=()=>{if(mode==='d600'){$('rStop')&&$('rStop').click();return closeSession()}if(qi>=Q.length)return closeSession();
   modal(`<h3>Quitter ${mode==='review'?'la révision':mode==='listen'?'l\'écoute':'la leçon'} ?</h3><p>Ta progression dans cette séance sera perdue.</p><div class="pair"><ion-button expand="block" color="light" data-close>Continuer</ion-button><ion-button expand="block" color="danger" fill="outline" id="quitBtn">Quitter</ion-button></div>`,
     ()=>{$('quitBtn').onclick=()=>{closeModal();closeSession()}})};
 function closeSession(){stopChant();try{writer&&writer.cancelQuiz()}catch(e){}$('session').classList.add('hidden');render()}
@@ -1342,23 +1344,26 @@ const TH=()=>{const ink=cssv('--ion-text-color')||'#000',inkR=cssv('--ion-text-c
 /* ---------- défi des 600 : du 1er au 600e caractère sans faute, une erreur et on repart de 0 ---------- */
 const PALIERS=[10,25,50,100,150,200,300,400,500,600];
 const short=t=>String(t||'').replace(/\([^)]*\)/g,'').split(/[,;]/)[0].trim();
-async function start600(){const T=await topData();S.d600=Object.assign({cur:0,best:0,runs:0},S.d600||{});mode='d600';Q=[{t:'run',x:{c:'d600'}}];begin()}
+async function start600(){const T=await topData();S.d600=Object.assign({cur:0,best:0,runs:0,today:{}},S.d600||{});S.d600.cur=0;mode='d600';Q=[{t:'run',x:{c:'d600'}}];begin()}
 MSTEP.run=(q,B)=>{const T=TOP,H=T.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=en?(x[3]||x[2]):x[2];return short(t)||String(t).replace(/[()]/g,'').split(/[,;]/)[0].trim()||x[0]};
   const ask=()=>{if(D.cur>=H.length){won();return}const x=H[D.cur],right=sense(x);
-    const pool=shuffle(H.filter(y=>y[0]!==x[0]&&sense(y)!==right)).slice(0,3),opts=shuffle([x,...pool]);
+    const seen=new Set([right]),pool=[];for(const y of shuffle(H.slice())){if(y[0]!==x[0]&&!seen.has(sense(y))){seen.add(sense(y));pool.push(y)}if(pool.length===9)break}const opts=shuffle([x,...pool]);
     const next=PALIERS.find(p=>p>D.cur)||H.length;$('sBar').style.width=(D.cur/H.length*100)+'%';
     B.innerHTML=`<div class="run-top"><div><b>${D.cur}</b><small> / ${H.length}</small></div><div class="run-meta">${tx('Palier','Next')} ${next} · ${tx('record','best')} ${D.best}</div></div>
-      <div class="glass stage" style="padding:22px 18px"><div class="hero-han" style="font-size:104px;margin:0">${colorHz(x[0])}</div><div class="py" id="rPy" style="visibility:hidden;margin-top:4px">${colorPy(pyOf(x[0]))}</div></div>
-      <div class="opts" style="grid-template-columns:1fr;margin-top:12px">${opts.map(o=>`<button class="glass opt" data-c="${esc(o[0])}" style="min-height:56px">${esc(sense(o))}</button>`).join('')}</div>`;
-    foot(`<ion-button expand="block" color="light" id="rStop">${tx('Arrêter ici','Stop here')}</ion-button>`);$('rStop').onclick=()=>{save();closeSession()};
+      <div class="glass stage" style="padding:12px 18px 10px"><div class="hero-han" style="font-size:80px;margin:0">${colorHz(x[0])}</div><div class="py" id="rPy" style="visibility:hidden;margin-top:0;font-size:20px">${colorPy(pyOf(x[0]))}</div></div>
+      <p class="meta" style="margin:10px 4px 6px">${tx('Ça veut dire…','It means…')}</p>
+      <div class="opts" style="grid-template-columns:1fr 1fr;gap:8px">${opts.map(o=>`<button class="glass opt" data-c="${esc(o[0])}" style="min-height:52px;font-size:15px;padding:6px 8px;line-height:1.25">${esc(sense(o))}</button>`).join('')}</div>`;
+    foot(`<ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button>`);$('rStop').onclick=()=>{endRun();closeSession()};
     let locked=false;B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;locked=true;const ok=b.dataset.c===x[0];
       B.querySelectorAll('.opt').forEach(o=>{if(o.dataset.c===x[0])o.classList.add('ok');else if(o===b)o.classList.add('no')});$('rPy').style.visibility='visible';sayW(x[0]);
-      if(ok){sfx.ok();haptic('ok');gradeH(x[0],true);D.cur++;if(D.cur>D.best)D.best=D.cur;save();const hit=PALIERS.includes(D.cur);
+      if(ok){sfx.ok();haptic('ok');gradeH(x[0],true);D.cur++;if(D.cur>D.best)D.best=D.cur;dayScore();save();const hit=PALIERS.includes(D.cur);
         setTimeout(()=>hit?palier():ask(),hit?600:650)}
-      else{sfx.no&&sfx.no();haptic('no');gradeH(x[0],false);const lost=D.cur;D.cur=0;D.runs++;save();
+      else{sfx.no&&sfx.no();haptic('no');gradeH(x[0],false);const lost=D.cur;endRun();
         B.insertAdjacentHTML('beforeend',`<div class="glass" style="padding:16px;margin-top:12px;text-align:center"><b style="font-size:18px">${tx('Retour à 0','Back to 0')}</b><p class="meta" style="margin:4px 0 0">${colorHz(x[0])} = ${esc(sense(x))} · ${tx('tu étais à','you were at')} ${lost} · ${tx('record','best')} ${D.best}</p></div>`);
         foot(`<div class="pair"><ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button><ion-button expand="block" id="rAgain">${tx('Recommencer','Start again')}</ion-button></div>`);
         $('rStop').onclick=()=>closeSession();$('rAgain').onclick=ask}}};
+  const dayScore=()=>{D.today=D.today||{};const k=dkey();D.today={[k]:Math.max(D.today[k]||0,D.cur)}};
+  const endRun=()=>{dayScore();if(D.cur>0)D.runs++;D.cur=0;save()};
   const palier=()=>{B.innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><h2>${tx('Palier','Milestone')} ${D.cur}</h2><p>${tx('Sans une seule erreur.','Without a single mistake.')}</p></div>`;
     addXP(10);extendStreak();save();foot(`<ion-button expand="block" id="rGo">${tx('Continuer','Keep going')}</ion-button>`);$('rGo').onclick=ask};
   const won=()=>{B.innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><h2>600 / 600</h2><p>${tx('Tu connais les 600 caractères de base.','You know all 600 core characters.')}</p></div>`;
