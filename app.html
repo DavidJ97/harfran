@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Les 214 clés du chinois</title>
+<style>
+:root{--bg:#fff8ec;--ink:#2b2140;--red:#e8483b;--yel:#ffc83d;--grn:#3cb371;--blu:#3b82f6;--card:#fff;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--red);color:#fff;position:sticky;top:0;z-index:5}
+header h1{font-size:20px;margin:0;flex:1}
+header button{background:#fff3;border:0;color:#fff;font-size:22px;border-radius:12px;padding:6px 12px;cursor:pointer}
+.stars{font-weight:bold;background:#0002;padding:4px 10px;border-radius:20px}
+main{max-width:720px;margin:0 auto;padding:16px}
+.hidden{display:none!important}
+.intro{font-size:16px;line-height:1.4;margin:4px 0 14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lvl{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px;cursor:pointer;box-shadow:0 4px 0 var(--ink);text-align:center}
+.lvl:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.lvl .big{font-size:38px;font-family:"KaiTi","STKaiti","Noto Serif SC",serif}
+.lvl .t{font-weight:bold}
+.lvl .s{font-size:13px;opacity:.75}
+.bar{height:8px;background:#eee;border-radius:8px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.ch{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:6px;text-align:center;cursor:pointer;position:relative}
+.ch b{display:block;font-size:42px;font-family:"KaiTi","STKaiti","Noto Serif SC",serif;font-weight:normal}
+.ch small{font-size:12px}
+.ch.done{background:#e9f9ef;border-color:var(--grn)}
+.ch.done:after{content:"⭐";position:absolute;top:-8px;right:-6px}
+.btn{border:3px solid var(--ink);border-radius:16px;padding:12px 16px;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 4px 0 var(--ink);background:var(--yel);color:var(--ink);font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.g{background:var(--grn);color:#fff}.btn.b{background:var(--blu);color:#fff}.btn.w{background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:16px;text-align:center}
+#target{width:280px;height:280px;margin:0 auto;background:
+ linear-gradient(#f3c9c4,#f3c9c4) center/100% 1px no-repeat,
+ linear-gradient(#f3c9c4,#f3c9c4) center/1px 100% no-repeat,#fffdf8;border:2px dashed #e8b4ad;border-radius:12px}
+.pinyin{font-size:34px;font-weight:bold;color:var(--red);margin-top:8px}
+.meaning{font-size:24px;margin:4px 0}
+.meta{font-size:13px;opacity:.7}
+.msg{font-size:20px;font-weight:bold;min-height:28px;margin-top:8px}
+.q{font-size:26px;text-align:center;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{font-size:70px;background:#fff;border:3px solid var(--ink);border-radius:20px;cursor:pointer;padding:8px;font-family:"KaiTi","STKaiti","Noto Serif SC",serif;box-shadow:0 4px 0 var(--ink)}
+.choice.ok{background:#bff0cf;border-color:var(--grn)}
+.choice.no{background:#ffd0cb;border-color:var(--red)}
+.big-emoji{font-size:80px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <button id="back" class="hidden" aria-label="Retour">←</button>
+  <h1 id="title">🐉 Les 214 clés</h1>
+  <span class="stars" id="stars">⭐ 0</span>
+</header>
+<main>
+  <!-- HOME -->
+  <section id="home">
+    <p class="intro">Chaque caractère chinois est construit avec des <b>clés</b> (des petits morceaux qui ont un sens). Il y en a <b>214</b>. On commence par les plus simples (1 trait) jusqu'aux plus difficiles !</p>
+    <div class="levels" id="levels"></div>
+  </section>
+  <!-- LEVEL -->
+  <section id="level" class="hidden">
+    <div class="row"><button class="btn b" id="playGame">🎮 Jouer au jeu du niveau</button></div>
+    <div class="grid" id="chars"></div>
+  </section>
+  <!-- CARD -->
+  <section id="cardv" class="hidden">
+    <div class="card">
+      <div id="target"></div>
+      <div class="pinyin" id="py"></div>
+      <div class="meaning" id="fr"></div>
+      <div class="meta" id="meta"></div>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div class="row">
+      <button class="btn w" id="say">🔊 Écouter</button>
+      <button class="btn" id="anim">👀 Regarder</button>
+      <button class="btn g" id="quiz">✏️ À toi d'écrire !</button>
+    </div>
+    <div class="row">
+      <button class="btn w" id="prev">◀</button>
+      <button class="btn w" id="next">▶</button>
+    </div>
+  </section>
+  <!-- GAME -->
+  <section id="game" class="hidden">
+    <div class="meta" style="text-align:center" id="gprog"></div>
+    <div class="q" id="gq"></div>
+    <div class="row"><button class="btn w" id="gsay">🔊</button></div>
+    <div class="choices" id="gch"></div>
+    <div class="msg" style="text-align:center" id="gmsg"></div>
+  </section>
+  <section id="win" class="hidden" style="text-align:center">
+    <div class="big-emoji">🎉</div>
+    <h2 id="wint"></h2>
+    <div class="row"><button class="btn g" id="again">Rejouer</button><button class="btn" id="toLevel">Retour au niveau</button></div>
+  </section>
+</main>
+<script>/*LIB*/</script>
+<script>
+const ITEMS=/*ITEMS*/;
+const STROKES=/*STROKES*/;
+const PER=12;
+const LEVELS=[];for(let i=0;i<ITEMS.length;i+=PER)LEVELS.push(ITEMS.slice(i,i+PER));
+const $=id=>document.getElementById(id);
+let done={};try{done=JSON.parse(localStorage.getItem('hanzi214')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('hanzi214',JSON.stringify(done))}catch(e){}}
+let curL=0,curI=0,writer=null,view='home';
+
+function show(v){['home','level','cardv','game','win'].forEach(s=>$(s).classList.toggle('hidden',s!==v));view=v;
+  $('back').classList.toggle('hidden',v==='home');window.scrollTo(0,0);updStars()}
+function updStars(){$('stars').textContent='⭐ '+Object.keys(done).length+' / '+ITEMS.length}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.7;speechSynthesis.speak(u)}catch(e){}}
+
+function renderHome(){
+  $('title').textContent='🐉 Les 214 clés';
+  $('levels').innerHTML='';
+  LEVELS.forEach((L,i)=>{
+    const n=L.filter(x=>done[x.c]).length;
+    const a=L[0].n,b=L[L.length-1].n;
+    const d=document.createElement('div');d.className='lvl';
+    d.innerHTML=`<div class="big">${L.slice(0,3).map(x=>x.c).join('')}</div><div class="t">Niveau ${i+1}</div>
+    <div class="s">${a===b?a:a+'–'+b} trait${b>1?'s':''} · ${n}/${L.length} ⭐</div><div class="bar"><i style="width:${n/L.length*100}%"></i></div>`;
+    d.onclick=()=>openLevel(i);$('levels').appendChild(d)});
+  show('home')}
+
+function openLevel(i){curL=i;$('title').textContent='Niveau '+(i+1);
+  $('chars').innerHTML='';
+  LEVELS[i].forEach((x,j)=>{const d=document.createElement('div');d.className='ch'+(done[x.c]?' done':'');
+    d.innerHTML=`<b>${x.c}</b><small>${x.f.split(',')[0]}</small>`;d.onclick=()=>openCard(j);$('chars').appendChild(d)});
+  show('level')}
+
+function openCard(j){curI=j;const x=LEVELS[curL][j];
+  $('title').textContent='Niveau '+(curL+1)+' · '+(j+1)+'/'+LEVELS[curL].length;
+  $('py').textContent=x.p;$('fr').textContent=x.f;
+  $('meta').textContent=`${x.n} trait${x.n>1?'s':''} · clé n° ${x.k} sur 214`;$('msg').textContent='';
+  $('target').innerHTML='';
+  writer=HanziWriter.create('target',x.c,{width:280,height:280,padding:20,showOutline:true,
+    strokeColor:'#2b2140',radicalColor:'#e8483b',outlineColor:'#e6dccb',drawingColor:'#3b82f6',
+    strokeAnimationSpeed:.8,delayBetweenStrokes:350,showHintAfterMisses:2,
+    charDataLoader:(c,ok)=>ok(STROKES[c])});
+  show('cardv');setTimeout(()=>{writer.animateCharacter();speak(x.c)},300)}
+
+$('anim').onclick=()=>{$('msg').textContent='';writer.showCharacter();writer.animateCharacter()};
+$('say').onclick=()=>speak(LEVELS[curL][curI].c);
+$('quiz').onclick=()=>{const x=LEVELS[curL][curI];$('msg').textContent='Trace les traits dans l\'ordre 👆';
+  writer.quiz({onMistake:()=>{$('msg').textContent='Oups, essaie encore 🙂'},
+    onCorrectStroke:s=>{$('msg').textContent='Bravo ! '+(s.strokesRemaining?s.strokesRemaining+' de plus…':'')},
+    onComplete:s=>{done[x.c]=1;save();updStars();speak(x.c);
+      $('msg').textContent=s.totalMistakes===0?'🌟 Parfait ! Tu as gagné une étoile !':'⭐ Super ! Tu as gagné une étoile !'}})};
+$('prev').onclick=()=>{if(curI>0)openCard(curI-1);else if(curL>0){curL--;openCard(LEVELS[curL].length-1)}};
+$('next').onclick=()=>{if(curI<LEVELS[curL].length-1)openCard(curI+1);else if(curL<LEVELS.length-1){curL++;openCard(0)}};
+
+// Jeu : « Où est … ? » — 4 choix
+let gq=[],gi=0,gscore=0,glock=false;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function startGame(){const L=LEVELS[curL];gq=shuffle(L).slice(0,8);gi=0;gscore=0;$('title').textContent='🎮 Jeu · Niveau '+(curL+1);show('game');ask()}
+function ask(){glock=false;let miss=false;const x=gq[gi];const L=LEVELS[curL];
+  const pool=L.length>=4?L:ITEMS.slice(0,40);
+  const opts=shuffle([x,...shuffle(pool.filter(y=>y.c!==x.c)).slice(0,3)]);
+  $('gprog').textContent=`Question ${gi+1} / ${gq.length} · ✅ ${gscore}`;
+  $('gq').innerHTML=`Où est « <b>${x.f.split(',')[0]}</b> » ?<br><small style="color:var(--red)">${x.p}</small>`;
+  $('gmsg').textContent='';$('gch').innerHTML='';
+  opts.forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.c;
+    b.onclick=()=>{if(glock)return;
+      if(o.c===x.c){glock=true;b.classList.add('ok');if(!miss)gscore++;$('gmsg').textContent='🎉 Oui !';speak(x.c);
+        setTimeout(()=>{gi++;gi<gq.length?ask():endGame()},1100)}
+      else{miss=true;b.classList.add('no');$('gmsg').textContent=`Non, ça c'est « ${o.f.split(',')[0]} ». Essaie encore !`}};
+    $('gch').appendChild(b)})}
+function endGame(){$('wint').textContent=`Tu as trouvé ${gscore} sur ${gq.length} du premier coup… bravo !`;show('win')}
+$('gsay').onclick=()=>speak(gq[gi].c);
+$('playGame').onclick=startGame;$('again').onclick=startGame;$('toLevel').onclick=()=>openLevel(curL);
+$('back').onclick=()=>{if(view==='level')renderHome();else if(view==='home');else openLevel(curL)};
+renderHome();
+</script>
+</body>
+</html>
