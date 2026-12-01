@@ -20,8 +20,15 @@ for i, (c, v) in enumerate(rad.items()):
 # simple -> hard: stroke count, then Kangxi order
 items.sort(key=lambda x: (x["n"], x["k"]))
 
+import re
+def icon(m):
+    svg = open(f"node_modules/lucide-static/icons/{m.group(1)}.svg").read()
+    svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S).strip()
+    svg = re.sub(r'class="[^"]*"', 'class="i" aria-hidden="true"', svg)
+    return re.sub(r"\s+", " ", svg)
+
 lib = open("node_modules/hanzi-writer/dist/hanzi-writer.min.js").read()
-tpl = open("app.html").read()
+tpl = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", icon, open("app.html").read())
 out = (tpl.replace("/*LIB*/", lib)
           .replace("/*ITEMS*/", json.dumps(items, ensure_ascii=False))
           .replace("/*STROKES*/", json.dumps(strokes, ensure_ascii=False, separators=(",", ":"))))

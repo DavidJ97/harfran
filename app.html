@@ -2,179 +2,240 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1026">
 <title>Les 214 clés du chinois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff8ec;--ink:#2b2140;--red:#e8483b;--yel:#ffc83d;--grn:#3cb371;--blu:#3b82f6;--card:#fff;}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
-header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--red);color:#fff;position:sticky;top:0;z-index:5}
-header h1{font-size:20px;margin:0;flex:1}
-header button{background:#fff3;border:0;color:#fff;font-size:22px;border-radius:12px;padding:6px 12px;cursor:pointer}
-.stars{font-weight:bold;background:#0002;padding:4px 10px;border-radius:20px}
-main{max-width:720px;margin:0 auto;padding:16px}
+:root{
+  --bg1:#0b1026;--bg2:#17123a;--ink:#f4f2fb;--mute:rgba(244,242,251,.62);
+  --glass:rgba(255,255,255,.075);--glass2:rgba(255,255,255,.14);--line:rgba(255,255,255,.16);
+  --gold:#f5b942;--gold2:#ffdb8a;--red:#ff5a6e;--ok:#4ade80;--cyan:#67e8f9;
+  --r:22px;--han:"Noto Serif SC","Songti SC","STSong",serif;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#0d1a33);background-attachment:fixed;overflow-x:clip;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.blobs i:nth-child(1){width:420px;height:420px;background:#c81e4b;top:-120px;left:-120px}
+.blobs i:nth-child(2){width:360px;height:360px;background:#d99a1e;bottom:-100px;right:-80px;opacity:.38}
+.blobs i:nth-child(3){width:300px;height:300px;background:#1f6feb;top:40%;left:55%;opacity:.35}
+svg.i{width:20px;height:20px;flex:none;stroke-width:2}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.25)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 16px;margin:10px 12px 0;border-radius:18px}
+header h1{font-size:17px;font-weight:600;margin:0;flex:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);cursor:pointer}
+.pill{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(245,185,66,.14);border:1px solid rgba(245,185,66,.35);color:var(--gold2);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.pill svg{width:16px;height:16px;fill:var(--gold);stroke:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
 .hidden{display:none!important}
-.intro{font-size:16px;line-height:1.4;margin:4px 0 14px}
-.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.lvl{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px;cursor:pointer;box-shadow:0 4px 0 var(--ink);text-align:center}
-.lvl:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.lvl .big{font-size:38px;font-family:"KaiTi","STKaiti","Noto Serif SC",serif}
-.lvl .t{font-weight:bold}
-.lvl .s{font-size:13px;opacity:.75}
-.bar{height:8px;background:#eee;border-radius:8px;margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--grn)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
-.ch{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:6px;text-align:center;cursor:pointer;position:relative}
-.ch b{display:block;font-size:42px;font-family:"KaiTi","STKaiti","Noto Serif SC",serif;font-weight:normal}
-.ch small{font-size:12px}
-.ch.done{background:#e9f9ef;border-color:var(--grn)}
-.ch.done:after{content:"⭐";position:absolute;top:-8px;right:-6px}
-.btn{border:3px solid var(--ink);border-radius:16px;padding:12px 16px;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 4px 0 var(--ink);background:var(--yel);color:var(--ink);font-family:inherit}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.btn.g{background:var(--grn);color:#fff}.btn.b{background:var(--blu);color:#fff}.btn.w{background:#fff}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}
-.card{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:16px;text-align:center}
-#target{width:280px;height:280px;margin:0 auto;background:
- linear-gradient(#f3c9c4,#f3c9c4) center/100% 1px no-repeat,
- linear-gradient(#f3c9c4,#f3c9c4) center/1px 100% no-repeat,#fffdf8;border:2px dashed #e8b4ad;border-radius:12px}
-.pinyin{font-size:34px;font-weight:bold;color:var(--red);margin-top:8px}
-.meaning{font-size:24px;margin:4px 0}
-.meta{font-size:13px;opacity:.7}
-.msg{font-size:20px;font-weight:bold;min-height:28px;margin-top:8px}
-.q{font-size:26px;text-align:center;margin:10px 0}
+.hero{padding:22px;margin-bottom:16px;display:flex;gap:18px;align-items:center}
+.hero .seal{width:84px;height:84px;flex:none;border-radius:20px;display:grid;place-items:center;font:500 48px var(--han);background:linear-gradient(145deg,#e3344f,#9c1636);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 24px rgba(200,30,75,.45)}
+.hero h2{margin:0 0 4px;font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--mute);font-size:15px}
+.prog{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:6px}
+.sec{font-size:13px;font-weight:600;color:var(--mute);margin:20px 4px 10px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.lvl{padding:16px;cursor:pointer;transition:transform .15s,background .15s;text-align:left;color:var(--ink);font:inherit}
+.lvl:hover{background:var(--glass2)}.lvl:active{transform:scale(.97)}
+.lvl .han{font:500 30px var(--han);letter-spacing:.06em;margin-bottom:8px}
+.lvl .t{font-weight:600}.lvl .s{font-size:13px;color:var(--mute)}
+.lvl.full{border-color:rgba(245,185,66,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.ch{padding:10px 6px 8px;text-align:center;cursor:pointer;position:relative;color:var(--ink);font:inherit}
+.ch b{display:block;font:500 44px/1.2 var(--han)}
+.ch small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .ok{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#3a2600;display:grid;place-items:center}
+.ch .ok svg{width:13px;height:13px;stroke-width:3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:16px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;color:var(--ink);
+  background:var(--glass2);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(145deg,var(--gold2),var(--gold));color:#2e1d00;border-color:transparent;box-shadow:0 8px 22px rgba(245,185,66,.35)}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.row.split .btn{flex:1}
+.card{padding:20px;text-align:center}
+#target{width:min(280px,72vw);aspect-ratio:1;margin:0 auto;border-radius:18px;border:1px solid var(--line);background:
+ linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) center/100% 1px no-repeat,
+ linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) center/1px 100% no-repeat,rgba(0,0,0,.18)}
+#target svg{width:100%;height:100%}
+.pinyin{font-size:32px;font-weight:700;color:var(--gold2);margin-top:14px;letter-spacing:-.01em}
+.meaning{font-size:21px;font-weight:500;margin:2px 0 6px}
+.meta{font-size:13px;color:var(--mute)}
+.msg{min-height:24px;margin-top:10px;font-weight:600;font-size:15px}
+.msg.good{color:var(--ok)}.msg.bad{color:var(--red)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.counter{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.q{padding:18px;text-align:center;margin-bottom:14px}
+.q .lab{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.q h3{margin:6px 0 2px;font-size:22px;font-weight:600}
+.q .py{color:var(--gold2);font-weight:600;font-size:18px}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.choice{font-size:70px;background:#fff;border:3px solid var(--ink);border-radius:20px;cursor:pointer;padding:8px;font-family:"KaiTi","STKaiti","Noto Serif SC",serif;box-shadow:0 4px 0 var(--ink)}
-.choice.ok{background:#bff0cf;border-color:var(--grn)}
-.choice.no{background:#ffd0cb;border-color:var(--red)}
-.big-emoji{font-size:80px;text-align:center}
+.choice{font:500 64px/1.3 var(--han);padding:14px 0;cursor:pointer;color:var(--ink);transition:transform .12s,border-color .2s,background .2s}
+.choice:active{transform:scale(.97)}
+.choice.ok{border-color:var(--ok);background:rgba(74,222,128,.16);box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.choice.no{border-color:var(--red);background:rgba(255,90,110,.14);opacity:.7}
+.win{padding:32px 22px;text-align:center}
+.win .badge{width:88px;height:88px;margin:0 auto 14px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#2e1d00;box-shadow:0 10px 30px rgba(245,185,66,.4)}
+.win .badge svg{width:44px;height:44px}
+.win h2{margin:0 0 6px;font-size:26px}
+.win p{margin:0;color:var(--mute)}
+.stars3{display:flex;gap:8px;justify-content:center;margin:16px 0 4px}
+.stars3 svg{width:34px;height:34px;stroke:var(--gold);fill:transparent}
+.stars3 svg.on{fill:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <button id="back" class="hidden" aria-label="Retour">←</button>
-  <h1 id="title">🐉 Les 214 clés</h1>
-  <span class="stars" id="stars">⭐ 0</span>
+<div class="blobs"><i></i><i></i><i></i></div>
+<header class="glass">
+  <button id="back" class="icon-btn hidden" aria-label="Retour">{{i:arrow-left}}</button>
+  <h1 id="title">Les 214 clés</h1>
+  <span class="pill" id="stars">{{i:star}}<span id="starsN">0</span></span>
 </header>
 <main>
-  <!-- HOME -->
   <section id="home">
-    <p class="intro">Chaque caractère chinois est construit avec des <b>clés</b> (des petits morceaux qui ont un sens). Il y en a <b>214</b>. On commence par les plus simples (1 trait) jusqu'aux plus difficiles !</p>
+    <div class="glass hero">
+      <div class="seal">字</div>
+      <div style="flex:1">
+        <h2>Les 214 clés du chinois</h2>
+        <p>Chaque caractère est construit avec des clés. Apprends-les toutes, de la plus simple à la plus difficile.</p>
+        <div class="prog"><i id="homeProg" style="width:0"></i></div>
+      </div>
+    </div>
+    <div class="sec">Niveaux</div>
     <div class="levels" id="levels"></div>
   </section>
-  <!-- LEVEL -->
+
   <section id="level" class="hidden">
-    <div class="row"><button class="btn b" id="playGame">🎮 Jouer au jeu du niveau</button></div>
+    <button class="btn primary wide" id="playGame">{{i:gamepad-2}} Jouer au défi du niveau</button>
+    <div class="sec">Clés du niveau</div>
     <div class="grid" id="chars"></div>
   </section>
-  <!-- CARD -->
+
   <section id="cardv" class="hidden">
-    <div class="card">
+    <div class="glass card">
       <div id="target"></div>
       <div class="pinyin" id="py"></div>
       <div class="meaning" id="fr"></div>
       <div class="meta" id="meta"></div>
       <div class="msg" id="msg"></div>
     </div>
-    <div class="row">
-      <button class="btn w" id="say">🔊 Écouter</button>
-      <button class="btn" id="anim">👀 Regarder</button>
-      <button class="btn g" id="quiz">✏️ À toi d'écrire !</button>
+    <div class="row split">
+      <button class="btn" id="say">{{i:volume-2}} Écouter</button>
+      <button class="btn" id="anim">{{i:eye}} Regarder</button>
     </div>
-    <div class="row">
-      <button class="btn w" id="prev">◀</button>
-      <button class="btn w" id="next">▶</button>
+    <button class="btn primary wide" id="quiz">{{i:pen-line}} À toi d'écrire</button>
+    <div class="nav" style="margin-top:14px">
+      <button class="icon-btn" id="prev" aria-label="Précédent">{{i:chevron-left}}</button>
+      <span class="counter" id="counter"></span>
+      <button class="icon-btn" id="next" aria-label="Suivant">{{i:chevron-right}}</button>
     </div>
   </section>
-  <!-- GAME -->
+
   <section id="game" class="hidden">
-    <div class="meta" style="text-align:center" id="gprog"></div>
-    <div class="q" id="gq"></div>
-    <div class="row"><button class="btn w" id="gsay">🔊</button></div>
+    <div class="glass q">
+      <div class="lab" id="gprog"></div>
+      <h3 id="gq"></h3>
+      <div class="py" id="gpy"></div>
+      <div class="row" style="margin-bottom:0"><button class="btn" id="gsay">{{i:volume-2}} Écouter</button></div>
+    </div>
     <div class="choices" id="gch"></div>
     <div class="msg" style="text-align:center" id="gmsg"></div>
   </section>
-  <section id="win" class="hidden" style="text-align:center">
-    <div class="big-emoji">🎉</div>
-    <h2 id="wint"></h2>
-    <div class="row"><button class="btn g" id="again">Rejouer</button><button class="btn" id="toLevel">Retour au niveau</button></div>
+
+  <section id="win" class="hidden">
+    <div class="glass win">
+      <div class="badge">{{i:trophy}}</div>
+      <h2>Défi terminé</h2>
+      <p id="wint"></p>
+      <div class="stars3" id="wstars"></div>
+      <div class="row split">
+        <button class="btn" id="again">{{i:rotate-ccw}} Rejouer</button>
+        <button class="btn primary" id="toLevel">{{i:layers}} Retour au niveau</button>
+      </div>
+    </div>
   </section>
 </main>
 <script>/*LIB*/</script>
 <script>
+{
 const ITEMS=/*ITEMS*/;
 const STROKES=/*STROKES*/;
-const PER=12;
-const LEVELS=[];for(let i=0;i<ITEMS.length;i+=PER)LEVELS.push(ITEMS.slice(i,i+PER));
+const ICON={check:`{{i:check}}`,star:`{{i:star}}`};
+const PER=12,LEVELS=[];for(let i=0;i<ITEMS.length;i+=PER)LEVELS.push(ITEMS.slice(i,i+PER));
 const $=id=>document.getElementById(id);
 let done={};try{done=JSON.parse(localStorage.getItem('hanzi214')||'{}')}catch(e){}
-function save(){try{localStorage.setItem('hanzi214',JSON.stringify(done))}catch(e){}}
+const save=()=>{try{localStorage.setItem('hanzi214',JSON.stringify(done))}catch(e){}};
 let curL=0,curI=0,writer=null,view='home';
+const first=s=>s.split(',')[0].trim();
 
 function show(v){['home','level','cardv','game','win'].forEach(s=>$(s).classList.toggle('hidden',s!==v));view=v;
   $('back').classList.toggle('hidden',v==='home');window.scrollTo(0,0);updStars()}
-function updStars(){$('stars').textContent='⭐ '+Object.keys(done).length+' / '+ITEMS.length}
+function updStars(){const n=Object.keys(done).length;$('starsN').textContent=n+' / '+ITEMS.length;$('homeProg').style.width=(n/ITEMS.length*100)+'%'}
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.7;speechSynthesis.speak(u)}catch(e){}}
+function msg(t,c){const m=$('msg');m.textContent=t;m.className='msg'+(c?' '+c:'')}
 
 function renderHome(){
-  $('title').textContent='🐉 Les 214 clés';
-  $('levels').innerHTML='';
-  LEVELS.forEach((L,i)=>{
-    const n=L.filter(x=>done[x.c]).length;
-    const a=L[0].n,b=L[L.length-1].n;
-    const d=document.createElement('div');d.className='lvl';
-    d.innerHTML=`<div class="big">${L.slice(0,3).map(x=>x.c).join('')}</div><div class="t">Niveau ${i+1}</div>
-    <div class="s">${a===b?a:a+'–'+b} trait${b>1?'s':''} · ${n}/${L.length} ⭐</div><div class="bar"><i style="width:${n/L.length*100}%"></i></div>`;
-    d.onclick=()=>openLevel(i);$('levels').appendChild(d)});
+  $('title').textContent='Les 214 clés';
+  $('levels').innerHTML=LEVELS.map((L,i)=>{const n=L.filter(x=>done[x.c]).length,a=L[0].n,b=L[L.length-1].n;
+    return `<button class="glass lvl${n===L.length?' full':''}" data-l="${i}"><div class="han">${L.slice(0,4).map(x=>x.c).join('')}</div>
+    <div class="t">Niveau ${i+1}</div><div class="s">${a===b?a:a+'–'+b} trait${b>1?'s':''} · ${n}/${L.length}</div>
+    <div class="prog"><i style="width:${n/L.length*100}%"></i></div></button>`}).join('');
   show('home')}
+$('levels').onclick=e=>{const b=e.target.closest('.lvl');if(b)openLevel(+b.dataset.l)};
 
 function openLevel(i){curL=i;$('title').textContent='Niveau '+(i+1);
-  $('chars').innerHTML='';
-  LEVELS[i].forEach((x,j)=>{const d=document.createElement('div');d.className='ch'+(done[x.c]?' done':'');
-    d.innerHTML=`<b>${x.c}</b><small>${x.f.split(',')[0]}</small>`;d.onclick=()=>openCard(j);$('chars').appendChild(d)});
+  $('chars').innerHTML=LEVELS[i].map((x,j)=>`<button class="glass ch" data-j="${j}">${done[x.c]?`<span class="ok">${ICON.check}</span>`:''}<b>${x.c}</b><small>${first(x.f)}</small></button>`).join('');
   show('level')}
+$('chars').onclick=e=>{const b=e.target.closest('.ch');if(b)openCard(+b.dataset.j)};
 
 function openCard(j){curI=j;const x=LEVELS[curL][j];
-  $('title').textContent='Niveau '+(curL+1)+' · '+(j+1)+'/'+LEVELS[curL].length;
+  $('title').textContent='Niveau '+(curL+1);$('counter').textContent=(j+1)+' / '+LEVELS[curL].length;
   $('py').textContent=x.p;$('fr').textContent=x.f;
-  $('meta').textContent=`${x.n} trait${x.n>1?'s':''} · clé n° ${x.k} sur 214`;$('msg').textContent='';
-  $('target').innerHTML='';
-  writer=HanziWriter.create('target',x.c,{width:280,height:280,padding:20,showOutline:true,
-    strokeColor:'#2b2140',radicalColor:'#e8483b',outlineColor:'#e6dccb',drawingColor:'#3b82f6',
-    strokeAnimationSpeed:.8,delayBetweenStrokes:350,showHintAfterMisses:2,
-    charDataLoader:(c,ok)=>ok(STROKES[c])});
-  show('cardv');setTimeout(()=>{writer.animateCharacter();speak(x.c)},300)}
+  $('meta').textContent=`${x.n} trait${x.n>1?'s':''} · clé n° ${x.k} sur 214`;msg('');
+  show('cardv');$('target').innerHTML='';const size=$('target').clientWidth||280;
+  writer=HanziWriter.create('target',x.c,{width:size,height:size,padding:size*.08,showOutline:true,
+    strokeColor:'#f4f2fb',radicalColor:'#f5b942',outlineColor:'rgba(255,255,255,.14)',drawingColor:'#67e8f9',highlightColor:'#ffdb8a',
+    strokeAnimationSpeed:.8,delayBetweenStrokes:350,showHintAfterMisses:2,charDataLoader:(c,ok)=>ok(STROKES[c])});
+  setTimeout(()=>{writer.animateCharacter();speak(x.c)},300)}
 
-$('anim').onclick=()=>{$('msg').textContent='';writer.showCharacter();writer.animateCharacter()};
+$('anim').onclick=()=>{msg('');writer.showCharacter();writer.animateCharacter()};
 $('say').onclick=()=>speak(LEVELS[curL][curI].c);
-$('quiz').onclick=()=>{const x=LEVELS[curL][curI];$('msg').textContent='Trace les traits dans l\'ordre 👆';
-  writer.quiz({onMistake:()=>{$('msg').textContent='Oups, essaie encore 🙂'},
-    onCorrectStroke:s=>{$('msg').textContent='Bravo ! '+(s.strokesRemaining?s.strokesRemaining+' de plus…':'')},
+$('quiz').onclick=()=>{const x=LEVELS[curL][curI];msg('Trace les traits dans l\'ordre.');
+  writer.quiz({onMistake:()=>msg('Pas tout à fait, essaie encore.','bad'),
+    onCorrectStroke:s=>msg(s.strokesRemaining?'Bien. Encore '+s.strokesRemaining+' trait'+(s.strokesRemaining>1?'s':'')+'.':'','good'),
     onComplete:s=>{done[x.c]=1;save();updStars();speak(x.c);
-      $('msg').textContent=s.totalMistakes===0?'🌟 Parfait ! Tu as gagné une étoile !':'⭐ Super ! Tu as gagné une étoile !'}})};
+      msg(s.totalMistakes===0?'Parfait. Étoile gagnée.':'Réussi. Étoile gagnée.','good')}})};
 $('prev').onclick=()=>{if(curI>0)openCard(curI-1);else if(curL>0){curL--;openCard(LEVELS[curL].length-1)}};
 $('next').onclick=()=>{if(curI<LEVELS[curL].length-1)openCard(curI+1);else if(curL<LEVELS.length-1){curL++;openCard(0)}};
 
-// Jeu : « Où est … ? » — 4 choix
-let gq=[],gi=0,gscore=0,glock=false;
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function startGame(){const L=LEVELS[curL];gq=shuffle(L).slice(0,8);gi=0;gscore=0;$('title').textContent='🎮 Jeu · Niveau '+(curL+1);show('game');ask()}
-function ask(){glock=false;let miss=false;const x=gq[gi];const L=LEVELS[curL];
-  const pool=L.length>=4?L:ITEMS.slice(0,40);
+let gq=[],gi=0,gscore=0,glock=false,miss=false;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function startGame(){gq=shuffle(LEVELS[curL]).slice(0,8);gi=0;gscore=0;$('title').textContent='Défi · Niveau '+(curL+1);show('game');ask()}
+function ask(){glock=false;miss=false;const x=gq[gi],L=LEVELS[curL],pool=L.length>=4?L:ITEMS.slice(-40);
   const opts=shuffle([x,...shuffle(pool.filter(y=>y.c!==x.c)).slice(0,3)]);
-  $('gprog').textContent=`Question ${gi+1} / ${gq.length} · ✅ ${gscore}`;
-  $('gq').innerHTML=`Où est « <b>${x.f.split(',')[0]}</b> » ?<br><small style="color:var(--red)">${x.p}</small>`;
-  $('gmsg').textContent='';$('gch').innerHTML='';
-  opts.forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.c;
-    b.onclick=()=>{if(glock)return;
-      if(o.c===x.c){glock=true;b.classList.add('ok');if(!miss)gscore++;$('gmsg').textContent='🎉 Oui !';speak(x.c);
-        setTimeout(()=>{gi++;gi<gq.length?ask():endGame()},1100)}
-      else{miss=true;b.classList.add('no');$('gmsg').textContent=`Non, ça c'est « ${o.f.split(',')[0]} ». Essaie encore !`}};
-    $('gch').appendChild(b)})}
-function endGame(){$('wint').textContent=`Tu as trouvé ${gscore} sur ${gq.length} du premier coup… bravo !`;show('win')}
+  $('gprog').textContent=`Question ${gi+1} sur ${gq.length} · ${gscore} bonne${gscore>1?'s':''} réponse${gscore>1?'s':''}`;
+  $('gq').textContent=`Où est « ${first(x.f)} » ?`;$('gpy').textContent=x.p;$('gmsg').textContent='';$('gmsg').className='msg';
+  $('gch').innerHTML=opts.map(o=>`<button class="glass choice" data-c="${o.c}">${o.c}</button>`).join('')}
+$('gch').onclick=e=>{const b=e.target.closest('.choice');if(!b||glock)return;const x=gq[gi],o=ITEMS.find(y=>y.c===b.dataset.c);
+  if(o.c===x.c){glock=true;b.classList.add('ok');if(!miss)gscore++;$('gmsg').textContent='Bonne réponse.';$('gmsg').className='msg good';speak(x.c);
+    setTimeout(()=>{gi++;gi<gq.length?ask():endGame()},1000)}
+  else{miss=true;b.classList.add('no');$('gmsg').textContent=`Celui-ci veut dire « ${first(o.f)} ». Essaie encore.`;$('gmsg').className='msg bad'}};
+function endGame(){const r=gscore/gq.length,s=r===1?3:r>=.6?2:r>0?1:0;
+  $('wint').textContent=`${gscore} sur ${gq.length} trouvées du premier coup.`;
+  $('wstars').innerHTML=[0,1,2].map(k=>ICON.star.replace('class="','class="'+(k<s?'on ':''))).join('');show('win')}
 $('gsay').onclick=()=>speak(gq[gi].c);
 $('playGame').onclick=startGame;$('again').onclick=startGame;$('toLevel').onclick=()=>openLevel(curL);
-$('back').onclick=()=>{if(view==='level')renderHome();else if(view==='home');else openLevel(curL)};
+$('back').onclick=()=>{if(view==='level')renderHome();else if(view!=='home')openLevel(curL)};
 renderHome();
+}
 </script>
 </body>
 </html>
