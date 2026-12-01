@@ -11,4 +11,5 @@ Build web : `npm i && python3 build.py <chinese-radicals.json> <hanzi-writer-dat
 Apps natives (Capacitor) : voir `STORE.md`.
 
 - `python3 build_fil.py <hanzi-glyphs-svg>` : le fil du temps (`data/fil-du-temps.json` → `www/fil.json`).
-- `python3 build_top.py` : les essentiels (`www/top.json`). Fréquences : [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords), sous-titres OpenSubtitles 2018, contenu CC BY-SA 4.0.
+- `python3 build_top.py <cfdict.u8>` : les essentiels (`www/top.json`). Fréquences : [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords), sous-titres OpenSubtitles 2018, contenu CC BY-SA 4.0.
+  Caractères de base : liste officielle HSK 3.0 niveaux 1 et 2 ([ivankra/hsk30](https://github.com/ivankra/hsk30), MIT, copiée dans `data/hsk30/`).

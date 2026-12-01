@@ -363,9 +363,12 @@ select option{color:#111}
     <div class="glass list" style="padding:16px">
       <div style="display:flex;align-items:baseline;gap:10px"><b id="covN" style="font-size:40px;line-height:1;color:var(--gold);white-space:nowrap">0 %</b><span class="note" style="margin:0" id="covP"></span></div>
       <div class="lvrow" style="grid-template-columns:1fr"><div class="bar"><i id="covBar" style="width:0"></i></div></div>
-      <p class="note" style="margin:4px 0 12px">Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Chaque carte revient jusqu'à ce que tu la saches.</p>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><b id="covH" style="font-size:28px;line-height:1;color:var(--gold);white-space:nowrap">0 %</b><span class="note" style="margin:0" id="covHP"></span></div>
+      <div class="lvrow" style="grid-template-columns:1fr"><div class="bar"><i id="covHBar" style="width:0"></i></div></div>
+      <p class="note" style="margin:4px 0 12px">Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Les 600 caractères de base du HSK font près de 80 % des caractères. Chaque carte revient jusqu'à ce que tu la saches.</p>
       <div style="display:grid;gap:10px">
         <button class="btn primary wide" id="topW">{{i:sparkles}} Mots les plus utilisés · <span id="topWN">0 / 1000</span></button>
+        <button class="btn wide" id="topH">{{i:pen-line}} Les 600 caractères de base · <span id="topHN">0 / 600</span></button>
         <button class="btn wide" id="topS">{{i:message-circle}} Phrases les plus utiles · <span id="topSN">0 / 500</span></button>
       </div>
     </div>
@@ -477,7 +480,7 @@ const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacit
 const P=n=>CAP?window.Capacitor.Plugins[n]:null;
 const KEY='cles214.v1';
 let S;
-const fresh=()=>({fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
+const fresh=()=>({hz:{},fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
 const store={async get(k){try{return P('Preferences')?(await P('Preferences').get({key:k})).value:localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{P('Preferences')?P('Preferences').set({key:k,value:v}):localStorage.setItem(k,v)}catch(e){}},
   del(k){try{P('Preferences')?P('Preferences').remove({key:k}):localStorage.removeItem(k)}catch(e){}}};
@@ -972,21 +975,35 @@ async function renderTop(){const T=await topData().catch(()=>null);if(!T)return;
   $('covN').textContent=pc+' %';$('covP').textContent=tx('des mots d\'une conversation courante, tu les connais','of the words in everyday conversation, you know them');
   $('covBar').style.width=Math.min(100,cov/.7*100)+'%';
   $('topWN').textContent=T.w.filter(([w])=>S.vocab[w]||isKnown(w)).length+' / '+T.w.length;
-  $('topSN').textContent=T.s.filter(id=>S.phr[id]).length+' / '+T.s.length}
+  $('topSN').textContent=T.s.filter(id=>S.phr[id]).length+' / '+T.s.length;
+  const ch=T.h.reduce((a,x)=>a+(knowsH(x[0])?x[1]:0),0),tot=T.h.reduce((a,x)=>a+x[1],0);
+  $('covH').textContent=Math.round(ch*100)+' %';$('covHP').textContent=tx('des caractères d\'un dialogue, tu les reconnais','of the characters in a conversation, you recognise them');
+  $('covHBar').style.width=Math.min(100,ch/tot*100)+'%';$('topHN').textContent=T.h.filter(x=>S.hz[x[0]]).length+' / '+T.h.length}
+const knowsH=c=>(S.hz[c]&&S.hz[c].box>=2)||knowsW(c);
+function gradeH(c,ok){const nw=!S.hz[c],L=S.hz[c]||(S.hz[c]={box:0,due:dkey()});L.box=ok?(nw?2:Math.min(L.box+1,INT.length-1)):1;L.due=addDays(dkey(),INT[L.box])}
 async function startTop(kind){const T=await topData(),t=dkey();let items;
   if(kind==='w'){const due=T.w.filter(([w])=>S.vocab[w]&&S.vocab[w].due<=t).map(([w])=>w),nw=T.w.filter(([w])=>!S.vocab[w]&&!isKnown(w)).map(([w])=>w);
     items=[...due.slice(0,5),...nw].slice(0,10).map(w=>({t:'card',x:WL[w],k:'w'})).filter(q=>q.x)}
+  else if(kind==='h'){const due=T.h.filter(x=>S.hz[x[0]]&&S.hz[x[0]].due<=t),nw=T.h.filter(x=>!S.hz[x[0]]);
+    items=[...due.slice(0,5),...nw].slice(0,10).map(x=>({t:'card',k:'h',x:{c:x[0],fr:x[2],en:x[3],ex:x[4]}}))}
   else{const due=T.s.filter(id=>S.phr[id]&&S.phr[id].due<=t),nw=T.s.filter(id=>!S.phr[id]);
     items=[...due.slice(0,4),...nw].slice(0,8).map(id=>({t:'card',s:SEB[id],x:{c:id},k:'p'})).filter(q=>q.s)}
   if(!items.length)return;mode='top';Q=items;begin()}
-$('topW').onclick=()=>startTop('w');$('topS').onclick=()=>startTop('s');
-MSTEP.card=(q,B)=>{let shown=false;const isW=q.k==='w',x=q.x,s=q.s;
+$('topW').onclick=()=>startTop('w');$('topH').onclick=()=>startTop('h');$('topS').onclick=()=>startTop('s');
+MSTEP.card=(q,B)=>{let shown=false;const isW=q.k==='w',isH=q.k==='h',x=q.x,s=q.s;
+  if(isH){const draw=()=>{B.innerHTML=kind(IC.pen,tx('Caractère de base','Core character'))+`<div class="glass stage tricard"><div class="hero-han" style="font-size:96px;margin:4px 0 0">${colorHz(x.c)}</div><div class="py">${colorPy(pyOf(x.c))}</div>
+      ${shown?`<div class="mean">${esc((S.lang==='en'?x.en:x.fr)||x.fr||x.en)}</div>${x.ex.length?`<p class="meta" style="margin:10px 0 6px">${tx('On le retrouve dans','You find it in')}</p><div style="display:grid;gap:6px">${x.ex.map(w=>`<button class="btn" data-w="${esc(w)}" style="justify-content:flex-start;min-height:44px;text-align:left"><b style="font-family:'Noto Serif SC',serif;font-size:20px">${colorHz(w)}</b><span style="color:var(--mute);font-size:14px">${esc(WL[w]?meanW(WL[w]).split(/[,;]/)[0]:'')}</span></button>`).join('')}</div>`:''}`:`<p class="meta">${tx('Tu sais ce que ce caractère veut dire ?','Do you know what this character means?')}</p>`}
+      <div class="tools"><button class="btn" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</button></div></div>`;$('wSay').onclick=()=>sayW(x.c);B.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>sayW(b.dataset.w))};
+    const grade=ok=>{gradeH(x.c,ok);save();if(ok){if(!q.retry)firstOk++;sfx.ok();haptic('ok')}else{haptic();if(!q.retry)Q.splice(Math.min(qi+4,Q.length),0,Object.assign({},q,{retry:true}))}qi++;step()};
+    draw();setTimeout(()=>sayW(x.c),250);
+    foot(`<button class="btn primary wide" id="cShow">${IC.eye} ${tx('Voir le sens','Show the meaning')}</button>`);
+    $('cShow').onclick=()=>{shown=true;draw();foot(`<div class="pair"><button class="btn wide" id="cNo">${tx('À revoir','Again')}</button><button class="btn primary wide" id="cYes">${tx('Je sais','I know it')}</button></div>`);$('cNo').onclick=()=>grade(false);$('cYes').onclick=()=>grade(true)};return}
   const ex=isW?(TIDX[x.w]||[]).map(i=>SE[i]).filter(e=>e.fr&&e.zh.length<=14)[0]:null;
   const draw=()=>{if(isW){B.innerHTML=kind(IC.sparkles,tx('Mot très utilisé','Very common word'))+`<div class="glass stage tricard">${picSlot(x.w,84)}<div class="hero-han" style="font-size:${x.w.length>2?54:76}px;margin:6px 0 0">${colorHz(x.w)}</div><div class="py">${colorPy(pyOf(x.w))}</div>
       ${shown?`<div class="mean">${esc(meanW(x))}</div>${ex?`<p class="meta" style="margin-top:8px;font-size:17px">${colorHz(ex.zh)}</p>${fdBox(ex)}<p class="meta" style="margin-top:6px">${esc(S.lang==='en'?ex.en:ex.fr)}</p>`:''}`:`<p class="meta">${tx('Tu sais ce que ça veut dire ?','Do you know what it means?')}</p>`}
       <div class="tools"><button class="btn" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</button></div></div>`;$('wSay').onclick=()=>sayW(x.w)}
     else{B.innerHTML=kind(IC.message,tx('Phrase utile','Useful sentence'))+`<h2 class="prompt">${shown?tx('Tu l\'avais comprise ?','Did you understand it?'):tx('Écoute, puis répète à voix haute.','Listen, then repeat it out loud.')}</h2>`+ctxBox(s,null);bindCtx(s);if(shown)$('trans').classList.remove('hidden')}};
-  const grade=ok=>{if(isW)gradeW(x.w,ok);else gradeP(s.id,ok);save();
+  const grade=ok=>{const nw=isW?!S.vocab[x.w]:!S.phr[s.id];if(isW)gradeW(x.w,ok);else gradeP(s.id,ok);if(ok&&nw&&!q.retry){const L=isW?S.vocab[x.w]:S.phr[s.id];L.box=2;L.due=addDays(dkey(),INT[2])}save();
     if(ok){if(!q.retry)firstOk++;sfx.ok();haptic('ok')}else{haptic();if(!q.retry)Q.splice(Math.min(qi+4,Q.length),0,Object.assign({},q,{retry:true}))}qi++;step()};
   draw();setTimeout(()=>isW?sayW(x.w):sayS(s),250);
   foot(`<button class="btn primary wide" id="cShow">${IC.eye} ${tx('Voir le sens','Show the meaning')}</button>`);

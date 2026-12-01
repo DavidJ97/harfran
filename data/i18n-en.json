@@ -282,7 +282,9 @@
   "Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Chaque carte revient jusqu'à ce que tu la saches.": "The 1,000 most used words make up about 70% of what people say every day. Each card comes back until you know it.",
   "Mots les plus utilisés ·": "Most used words ·",
   "Phrases les plus utiles ·": "Most useful sentences ·",
-  "Séance terminée": "Session complete"
+  "Séance terminée": "Session complete",
+  "Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Les 600 caractères de base du HSK font près de 80 % des caractères. Chaque carte revient jusqu'à ce que tu la saches.": "The 1,000 most used words make up about 70% of what people say every day. The 600 core HSK characters make up almost 80% of the characters. Each card comes back until you know it.",
+  "Les 600 caractères de base ·": "The 600 core characters ·"
  },
  "regex": [
   [
