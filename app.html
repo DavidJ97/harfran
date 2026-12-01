@@ -1351,23 +1351,43 @@ const PALIERS=[10,25,50,100,150,200,300,400,500,600];
 const short=t=>String(t||'').replace(/\([^)]*\)/g,'').split(/[,;]/)[0].trim();
 async function start600(){const T=await topData();S.d600=Object.assign({cur:0,best:0,runs:0,today:{}},S.d600||{});S.d600.cur=0;mode='d600';Q=[{t:'run',x:{c:'d600'}}];begin()}
 MSTEP.run=(q,B)=>{const T=TOP,H=T.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=en?(x[3]||x[2]):x[2];return short(t)||String(t).replace(/[()]/g,'').split(/[,;]/)[0].trim()||x[0]};
-  const ask=()=>{if(D.cur>=H.length){won();return}const x=H[D.cur],right=sense(x);
+  const pyc=c=>pyOf(c);
+  /* variantes de ton d'un caractère : wǒ → wō wó wò wo */
+  const tones=c=>{const n=pinyinPro.pinyin(c,{toneType:'num'})||'',base=n.replace(/\d$/,''),t=+(n.slice(-1))||0;
+    return [1,2,3,4,0].filter(v=>v!==t).map(v=>v?pinyinPro.convert(base+v,{format:'numToSymbol'}):base)};
+  const head=x=>`<div class="run-top"><div><b>${D.cur}</b><small> / ${H.length}</small></div><div class="run-meta">${tx('Palier','Next')} ${PALIERS.find(p=>p>D.cur)||H.length} · ${tx('record','best')} ${D.best}</div></div><div id="toast600" class="toast600${flash?'':' hidden'}">${flash?`${tx('Palier','Milestone')} ${flash}${tx(' atteint',' reached')} ✓`:''}</div>
+      <div class="glass stage" style="padding:12px 18px 10px;position:relative"><span class="rank">${tx('n°','#')} ${D.cur+1}</span><div class="hero-han" style="font-size:80px;margin:0">${colorHz(x[0])}</div><div class="py" id="rPy" style="visibility:hidden;margin-top:0;font-size:20px">${colorPy(pyc(x[0]))}</div></div>`;
+  const stopBtn=()=>{foot(`<ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button>`);$('rStop').onclick=()=>{endRun();closeSession()}};
+  /* étape 1 : le sens parmi 10 */
+  const ask=()=>{if(D.cur>=H.length){won();return}const x=H[D.cur],right=sense(x);$('sBar').style.width=(D.cur/H.length*100)+'%';
     const seen=new Set([right]),pool=[];for(const y of shuffle(H.slice())){if(y[0]!==x[0]&&!seen.has(sense(y))){seen.add(sense(y));pool.push(y)}if(pool.length===9)break}const opts=shuffle([x,...pool]);
-    const next=PALIERS.find(p=>p>D.cur)||H.length;$('sBar').style.width=(D.cur/H.length*100)+'%';
-    B.innerHTML=`<div class="run-top"><div><b>${D.cur}</b><small> / ${H.length}</small></div><div class="run-meta">${tx('Palier','Next')} ${next} · ${tx('record','best')} ${D.best}</div></div><div id="toast600" class="toast600${flash?'':' hidden'}">${flash?`${tx('Palier','Milestone')} ${flash}${tx(' atteint',' reached')} ✓`:''}</div>
-      <div class="glass stage" style="padding:12px 18px 10px;position:relative"><span class="rank">${tx('n°','#')} ${D.cur+1}</span><div class="hero-han" style="font-size:80px;margin:0">${colorHz(x[0])}</div><div class="py" id="rPy" style="visibility:hidden;margin-top:0;font-size:20px">${colorPy(pyOf(x[0]))}</div></div>
-      <p class="meta" style="margin:10px 4px 6px">${tx('Ça veut dire…','It means…')}</p>
+    B.innerHTML=head(x)+`<p class="meta" style="margin:10px 4px 6px">1/2 · ${tx('Ça veut dire…','It means…')}</p>
       <div class="opts" style="grid-template-columns:1fr 1fr;gap:8px">${opts.map(o=>`<button class="glass opt" data-c="${esc(o[0])}" style="min-height:52px;font-size:15px;padding:6px 8px;line-height:1.25">${esc(sense(o))}</button>`).join('')}</div>`;
     if(flash){flash=null;setTimeout(()=>{const t=$('toast600');if(t)t.classList.add('hidden')},1600)}
-    foot(`<ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button>`);$('rStop').onclick=()=>{endRun();closeSession()};
+    stopBtn();
     let locked=false;B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;locked=true;const ok=b.dataset.c===x[0];
-      B.querySelectorAll('.opt').forEach(o=>{if(o.dataset.c===x[0])o.classList.add('ok');else if(o===b)o.classList.add('no')});$('rPy').style.visibility='visible';sayW(x[0]);
-      if(ok){sfx.ok();haptic('ok');gradeH(x[0],true);D.cur++;if(D.cur>D.best)D.best=D.cur;dayScore();save();const hit=PALIERS.includes(D.cur);
-        if(hit){addXP(10);extendStreak();save();toast600(D.cur)}setTimeout(ask,650)}
-      else{sfx.no&&sfx.no();haptic('no');gradeH(x[0],false);const lost=D.cur;endRun();
-        B.insertAdjacentHTML('beforeend',`<div class="glass" style="padding:16px;margin-top:12px;text-align:center"><b style="font-size:18px">${tx('Retour à 0','Back to 0')}</b><p class="meta" style="margin:4px 0 0">${colorHz(x[0])} = ${esc(sense(x))} · ${tx('tu étais à','you were at')} ${lost} · ${tx('record','best')} ${D.best}</p></div>`);
-        foot(`<div class="pair"><ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button><ion-button expand="block" id="rAgain">${tx('Recommencer','Start again')}</ion-button></div>`);
-        $('rStop').onclick=()=>closeSession();$('rAgain').onclick=ask}}};
+      B.querySelectorAll('.opt').forEach(o=>{if(o.dataset.c===x[0])o.classList.add('ok');else if(o===b)o.classList.add('no')});
+      if(ok){sfx.ok();haptic('ok');setTimeout(()=>pair(x),450)}else lose(x)}};
+  /* étape 2 : la bonne paire prononciation + sens parmi 10 (mêmes sons avec d'autres tons, même son avec un autre sens…) */
+  const pair=x=>{const py=pyc(x[0]),mean=sense(x),key=(p,m)=>p+'|'+m,seen=new Set([key(py,mean)]),opts=[[py,mean,1]];
+    const add=(p,m)=>{const k=key(p,m);if(opts.length<10&&p&&m&&!seen.has(k)){seen.add(k);opts.push([p,m,0])}};
+    tones(x[0]).slice(0,3).forEach(p=>add(p,mean));
+    const others=shuffle(H.filter(y=>y[0]!==x[0]));others.slice(0,3).forEach(y=>add(py,sense(y)));
+    others.filter(y=>pyc(y[0]).replace(/[^a-zü]/gi,'')===py.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zü]/gi,'')).slice(0,2).forEach(y=>add(pyc(y[0]),sense(y)));
+    for(const y of others){if(opts.length>=10)break;add(pyc(y[0]),sense(y))}
+    const O=shuffle(opts);
+    B.innerHTML=head(x)+`<p class="meta" style="margin:10px 4px 6px">2/2 · ${tx('La bonne paire : prononciation et sens','The right pair: pronunciation and meaning')}</p>
+      <div class="opts" style="grid-template-columns:1fr 1fr;gap:8px">${O.map((o,i)=>`<button class="glass opt" data-i="${i}" style="min-height:56px;font-size:14px;padding:6px 8px;line-height:1.25"><b style="display:block;font-size:17px">${colorPy(o[0])}</b>${esc(o[1])}</button>`).join('')}</div>`;
+    stopBtn();
+    let locked=false;B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;locked=true;const ok=O[+b.dataset.i][2]===1;
+      B.querySelectorAll('.opt').forEach(o=>{if(O[+o.dataset.i][2])o.classList.add('ok');else if(o===b)o.classList.add('no')});$('rPy').style.visibility='visible';sayW(x[0]);
+      if(ok){sfx.ok();haptic('ok');gradeH(x[0],true);D.cur++;if(D.cur>D.best)D.best=D.cur;dayScore();save();
+        if(PALIERS.includes(D.cur)){addXP(10);extendStreak();save();toast600(D.cur)}setTimeout(ask,700)}
+      else lose(x)}};
+  const lose=x=>{sfx.no&&sfx.no();haptic('no');gradeH(x[0],false);const lost=D.cur;endRun();$('rPy').style.visibility='visible';sayW(x[0]);const hb=B.querySelector('.run-top b');if(hb)hb.textContent='0';
+    B.insertAdjacentHTML('beforeend',`<div class="glass" style="padding:16px;margin-top:12px;text-align:center"><b style="font-size:18px">${tx('Retour à 0','Back to 0')}</b><p class="meta" style="margin:4px 0 0">${colorHz(x[0])} ${colorPy(pyc(x[0]))} = ${esc(sense(x))} · ${tx('tu étais à','you were at')} ${lost} · ${tx('record','best')} ${D.best}</p></div>`);
+    foot(`<div class="pair"><ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button><ion-button expand="block" id="rAgain">${tx('Recommencer','Start again')}</ion-button></div>`);
+    $('rStop').onclick=()=>closeSession();$('rAgain').onclick=ask};
   let flash=null;const toast600=n=>{flash=n};
   const dayScore=()=>{D.today=D.today||{};const k=dkey();D.today={[k]:Math.max(D.today[k]||0,D.cur)}};
   const endRun=()=>{dayScore();if(D.cur>0)D.runs++;D.cur=0;save()};
