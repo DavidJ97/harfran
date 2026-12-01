@@ -92,4 +92,47 @@ for n, (g, p) in enumerate(zip(allw, GP)):
     whole = os.path.exists(f"{WDIR}/cmn-{g['w']}.mp3")
     g["file"] = assemble(f"g{n:03d}", [g["w"]] if whole else list(g["w"]), p["num"])
 json.dump({"emprunts": G["emprunts"], "images": G["images"]}, open("www/cadeaux.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+# Mon histoire : la conversation à réciter chaque jour (data/mon-histoire.json)
+PUN = set("，。？！、,.?!")
+SIL = "/tmp/silence.mp3"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.35", "-b:a", "32k", SIL], check=True)
+
+
+def say_line(name, words, nums):
+    parts, k = [], 0
+    for w in words:
+        if w in PUN:
+            parts.append(SIL)
+        elif os.path.exists(f"{WDIR}/cmn-{w}.mp3"):
+            parts.append(f"{WDIR}/cmn-{w}.mp3")
+        else:
+            parts += [x for x in (sylfile(n) for n in nums[k:k + len(w)]) if x]
+        k += len(w)
+    lst = "/tmp/concat.txt"
+    with open(lst, "w") as f:
+        for p in parts:
+            f.write(f"file '{os.path.abspath(p)}'\n")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-ac", "1", "-ar", "24000", "-b:a", "32k", f"www/ess/{name}.mp3"], check=True)
+    return f"ess/{name}.mp3"
+
+
+def story_line(name, it, p):
+    words, tk, k = it["tk"].split("|"), [], 0
+    for w in words:
+        py = [] if w in PUN else p["mark"][k:k + len(w)]
+        if w.endswith("儿") and len(w) > 1 and py:  # 一点儿 = yìdiǎnr
+            py = py[:-2] + [py[-2] + "r"]
+        tk.append([w, " ".join(py), "", ""]); k += len(w)
+    return {"id": name, "zh": it["zh"], "py": " ".join(t[1] for t in tk if t[1]), "tk": tk, "fr": it["fr"], "en": it["en"], "fd": it["fd"],
+            "file": say_line(name, words, p["num"])}
+
+
+H = json.load(open("data/mon-histoire.json", encoding="utf-8"))
+lines = [x[r] for x in H for r in ("q", "a") if x[r]]
+HP = iter(pin([l["zh"] for l in lines]))
+story = []
+for n, x in enumerate(H):
+    story.append({r: story_line(f"h{n:02d}{r}", x[r], next(HP)) if x[r] else None for r in ("q", "a")})
+json.dump(story, open("www/histoire.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
 print(len(glob.glob("www/syl/*.mp3")), "syllabes ;", len(items), "phrases essentielles ;", len(allw), "mots cadeaux ;", len(glob.glob("www/ess/*.mp3")), "voix assemblées")

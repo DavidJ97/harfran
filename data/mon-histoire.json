@@ -1,0 +1,22 @@
+[
+{"q":{"zh":"你会说中文？","tk":"你|会|说|中文|？","fr":"Tu parles chinois ?","en":"You speak Chinese?","fd":"Toi savoir parler chinois ?"},
+ "a":{"zh":"我会说一点儿。","tk":"我|会|说|一点儿|。","fr":"Je parle un peu.","en":"I speak a little.","fd":"Moi savoir parler un peu."}},
+{"q":{"zh":"你的中文很好！","tk":"你|的|中文|很|好|！","fr":"Ton chinois est très bon !","en":"Your Chinese is very good!","fd":"Toi de chinois très bien !"},
+ "a":{"zh":"哪里哪里，我还要多学习。","tk":"哪里|哪里|，|我|还|要|多|学习|。","fr":"Oh non, je dois encore beaucoup apprendre.","en":"Not at all, I still have a lot to learn.","fd":"Où où, moi encore devoir beaucoup apprendre."}},
+{"q":{"zh":"你在哪儿学的？","tk":"你|在|哪儿|学|的|？","fr":"Tu l'as appris où ?","en":"Where did you learn it?","fd":"Toi à où apprendre (le) ?"},
+ "a":{"zh":"我在网上学的，每天学一点儿。","tk":"我|在|网上|学|的|，|每天|学|一点儿|。","fr":"Je l'ai appris sur Internet, un peu chaque jour.","en":"I learned it online, a little every day.","fd":"Moi sur internet apprendre (le), chaque jour apprendre un peu."}},
+{"q":{"zh":"你叫什么名字？","tk":"你|叫|什么|名字|？","fr":"Comment tu t'appelles ?","en":"What's your name?","fd":"Toi s'appeler quoi nom ?"},
+ "a":{"zh":"我叫大卫，我住在蒙特利尔。","tk":"我|叫|大卫|，|我|住|在|蒙特利尔|。","fr":"Je m'appelle David, j'habite à Montréal.","en":"My name is David, I live in Montreal.","fd":"Moi s'appeler David, moi habiter à Montréal."}},
+{"q":{"zh":"你做什么工作？","tk":"你|做|什么|工作|？","fr":"Tu fais quoi comme travail ?","en":"What do you do for work?","fd":"Toi faire quoi travail ?"},
+ "a":{"zh":"我在医院工作。","tk":"我|在|医院|工作|。","fr":"Je travaille à l'hôpital.","en":"I work at the hospital.","fd":"Moi à hôpital travailler."}},
+{"q":{"zh":"你会说几种语言？","tk":"你|会|说|几|种|语言|？","fr":"Tu parles combien de langues ?","en":"How many languages do you speak?","fd":"Toi savoir parler combien sorte langue ?"},
+ "a":{"zh":"法语、英语、海地克里奥尔语、西班牙语，现在还有中文！","tk":"法语|、|英语|、|海地|克里奥尔语|、|西班牙语|，|现在|还|有|中文|！","fr":"Français, anglais, créole haïtien, espagnol, et maintenant le chinois !","en":"French, English, Haitian Creole, Spanish, and now Chinese!","fd":"Français, anglais, créole haïtien, espagnol, maintenant encore avoir chinois !"}},
+{"q":{"zh":"你为什么学中文？","tk":"你|为什么|学|中文|？","fr":"Pourquoi tu apprends le chinois ?","en":"Why are you learning Chinese?","fd":"Toi pourquoi apprendre chinois ?"},
+ "a":{"zh":"因为我喜欢汉字的历史。","tk":"因为|我|喜欢|汉字|的|历史|。","fr":"Parce que j'aime l'histoire des caractères.","en":"Because I love the history of the characters.","fd":"Parce que moi aimer caractères de histoire."}},
+{"q":{"zh":"中文难不难？","tk":"中文|难|不|难|？","fr":"Le chinois, c'est difficile ?","en":"Is Chinese hard?","fd":"Chinois difficile pas difficile ?"},
+ "a":{"zh":"汉字有点儿难，声调也不容易，但是很有意思。","tk":"汉字|有点儿|难|，|声调|也|不|容易|，|但是|很|有意思|。","fr":"Les caractères sont un peu difficiles, les tons aussi, mais c'est très intéressant.","en":"Characters are a bit hard, tones aren't easy either, but it's really interesting.","fd":"Caractères un peu difficile, tons aussi pas facile, mais très intéressant."}},
+{"q":{"zh":"你去过中国吗？","tk":"你|去|过|中国|吗|？","fr":"Tu es déjà allé en Chine ?","en":"Have you been to China?","fd":"Toi aller [déjà] Chine ?"},
+ "a":{"zh":"还没有，我想明年去。","tk":"还|没有|，|我|想|明年|去|。","fr":"Pas encore, je veux y aller l'an prochain.","en":"Not yet, I want to go next year.","fd":"Encore pas, moi vouloir année prochaine aller."}},
+{"q":null,
+ "a":{"zh":"不好意思，我没听懂。请说慢一点儿。","tk":"不好意思|，|我|没|听懂|。|请|说|慢|一点儿|。","fr":"Désolé, je n'ai pas compris. Parle plus lentement, s'il te plaît.","en":"Sorry, I didn't understand. Please speak more slowly.","fd":"Pas bon sens, moi pas écouter-comprendre. S'il te plaît parler lent un peu."}}
+]

@@ -276,6 +276,11 @@ select option{color:#111}
 .lvrow .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}.lvrow .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
 .reader{position:fixed;inset:0;z-index:25;overflow:auto;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#0d1a33);padding:calc(var(--st) + 12px) 16px calc(var(--sb) + 28px)}
 .reader .in{max-width:620px;margin:0 auto}
+.ex{padding:14px 16px;margin-top:10px}.ex .who{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+.ln{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:6px 0;cursor:pointer;border-radius:12px}
+.ln.me{margin-top:2px}.ln.on{background:rgba(245,185,66,.12);box-shadow:0 0 0 6px rgba(245,185,66,.12)}
+.ln .zh{font-family:'Noto Serif SC',serif;font-size:24px;line-height:1.35}.ln .pyl{font-size:15px;margin-bottom:2px}.ln .fdl{color:var(--gold);font-size:15px;margin-top:4px}.ln .frl{color:var(--mute);font-size:15px;margin-top:2px}
+.m1 .pyl{display:none}.m2 .pyl,.m2 .zh{display:none}.m3 .pyl,.m3 .zh,.m3 .fdl{display:none}.m3 .frl{color:inherit;font-size:17px}
 .rd-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.rd-top .sp{flex:1;color:var(--mute);font-size:14px;text-align:center}
 .rd-era{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
 .reader h2{font-size:28px;line-height:1.15;margin:6px 0 18px}
@@ -313,6 +318,8 @@ select option{color:#111}
       <img class="mascot" src="img/panda.svg" alt="">
     </div>
     <button class="glass next" id="nextBtn"><div class="han" id="nextHan">一</div><div><div class="t" id="nextT"></div><div class="s" id="nextS"></div></div><span class="go">{{i:play}}</span></button>
+    <div class="sec">Mon histoire · à réciter chaque jour</div>
+    <button class="glass essc" id="storyBtn"><img class="mascot" src="img/panda.svg" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Ta conversation, comme une chanson</div><div class="s" id="storyP"></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2e1d00">{{i:play}}</span></button>
     <div class="sec">1 · Sons et tons</div>
     <div class="tiles3" id="sonsGrid">
       <button class="glass tile3" data-s="tons"><div class="big"><span class="t1">ā</span><span class="t2">á</span><span class="t3">ǎ</span><span class="t4">à</span></div><b>Les 4 tons</b><small>Comptine + exercice</small></button>
@@ -480,7 +487,7 @@ const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacit
 const P=n=>CAP?window.Capacitor.Plugins[n]:null;
 const KEY='cles214.v1';
 let S;
-const fresh=()=>({hz:{},fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
+const fresh=()=>({story:[],smask:0,hz:{},fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
 const store={async get(k){try{return P('Preferences')?(await P('Preferences').get({key:k})).value:localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{P('Preferences')?P('Preferences').set({key:k,value:v}):localStorage.setItem(k,v)}catch(e){}},
   del(k){try{P('Preferences')?P('Preferences').remove({key:k}):localStorage.removeItem(k)}catch(e){}}};
@@ -553,7 +560,7 @@ function render(){
   const d=due().length+dueW().length+dueP().length;$('dueDot').textContent=d;$('dueDot').classList.toggle('hidden',!d);
   ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings})[view]()}
 
-function renderLearn(){renderHsk().then(renderV3);renderFil();
+function renderLearn(){renderHsk().then(renderV3);renderFil();renderStoryCard();
   const xp=xpToday(),g=S.goal,p=Math.min(1,xp/g);
   $('ringArc').style.strokeDashoffset=97.4*(1-p);$('ringTxt').textContent=Math.min(xp,g)+'/'+g;
   $('todayT').textContent=p>=1?'Objectif atteint':doneToday()?'Série gardée aujourd\'hui':'Objectif du jour';
@@ -1012,7 +1019,8 @@ MSTEP.card=(q,B)=>{let shown=false;const isW=q.k==='w',isH=q.k==='h',x=q.x,s=q.s
 
 /* données des nouvelles parties */
 let ESS=null,ESSC=null,GIFT=null;
-async function extraData(){await hskData();if(ESS)return;const[a,b]=await Promise.all([fetch('essentiels.json').then(r=>r.json()),fetch('cadeaux.json').then(r=>r.json())]);
+let HIST=null;
+async function extraData(){await hskData();if(ESS)return;const[a,b,h]=await Promise.all([fetch('essentiels.json').then(r=>r.json()),fetch('cadeaux.json').then(r=>r.json()),fetch('histoire.json').then(r=>r.json())]);HIST=h;
   ESSC=a.cats;ESS=a.items;ESS.forEach(s=>s.tk.forEach(t=>{if(!t[2]){const w=WL[t[0]];t[2]=w?w.fr:'';t[3]=w?w.en:''}}));GIFT=b}
 const EPL=5,essLessons=()=>Math.ceil(ESS.length/EPL);
 let curEss=null;
@@ -1130,6 +1138,7 @@ function answer(ok,x,detail){const q=Q[qi],id=x.c+q.t;
 
 function finish(){bar();if(mode==='practice')return closeSession();
   if(mode==='sons')S.sonsDone=(S.sonsDone||0)+1;
+  if(mode==='story'&&!S.story.includes(dkey()))S.story.push(dkey());
   if(mode==='ess'){curEss.ps.forEach(s=>{if(!S.phr[s.id])S.phr[s.id]={box:1,due:addDays(dkey(),1)}});if((S.ess||0)===curEss.i)S.ess=curEss.i+1}
   if(mode==='hsk'){curHsk.ws.forEach(w=>{if(!S.vocab[w.w])S.vocab[w.w]={box:1,due:addDays(dkey(),1)}});if((S.hl[curHsk.lv]||0)===curHsk.i)S.hl[curHsk.lv]=curHsk.i+1}
   if(mode==='lesson'){LESSONS[lessonIdx].items.forEach(x=>{if(!S.learned[x.c])S.learned[x.c]={box:1,due:addDays(dkey(),1)}});if(lessonIdx===S.lessonsDone)S.lessonsDone++}
@@ -1138,7 +1147,7 @@ function finish(){bar();if(mode==='practice')return closeSession();
   sfx.win();haptic('ok');
   const msg=r.used?'Une protection a sauvé ta série.':r.milestone?'7 jours de suite : tu gagnes une protection de série.':goalHit?'Objectif du jour atteint.':r.changed?'Ta série continue. Reviens demain.':'Continue comme ça.';
   $('sBody').innerHTML=`<div class="end"><img class="mascot pop" src="img/panda.svg" alt=""><div class="bubble">${pick(CHEER)}</div><div class="badge${r.changed?' fire':''}" style="width:56px;height:56px;border-radius:18px;margin-top:-6px">${r.changed?IC.flame:IC.trophy}</div>
-    <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'||mode==='hsk'||mode==='ess'||mode==='sons'?'Leçon terminée':mode==='listen'?'Écoute terminée':mode==='tri'?'Tri terminé':mode==='top'?'Séance terminée':'Révision terminée'}</h2><p>${msg}</p>
+    <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'||mode==='hsk'||mode==='ess'||mode==='sons'?'Leçon terminée':mode==='listen'?'Écoute terminée':mode==='tri'?'Tri terminé':mode==='top'?'Séance terminée':mode==='story'?'Histoire récitée':'Révision terminée'}</h2><p>${msg}</p>
     <div class="kpis"><div class="glass"><b>+10</b><small>points</small></div><div class="glass"><b>${acc}%</b><small>${mode==='listen'?'compris':'du premier coup'}</small></div><div class="glass"><b>${mode==='lesson'?Object.keys(S.learned).length:Object.keys(S.vocab).length}</b><small>${mode==='lesson'?'clés apprises':'mots appris'}</small></div></div></div>`;
   foot(`<button class="btn primary wide" id="sDone">Terminer</button>`);$('sDone').onclick=closeSession}
 
@@ -1300,6 +1309,45 @@ async function openFil(i){const F=await filData(),c=F[i];if(!c)return;const R=$(
   if($('rdDone'))$('rdDone').onclick=()=>{S.fil[c.id]=1;addXP(10);extendStreak();save();haptic('ok');
     $('rdDone').outerHTML=`<p style="text-align:center;color:var(--ok);margin:4px 0">${tx('Chapitre lu · +10 points','Chapter read · +10 points')}</p>`;renderFil()}}
 function closeFil(){$('reader').classList.add('hidden');render()}
+
+/* ---------- mon histoire : la conversation à réciter chaque jour ---------- */
+function renderStoryCard(){const n=(S.story||[]).length,today=(S.story||[]).includes(dkey());
+  $('storyP').textContent=today?tx(`Récitée aujourd'hui · ${n} jour${n>1?'s':''} en tout`,`Recited today · ${n} day${n>1?'s':''} in total`):n?tx(`Récitée ${n} jour${n>1?'s':''} · à réciter aujourd'hui`,`Recited ${n} day${n>1?'s':''} · recite it today`):tx('Les questions qu\'on va te poser et tes réponses, en français, franc-darin et chinois.','The questions people will ask you and your answers, in French, Chinese word order and Chinese.')}
+$('storyBtn').onclick=()=>{haptic();openStory()};
+const lineHTML=(s,me,k)=>`<button class="ln${me?' me':''}" data-k="${k}">${S.lang==='en'?'':''}<div class="pyl">${colorPy(s.py)}</div><div class="zh">${s.tk.map(t=>t[1]?colorTok(t):esc(t[0])).join('')}</div><div class="fdl">${esc(S.lang==='en'?s.tk.filter(t=>t[1]).map(t=>glossTok(t)).join(' '):s.fd)}</div><div class="frl">${esc(S.lang==='en'?s.en:s.fr)}</div></button>`;
+let songOn=false;
+async function openStory(){await extraData();const R=$('readerIn');$('reader').classList.remove('hidden');$('reader').scrollTop=0;
+  const M=[tx('Tout','All'),tx('Sans pinyin','No pinyin'),tx('Sans chinois','No Chinese'),tx('Français seul','French only')];
+  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${tx('Fermer','Close')}">${IC.x}</button><span class="sp">${tx('Mon histoire','My story')}</span><span style="width:44px"></span></div>
+    <div class="rd-era">${tx('À réciter chaque jour','Recite it every day')}</div><h2>${tx('Ta conversation, comme une chanson','Your conversation, like a song')}</h2>
+    <p class="note" style="margin-top:-8px">${tx('Écoute-la, répète chaque ligne à voix haute, puis cache le chinois petit à petit. Au bout de quelques semaines, les réponses sortent toutes seules.','Listen, repeat each line out loud, then hide the Chinese little by little. After a few weeks, the answers come out on their own.')}</p>
+    <div class="seg" id="smask" style="margin:12px 0">${M.map((m,i)=>`<button data-m="${i}" class="${(S.smask||0)===i?'on':''}">${m}</button>`).join('')}</div>
+    <div class="pair"><button class="btn primary wide" id="song">${IC.music} ${tx('Chanson','Song')}</button><button class="btn wide" id="talk">${IC.message} ${tx('Conversation','Conversation')}</button></div>
+    <div id="lines" class="m${S.smask||0}">${HIST.map((x,i)=>`<div class="glass ex">${x.q?`<p class="who">${tx('On te dit','They say')}</p>${lineHTML(x.q,false,i+'q')}`:''}<p class="who"${x.q?' style="margin-top:8px"':''}>${x.q?tx('Tu réponds','You answer'):tx('Si tu ne comprends pas','If you don\'t understand')}</p>${lineHTML(x.a,true,i+'a')}</div>`).join('')}</div>`;
+  const line=k=>HIST[+k.slice(0,-1)][k.slice(-1)];
+  $('lines').onclick=e=>{const b=e.target.closest('.ln');if(!b)return;stopSong();mark(b.dataset.k);playSrc(line(b.dataset.k).file)};
+  $('smask').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.smask=+b.dataset.m;save();$('lines').className='m'+S.smask;$('smask').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+  $('song').onclick=()=>songOn?stopSong():playSong();
+  $('talk').onclick=()=>{stopSong();closeFil();startStory()};
+  $('rdClose').onclick=()=>{stopSong();closeFil()}}
+function mark(k){document.querySelectorAll('#lines .ln').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const b=document.querySelector(`#lines .ln[data-k="${k}"]`);if(b)b.scrollIntoView({block:'center',behavior:'smooth'})}
+const ended=()=>new Promise(ok=>{const f=()=>{PLAYER.removeEventListener('ended',f);ok()};PLAYER.addEventListener('ended',f);setTimeout(f,15000)});
+const wait=ms=>new Promise(ok=>setTimeout(ok,ms));
+async function playSong(){songOn=true;$('song').innerHTML=IC.square+' '+tx('Arrêter','Stop');
+  for(let i=0;i<HIST.length&&songOn;i++)for(const r of ['q','a']){const s=HIST[i][r];if(!s||!songOn)continue;mark(i+r);
+    if(!(await playSrc(s.file)))break;await ended();if(!songOn)break;await wait(Math.max(1200,PLAYER.duration*1000*1.1||2000))}
+  stopSong()}
+function stopSong(){songOn=false;PLAYER.pause();const b=$('song');if(b)b.innerHTML=IC.music+' '+tx('Chanson','Song')}
+async function startStory(){await extraData();mode='story';Q=HIST.map((x,i)=>({t:'talk',x:{c:'h'+i},q:x.q,s:x.a}));begin()}
+MSTEP.talk=(q,B)=>{let shown=false;
+  const draw=()=>{B.innerHTML=kind(IC.message,tx('Conversation','Conversation'))+(q.q?`<div class="glass ex m0"><p class="who">${tx('On te dit','They say')}</p>${lineHTML(q.q,false,'q')}</div>`:`<h2 class="prompt">${tx('Tu ne comprends pas ce qu\'on te dit. Que réponds-tu ?','You don\'t understand what they said. What do you answer?')}</h2>`)
+    +(shown?`<div class="glass ex m0"><p class="who">${tx('Ta réponse','Your answer')}</p>${lineHTML(q.s,true,'a')}</div>`:`<div class="glass ex"><p class="who">${tx('Réponds à voix haute','Answer out loud')}</p><p style="margin:4px 0 0;color:var(--mute)">${(S.smask||0)<3?esc(S.lang==='en'?q.s.en:q.s.fr):tx('Essaie sans aide.','Try without help.')}</p></div>`);
+    B.querySelectorAll('.ln').forEach(b=>b.onclick=()=>playSrc(b.dataset.k==='q'?q.q.file:q.s.file))};
+  draw();if(q.q)setTimeout(()=>playSrc(q.q.file),250);
+  foot(`<button class="btn primary wide" id="cShow">${IC.eye} ${tx('Voir la réponse','Show the answer')}</button>`);
+  $('cShow').onclick=()=>{shown=true;draw();playSrc(q.s.file);foot(`<div class="pair"><button class="btn wide" id="cNo">${tx('À revoir','Again')}</button><button class="btn primary wide" id="cYes">${tx('Je l\'ai dit','I said it')}</button></div>`);
+    $('cNo').onclick=()=>{haptic();if(!q.retry)Q.push(Object.assign({},q,{retry:true}));qi++;step()};
+    $('cYes').onclick=()=>{if(!q.retry)firstOk++;sfx.ok();haptic('ok');qi++;step()}}};
 
 /* premier lancement */
 function onboarding(){$('session').classList.remove('hidden');$('sBar').style.width='0';$('sClose').classList.add('hidden');let g=S.goal,b=S.base;
