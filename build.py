@@ -8,11 +8,15 @@ Sources (all existing open projects, nothing redrawn by hand):
 - icons                     : lucide-static (npm, ISC)
 - fonts                     : @fontsource/inter, Noto Serif SC (notofonts/noto-cjk, OFL), subset to the 214 radicals
 
-usage: python3 build.py <chinese-radicals.json> <hanzi-writer-data/data> <NotoSerifSC-Medium.otf>
+- ancient glyphs            : github.com/changweihua/hanzi-glyphs-svg (CC0 / oracle JGW CC BY 4.0)
+- etymology (EN -> FR)      : github.com/skishore/makemeahanzi dictionary.txt, translated in data/etymologie-fr.json
+- speech -> pinyin          : pinyin-pro (npm, MIT)
+
+usage: python3 build.py <chinese-radicals.json> <hanzi-writer-data/data> <NotoSerifSC-Medium.otf> <hanzi-glyphs-svg> <makemeahanzi/dictionary.txt>
 """
 import json, os, re, shutil, subprocess, sys, unicodedata
 
-RAD, HWD, HAN_OTF = sys.argv[1:4]
+RAD, HWD, HAN_OTF, HG, MMAH = sys.argv[1:6]
 OUT = "www"
 AUDIO = "node_modules/@hanzikite/pinyin-mp3/mp3"
 FIX = {"斗": "louche", "车": "charrette", "彐": "tête de cochon", "龠": "flûte",
@@ -32,6 +36,34 @@ def audio_name(p):
             base += ch
     name = f"{base}{tone}"
     return name if os.path.exists(f"{AUDIO}/{name}.mp3") else None
+
+
+INITIALS = ["zh", "ch", "sh", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j", "q", "x", "r", "z", "c", "s", "y", "w"]
+
+
+def syllable(p):
+    """'zhōng' -> ('zh', 'ong', 1). ü -> v."""
+    p = re.split(r"[,/ ]", p.strip().lower())[0]
+    tone, base = 5, ""
+    for ch in unicodedata.normalize("NFD", p):
+        if ch in TONES:
+            tone = TONES[ch]
+        elif ch == "\u0308":
+            base = base[:-1] + "v"
+        else:
+            base += ch
+    ini = next((i for i in INITIALS if base.startswith(i)), "")
+    return ini, base[len(ini):], tone
+
+
+def clean_svg(path):
+    svg = open(path, encoding="utf-8").read()
+    svg = re.sub(r"<\?xml.*?\?>|<!--.*?-->|<!DOCTYPE.*?>", "", svg, flags=re.S)
+    svg = re.sub(r'\s(width|height|enable-background|style|class|id)="[^"]*"', "", svg)
+    svg = re.sub(r'fill="(?!none)[^"]*"', 'fill="currentColor"', svg)
+    svg = re.sub(r'stroke="(?!none)[^"]*"', 'stroke="currentColor"', svg)
+    svg = svg.replace("<svg ", '<svg fill="currentColor" ', 1)
+    return re.sub(r"\s+", " ", svg).strip()
 
 
 def icon(m):
@@ -56,6 +88,31 @@ for i, (c, v) in enumerate(rad.items()):
         missing_audio.append(c)
     items.append({"c": c, "p": v["pinyin"], "f": FIX.get(c, v["name"]["fr"]).strip(),
                   "n": len(data["strokes"]), "k": i + 1, "a": a})
+# étymologie + formes anciennes
+ETY_FR = json.load(open("data/etymologie-fr.json"))
+PICK = json.load(open("data/glyphes-choisis.json"))
+mm = {}
+for line in open(MMAH, encoding="utf-8"):
+    d = json.loads(line); mm[d["character"]] = d
+glyphs = {}
+for it in items:
+    c = it["c"]; t = PICK["trad"].get(c, c)
+    e = (mm.get(c) or mm.get(t) or {}).get("etymology") or {}
+    if c in ETY_FR:
+        it["e"] = ETY_FR[c]; it["et"] = e.get("type", "")
+    it["ini"], it["fin"], it["tone"] = syllable(it["p"])
+    g = {}
+    for script, r in PICK["map"][c].items():
+        f = r["file"]
+        path = f"{HG}/glyphs/oracle/outline/{f}" if script == "oracle" and os.path.exists(f"{HG}/glyphs/oracle/outline/{f}") else f"{HG}/glyphs/{script}/{f}"
+        if os.path.exists(path):
+            g[script] = {"svg": clean_svg(path), "src": r["src"]}
+    if g:
+        glyphs[c] = g
+        it["g"] = 1
+json.dump(glyphs, open(f"{OUT}/glyphs.json", "w"), ensure_ascii=False, separators=(",", ":"))
+shutil.copy(f"{HG}/THIRD_PARTY_NOTICES.md", f"{OUT}/glyphs-NOTICES.md") if os.path.exists(f"{HG}/THIRD_PARTY_NOTICES.md") else None
+
 items.sort(key=lambda x: (x["n"], x["k"]))   # simple -> difficile
 
 for w in (400, 500, 600, 700):
@@ -64,10 +121,11 @@ text = "".join(rad.keys()) + "字"
 subprocess.run(["pyftsubset", HAN_OTF, f"--text={text}", "--flavor=woff2",
                 f"--output-file={OUT}/fonts/han.woff2", "--layout-features=*"], check=True)
 
-lib = open("node_modules/hanzi-writer/dist/hanzi-writer.min.js").read()
+lib = open("node_modules/hanzi-writer/dist/hanzi-writer.min.js").read() + "\n" + open("node_modules/pinyin-pro/dist/index.js").read()
 tpl = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", icon, open("app.html").read())
 out = (tpl.replace("/*LIB*/", lib)
           .replace("/*ITEMS*/", json.dumps(items, ensure_ascii=False))
           .replace("/*STROKES*/", json.dumps(strokes, ensure_ascii=False, separators=(",", ":"))))
 open(f"{OUT}/index.html", "w").write(out)
+print(len(glyphs), "clés avec formes anciennes ·", sum(1 for i in items if i.get("e")), "étymologies ·", round(os.path.getsize(f"{OUT}/glyphs.json")/1024), "Ko de glyphes")
 print(len(items), "clés · audio manquant (voix de synthèse) :", "".join(missing_audio) or "aucun")

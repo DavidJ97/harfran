@@ -26,6 +26,7 @@ Identifiant : `com.spiralia.cles214` · Nom affiché : **214 clés** · Version 
 | Contrôle parental sur les réglages sensibles | Question multiplication avant rappels et effacement |
 | Fonctionne hors ligne, aucune donnée envoyée | Polices, audio et données embarqués |
 | Politique de confidentialité publique | `docs/confidentialite.html` → à publier (GitHub Pages) |
+| Micro et reconnaissance vocale | Messages d'autorisation iOS en français ; RECORD_AUDIO + requête RecognitionService sur Android ; expliqué dans la politique |
 | Licences des contenus | Crédits dans Réglages ; toutes compatibles usage commercial |
 
 Réponses aux questionnaires :
@@ -47,6 +48,8 @@ Chaque caractère chinois est construit avec des clés. « 214 clés » les fait
 • L'animation de chaque trait, dans le bon ordre
 • L'enfant écrit lui-même avec le doigt, et l'app corrige le tracé
 • La vraie prononciation en mandarin, avec le pinyin
+• La vérification de la prononciation au micro, avec des conseils pour corriger le ton et les sons
+• L'histoire de chaque clé : des os oraculaires (il y a 3 000 ans) à l'écriture d'aujourd'hui
 • Des révisions espacées : chaque clé revient au bon moment
 • Une série quotidienne, des objectifs et des protections de série pour garder l'habitude
 • Sans publicité, sans compte, sans collecte de données, utilisable hors ligne
