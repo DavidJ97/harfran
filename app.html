@@ -255,6 +255,25 @@ select option{color:#111}
 .syl b{display:block;font-size:18px}.syl small{font-size:12px;color:var(--mute)}
 .syl.y{border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.12)}.syl.n{border-color:rgba(255,90,110,.5);background:rgba(255,90,110,.1)}
 .pair2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.auth{position:fixed;inset:0;z-index:40;overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 20px 28px;background:radial-gradient(120% 80% at 50% 0%,rgba(245,185,66,.12),transparent 60%),rgba(8,11,26,.92)}
+.auth .box{width:100%;max-width:400px;padding:26px 22px}
+.auth .at{margin:0 0 4px;font-size:26px;text-align:center}.auth .as{margin:0 0 20px;text-align:center;color:var(--mute)}
+.field{display:block;margin-bottom:12px}.field>span{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px 4px}
+.inp{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:16px}
+.inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.18)}.inp.bad{border-color:var(--red)}
+.pw{position:relative}.pw .inp{padding-right:56px}.pw .eye{position:absolute;right:4px;top:4px;border:0;background:none}
+.hint{display:block;margin:-6px 0 8px 4px;color:var(--mute);font-size:12px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:2px 4px 10px}.okmsg{color:var(--ok)}
+.link{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:8px;background:none;border:0;color:var(--gold);font:inherit;font-weight:600;cursor:pointer}
+.link .i{width:18px;height:18px}
+.avatar{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#2e1d00;font-weight:700;font-size:22px}
+.acct-actions{display:grid;gap:10px;padding:14px 0 4px}
+.chartbox{padding:16px;margin-top:12px}.chartbox h3{margin:0 0 12px;font-size:15px}.chartbox .note{margin:10px 0 0}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}.heat i{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.07)}
+.heat .h1{background:rgba(245,185,66,.3)}.heat .h2{background:rgba(245,185,66,.55)}.heat .h3{background:rgba(245,185,66,.8)}.heat .h4{background:var(--gold)}.heat .hf{background:rgba(125,211,252,.5)}.heat .ht{outline:2px solid #fff;outline-offset:-1px}
+.heat-leg{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:8px;font-size:12px;color:var(--mute)}.heat-leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.lvrow{display:grid;grid-template-columns:62px 1fr 74px;align-items:center;gap:10px;margin:8px 0;font-size:14px}.lvrow small{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.lvrow .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}.lvrow .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -347,9 +366,16 @@ select option{color:#111}
       <div class="glass stat"><b>{{i:zap}}<span id="xpN">0</span></b><small>Points au total</small></div>
     </div>
     <p class="note">Fais une leçon ou une révision par jour pour garder ta série. Tous les 7 jours, tu gagnes une protection (2 au maximum) : elle sauve ta série si tu oublies un jour.</p>
+    <div class="glass chartbox"><h3>Points des 14 derniers jours</h3><div style="height:180px"><canvas id="cXp"></canvas></div></div>
+    <div class="glass chartbox"><h3>Activité des 18 dernières semaines</h3><div class="heat" id="heat"></div>
+      <div class="heat-leg">Moins <i style="background:rgba(255,255,255,.07)"></i><i style="background:rgba(245,185,66,.3)"></i><i style="background:rgba(245,185,66,.55)"></i><i style="background:rgba(245,185,66,.8)"></i><i style="background:var(--gold)"></i> Plus</div></div>
+    <div class="glass chartbox"><h3>Mots appris par niveau HSK</h3><div id="lvBars"></div></div>
+    <div class="glass chartbox"><h3>Solidité de ta mémoire</h3><div style="height:200px"><canvas id="cMem"></canvas></div><p class="note">Plus tu réussis un mot en révision, plus il revient tard. Un mot « solide » revient dans un mois ou plus.</p></div>
   </section>
 
   <section id="v-settings" class="hidden">
+    <div class="sec">Compte</div>
+    <div class="glass list" id="acct"></div>
     <div class="sec">Apprentissage</div>
     <div class="glass list">
       <div class="li"><div class="l">Langue<small>Interface et traductions</small></div>
@@ -362,7 +388,7 @@ select option{color:#111}
     </div>
     <div class="sec">Données</div>
     <div class="glass list">
-      <div class="li"><div class="l">Confidentialité<small>Aucun compte, aucune publicité, aucun suivi. La progression reste sur cet appareil. Pour la prononciation, la voix est analysée par le service vocal du téléphone (Apple ou Google), sans être enregistrée.</small></div></div>
+      <div class="li"><div class="l">Confidentialité<small>Aucune publicité, aucun suivi. Ta progression est liée à ton compte et n'est jamais vendue. Pour la prononciation, la voix est analysée par le service vocal du téléphone (Apple ou Google), sans être enregistrée.</small></div></div>
       <div class="li"><div class="l">Effacer la progression<small>Réservé aux parents</small></div><button class="icon-btn" id="resetBtn" style="color:var(--red)" aria-label="Effacer">{{i:trash-2}}</button></div>
     </div>
     <div class="sec">À propos</div>
@@ -383,7 +409,7 @@ select option{color:#111}
   <button class="tab on" data-v="learn">{{i:map}}Apprendre</button>
   <button class="tab" data-v="listen">{{i:headphones}}Écouter</button>
   <button class="tab" data-v="review">{{i:rotate-ccw}}Réviser<span class="dot hidden" id="dueDot"></span></button>
-  <button class="tab" data-v="streak">{{i:flame}}Série</button>
+  <button class="tab" data-v="streak">{{i:chart-column}}Progrès</button>
   <button class="tab" data-v="settings">{{i:settings}}Réglages</button>
 </nav>
 
@@ -393,14 +419,18 @@ select option{color:#111}
   <div class="s-foot" id="sFoot"></div>
 </div>
 
+<div class="auth hidden" id="auth"><div class="glass box" id="authBox"></div></div>
+
 <div class="modal hidden" id="modal"><div class="glass box" id="modalBox"></div></div>
 
+<script src="config.js"></script>
+<script src="lib/chart.umd.js"></script>
 <script>/*LIB*/</script>
 <script>
 {
 const ITEMS=/*ITEMS*/;
 const STROKES=/*STROKES*/;
-const IC={check:`{{i:check}}`,x:`{{i:x}}`,vol:`{{i:volume-2}}`,eye:`{{i:eye}}`,lock:`{{i:lock}}`,flame:`{{i:flame}}`,trophy:`{{i:trophy}}`,frz:`{{i:snowflake}}`,pen:`{{i:pen-line}}`,ear:`{{i:ear}}`,sparkles:`{{i:sparkles}}`,book:`{{i:book-open}}`,mic:`{{i:mic}}`,history:`{{i:history}}`,headphones:`{{i:headphones}}`,snail:`{{i:snail}}`,puzzle:`{{i:puzzle}}`,languages:`{{i:languages}}`,plus:`{{i:plus}}`,repeat:`{{i:repeat-2}}`,music:`{{i:music}}`,square:`{{i:square}}`,play:`{{i:play}}`,message:`{{i:message-circle}}`,layers:`{{i:layers}}`};
+const IC={check:`{{i:check}}`,x:`{{i:x}}`,vol:`{{i:volume-2}}`,eye:`{{i:eye}}`,lock:`{{i:lock}}`,back:`{{i:arrow-left}}`,eyeOff:`{{i:eye-off}}`,logout:`{{i:log-out}}`,user:`{{i:user-plus}}`,trash:`{{i:trash-2}}`,cloud:`{{i:cloud}}`,phone:`{{i:smartphone}}`,flame:`{{i:flame}}`,trophy:`{{i:trophy}}`,frz:`{{i:snowflake}}`,pen:`{{i:pen-line}}`,ear:`{{i:ear}}`,sparkles:`{{i:sparkles}}`,book:`{{i:book-open}}`,mic:`{{i:mic}}`,history:`{{i:history}}`,headphones:`{{i:headphones}}`,snail:`{{i:snail}}`,puzzle:`{{i:puzzle}}`,languages:`{{i:languages}}`,plus:`{{i:plus}}`,repeat:`{{i:repeat-2}}`,music:`{{i:music}}`,square:`{{i:square}}`,play:`{{i:play}}`,message:`{{i:message-circle}}`,layers:`{{i:layers}}`};
 const $=id=>document.getElementById(id);
 const BY={};ITEMS.forEach(x=>BY[x.c]=x);
 const UNIT=12,LES=4,UNITS=[];for(let i=0;i<ITEMS.length;i+=UNIT)UNITS.push(ITEMS.slice(i,i+UNIT));
@@ -416,9 +446,14 @@ const P=n=>CAP?window.Capacitor.Plugins[n]:null;
 const KEY='cles214.v1';
 let S;
 const fresh=()=>({todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
-async function load(){let raw=null;try{raw=P('Preferences')?(await P('Preferences').get({key:KEY})).value:localStorage.getItem(KEY)}catch(e){}
+const store={async get(k){try{return P('Preferences')?(await P('Preferences').get({key:k})).value:localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{P('Preferences')?P('Preferences').set({key:k,value:v}):localStorage.setItem(k,v)}catch(e){}},
+  del(k){try{P('Preferences')?P('Preferences').remove({key:k}):localStorage.removeItem(k)}catch(e){}}};
+let USER=null;
+const dataKey=()=>USER?KEY+'.'+USER.id:KEY;
+async function load(){const raw=await store.get(dataKey());
   try{S=Object.assign(fresh(),raw?JSON.parse(raw):{})}catch(e){S=fresh()}}
-function save(){const v=JSON.stringify(S);try{P('Preferences')?P('Preferences').set({key:KEY,value:v}):localStorage.setItem(KEY,v)}catch(e){}}
+function save(){S.updatedAt=Date.now();store.set(dataKey(),JSON.stringify(S));if(USER)pushSoon()}
 
 /* dates locales */
 const dkey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -471,7 +506,7 @@ function speak(c){sayW(c)}
 
 /* navigation */
 let view='learn';
-const TITLES={learn:'Apprendre',listen:'Écouter et lire',review:'Réviser',streak:'Ma série',settings:'Réglages'};
+const TITLES={learn:'Apprendre',listen:'Écouter et lire',review:'Réviser',streak:'Mon progrès',settings:'Réglages'};
 function go(v){view=v;['learn','listen','review','streak','settings'].forEach(k=>$('v-'+k).classList.toggle('hidden',k!==v));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$('title').textContent=TITLES[v];window.scrollTo(0,0);render()}
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){haptic();go(t.dataset.v)}};
@@ -521,11 +556,11 @@ function renderStreak(){
   const n=liveStreak(),t=dkey();$('bigStreak').textContent=n;$('bigFlame').classList.toggle('off',!doneToday());
   $('streakP').textContent=doneToday()?(n>1?'jours d\'affilée. Série gardée aujourd\'hui.':'jour. Ta série a commencé.'):n?`${n>1?'jours':'jour'} d'affilée. Fais une leçon aujourd'hui pour la garder.`:'Fais une leçon pour lancer ta série.';
   const dow=(new Date().getDay()+6)%7,mon=addDays(t,-dow);
-  $('week').innerHTML=['L','M','M','J','V','S','D'].map((l,i)=>{const k=addDays(mon,i),c=S.days.includes(k)?'on':S.frozen.includes(k)?'frz':'';
+  $('week').innerHTML=(S.lang==='en'?['M','T','W','T','F','S','S']:['L','M','M','J','V','S','D']).map((l,i)=>{const k=addDays(mon,i),c=S.days.includes(k)?'on':S.frozen.includes(k)?'frz':'';
     return `<div class="day ${c}${k===t?' today':''}"><span>${c==='on'?IC.check:c==='frz'?IC.frz:''}</span>${l}</div>`}).join('');
-  $('bestN').textContent=S.streak.best;$('frzN').textContent=S.streak.frz;$('daysN').textContent=S.days.length;$('xpN').textContent=S.xp}
+  $('bestN').textContent=S.streak.best;$('frzN').textContent=S.streak.frz;$('daysN').textContent=S.days.length;$('xpN').textContent=S.xp;renderCharts()}
 
-function renderSettings(){
+function renderSettings(){renderAcct();
   document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   document.querySelectorAll('#goalSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.g===S.goal));
   $('swSound').classList.toggle('on',S.sound);$('swRem').classList.toggle('on',S.rem);
@@ -634,7 +669,8 @@ function speakStep(x,B,q){let tries=0;
 
 /* ---------- mandarin : HSK 1-6 (mots, phrases, écoute, production) ---------- */
 let W=null,SE=null;const WL={},TIDX={},HL={};
-async function hskData(){if(W)return;const[a,b]=await Promise.all([fetch('hsk-words.json').then(r=>r.json()),fetch('hsk-sentences.json').then(r=>r.json())]);
+let HSKP=null;function hskData(){return HSKP||(HSKP=hskLoad().catch(e=>{HSKP=null;throw e}))}
+async function hskLoad(){const[a,b]=await Promise.all([fetch('hsk-words.json').then(r=>r.json()),fetch('hsk-sentences.json').then(r=>r.json())]);
   W=a;SE=b;W.forEach(x=>{x.c=x.w;WL[x.w]=x;(HL[x.lv]=HL[x.lv]||[]).push(x)});
   SE.forEach((s,i)=>s.tk.forEach(t=>{(TIDX[t[0]]=TIDX[t[0]]||[]).push(i)}))}
 const WPL=5;
@@ -1027,6 +1063,134 @@ function finish(){bar();if(mode==='practice')return closeSession();
   foot(`<button class="btn primary wide" id="sDone">Terminer</button>`);$('sDone').onclick=closeSession}
 
 const CHEER=['Bravo !','Super !','Génial !','Bien joué !','Continue comme ça !'];const pick=a=>a[Math.random()*a.length|0];
+/* ---------- comptes : Supabase quand config.js est rempli, sinon comptes enregistrés sur l'appareil ---------- */
+const CFG=window.PANDAO_CFG||{},CLOUD=!!(CFG.supabaseUrl&&CFG.supabaseKey);
+let SB=null,pushT=null;
+const loadLib=src=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
+async function sb(){if(!SB){await loadLib('lib/supabase.js');SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,storage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.del(k)}}})}return SB}
+const ACC='pandao.accounts',SESS='pandao.session',GUEST=KEY+'.guest';
+const userOf=u=>({id:u.id,email:u.email,name:(u.user_metadata||{}).name||u.email.split('@')[0]});
+async function hashPw(pw,salt){const te=new TextEncoder(),k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:te.encode(salt),iterations:120000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const accounts=async()=>{try{return JSON.parse(await store.get(ACC)||'{}')}catch(e){return {}}};
+const AUTH={
+  async session(){if(CLOUD){const{data}=await (await sb()).auth.getSession();return data.session?userOf(data.session.user):null}
+    const m=JSON.parse(await store.get(SESS)||'null'),a=m&&(await accounts())[m];return a?{id:a.id,email:m,name:a.name}:null},
+  async signUp(name,email,pw){
+    if(CLOUD){const{data,error}=await (await sb()).auth.signUp({email,password:pw,options:{data:{name}}});
+      if(error)throw{code:/already|registered|exists/i.test(error.message)?'exists':'net'};
+      if(data.user&&data.user.identities&&!data.user.identities.length)throw{code:'exists'};
+      return data.session?userOf(data.user):{confirm:true}}
+    const A=await accounts();if(A[email])throw{code:'exists'};const salt=crypto.getRandomValues(new Uint32Array(4)).join('.');
+    A[email]={id:'u'+Date.now().toString(36),name,salt,hash:await hashPw(pw,salt)};store.set(ACC,JSON.stringify(A));store.set(SESS,JSON.stringify(email));return{id:A[email].id,email,name}},
+  async signIn(email,pw){
+    if(CLOUD){const{data,error}=await (await sb()).auth.signInWithPassword({email,password:pw});
+      if(error)throw{code:/confirm/i.test(error.message)?'confirm':/invalid|credentials/i.test(error.message)?'bad':'net'};return userOf(data.user)}
+    const a=(await accounts())[email];if(!a||await hashPw(pw,a.salt)!==a.hash)throw{code:'bad'};store.set(SESS,JSON.stringify(email));return{id:a.id,email,name:a.name}},
+  async signOut(){if(CLOUD){try{await (await sb()).auth.signOut()}catch(e){}}store.del(SESS)},
+  async reset(email){const{error}=await (await sb()).auth.resetPasswordForEmail(email);if(error)throw{code:'net'}},
+  async remove(){if(CLOUD){const c=await sb();await c.from('progress').delete().eq('user_id',USER.id);const{error}=await c.rpc('delete_user');if(error)throw{code:'net'};try{await c.auth.signOut()}catch(e){}}
+    else{const A=await accounts();delete A[USER.email];store.set(ACC,JSON.stringify(A));store.del(SESS)}
+    store.del(dataKey())},
+  async pull(){if(!CLOUD||!USER)return null;const{data}=await (await sb()).from('progress').select('data').eq('user_id',USER.id).maybeSingle();return data&&data.data},
+  async push(){if(!CLOUD||!USER)return;await (await sb()).from('progress').upsert({user_id:USER.id,data:S,updated_at:new Date().toISOString()})}};
+function pushSoon(){if(!CLOUD)return;clearTimeout(pushT);pushT=setTimeout(()=>AUTH.push().catch(()=>{}),1500)}
+
+const MAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const AERR={name:'Écris ton prénom.',mail:'Ce courriel n\'est pas valide.',pw:'Le mot de passe doit faire au moins 8 caractères.',exists:'Un compte existe déjà avec ce courriel. Connecte-toi.',
+  bad:'Courriel ou mot de passe incorrect.',confirm:'Active d\'abord ton compte avec le lien reçu par courriel.',net:'Impossible de joindre le serveur. Vérifie ta connexion et réessaie.'};
+function openAuth(v){$('auth').classList.remove('hidden');const B=$('authBox');
+  const back=`<button class="link" type="button" data-a="welcome">${IC.back}Retour</button>`;
+  const pw=(id,ac)=>`<label class="field"><span>Mot de passe</span><div class="pw"><input class="inp" id="${id}" type="password" autocomplete="${ac}"><button type="button" class="icon-btn eye" data-eye="${id}" aria-label="Afficher le mot de passe">${IC.eye}</button></div></label>`;
+  const mail=`<label class="field"><span>Courriel</span><input class="inp" id="aMail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></label>`;
+  B.innerHTML={
+    welcome:`<img class="mascot" src="img/panda.svg" alt="" style="width:120px;height:120px;margin:0 auto 8px;display:block"><h2 class="at">Pandao</h2><p class="as">Le mandarin du HSK 1 au HSK 6, avec Bao.</p>
+      <button class="btn primary wide" type="button" data-a="signup">Créer un compte</button>
+      <button class="btn wide" type="button" data-a="signin" style="margin-top:10px">J'ai déjà un compte</button>
+      <button class="link" type="button" id="aGuest">Continuer sans compte</button>`,
+    signup:`<h2 class="at">Créer un compte</h2><p class="as">Ta progression sera sauvegardée dans ton compte.</p>
+      <form id="aForm" novalidate><label class="field"><span>Prénom</span><input class="inp" id="aName" autocomplete="given-name" maxlength="40"></label>
+      ${mail}${pw('aPw','new-password')}<small class="hint">8 caractères minimum</small>
+      <div class="err" id="aErr"></div><button class="btn primary wide" id="aGo">Créer mon compte</button></form>${back}`,
+    signin:`<h2 class="at">Se connecter</h2><p class="as">Content de te revoir.</p>
+      <form id="aForm" novalidate>${mail}${pw('aPw','current-password')}
+      <div class="err" id="aErr"></div><button class="btn primary wide" id="aGo">Se connecter</button></form>
+      ${CLOUD?'<button class="link" type="button" data-a="forgot">Mot de passe oublié ?</button>':''}${back}`,
+    forgot:`<h2 class="at">Mot de passe oublié</h2><p class="as">Écris ton courriel : tu recevras un lien pour choisir un nouveau mot de passe.</p>
+      <form id="aForm" novalidate>${mail}<div class="err" id="aErr"></div><button class="btn primary wide" id="aGo">Envoyer le lien</button></form>${back}`,
+    sent:`<img class="mascot" src="img/panda.svg" alt="" style="width:96px;height:96px;margin:0 auto 8px;display:block"><h2 class="at">Regarde tes courriels</h2><p class="as">Nous t'avons envoyé un lien. Ouvre-le, puis reviens te connecter.</p>
+      <button class="btn primary wide" type="button" data-a="signin">Se connecter</button>`}[v];
+  translate(B);const f=$('aForm');if(f){const first=f.querySelector('input');setTimeout(()=>first.focus(),50);f.onsubmit=e=>{e.preventDefault();submitAuth(v)}}
+  const g=$('aGuest');if(g)g.onclick=()=>{store.set(GUEST,'1');closeAuth();startApp()}}
+$('authBox').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){haptic();openAuth(a.dataset.a);return}
+  const y=e.target.closest('[data-eye]');if(y){const i=$(y.dataset.eye),show=i.type==='password';i.type=show?'text':'password';y.innerHTML=show?IC.eyeOff:IC.eye}});
+function closeAuth(){$('auth').classList.add('hidden')}
+async function submitAuth(v){const err=k=>{$('aErr').textContent=tx(AERR[k],AERR_EN[k]);haptic('no')};
+  const n=$('aName'),m=$('aMail'),p=$('aPw');[n,m,p].forEach(x=>x&&x.classList.remove('bad'));
+  const name=n?n.value.trim():'',mail=m.value.trim().toLowerCase(),pw=p?p.value:'';
+  if(n&&!name){n.classList.add('bad');return err('name')}
+  if(!MAILRE.test(mail)){m.classList.add('bad');return err('mail')}
+  if(p&&v==='signup'&&pw.length<8){p.classList.add('bad');return err('pw')}
+  if(p&&!pw){p.classList.add('bad');return err('bad')}
+  const go=$('aGo');go.disabled=true;$('aErr').textContent='';
+  try{if(v==='forgot'){await AUTH.reset(mail);openAuth('sent');return}
+    const r=v==='signup'?await AUTH.signUp(name,mail,pw):await AUTH.signIn(mail,pw);
+    if(r.confirm){openAuth('sent');return}
+    await enterUser(r)}
+  catch(e){go.disabled=false;err(e&&AERR[e.code]?e.code:'net')}}
+const AERR_EN={name:'Enter your first name.',mail:'This email is not valid.',pw:'Your password must be at least 8 characters.',exists:'An account already uses this email. Sign in instead.',
+  bad:'Wrong email or password.',confirm:'First activate your account with the link we emailed you.',net:'Can\'t reach the server. Check your connection and try again.'};
+
+/* entrée dans un compte : on garde la progression faite sans compte, et la version la plus récente gagne */
+async function enterUser(u){const guest=S,lang=S.lang;USER=u;store.del(GUEST);
+  let mine=null;try{mine=JSON.parse(await store.get(dataKey())||'null')}catch(e){}
+  try{const remote=await AUTH.pull();if(remote&&(!mine||(remote.updatedAt||0)>(mine.updatedAt||0)))mine=remote}catch(e){}
+  if(!mine&&guest&&(guest.xp||guest.onboarded))mine=guest;
+  S=Object.assign(fresh(),mine||{lang});save();AUTH.push().catch(()=>{});
+  if(S.lang!==lang){location.reload();return}
+  closeAuth();startApp()}
+function startApp(){render();if(!S.onboarded)onboarding();else if(S.rem)schedule()}
+async function boot(){try{USER=await AUTH.session()}catch(e){USER=null}
+  await load();applyLang();render();
+  if(!USER&&await store.get(GUEST)!=='1'){openAuth('welcome');return}
+  startApp();if(USER)AUTH.pull().then(r=>{if(r&&(r.updatedAt||0)>(S.updatedAt||0)){S=Object.assign(fresh(),r);store.set(dataKey(),JSON.stringify(S));render()}}).catch(()=>{})}
+
+function renderAcct(){const A=$('acct');
+  A.innerHTML=USER?`<div class="li"><div class="avatar">${esc((USER.name||'?')[0].toUpperCase())}</div><div class="l">${esc(USER.name)}<small>${esc(USER.email)}</small></div></div>
+    <div class="li"><div class="l">Sauvegarde<small>${CLOUD?'Synchronisée avec ton compte sur tous tes appareils':'Enregistrée dans ton compte sur cet appareil'}</small></div><span style="color:var(--ok)">${CLOUD?IC.cloud:IC.phone}</span></div>
+    <div class="acct-actions"><button class="btn wide" id="aOut">${IC.logout}Se déconnecter</button><button class="btn wide danger" id="aDel">${IC.trash}Supprimer mon compte</button></div>`
+  :`<div class="li"><div class="l">Pas connecté<small>Crée un compte pour sauvegarder ta progression</small></div></div>
+    <div class="acct-actions"><button class="btn primary wide" id="aIn">${IC.user}Créer un compte ou se connecter</button></div>`;
+  translate(A);
+  const i=$('aIn'),o=$('aOut'),d=$('aDel');
+  if(i)i.onclick=()=>openAuth('welcome');
+  if(o)o.onclick=()=>modal(`<h3>Se déconnecter ?</h3><p>Ta progression reste dans ton compte. Tu la retrouveras en te reconnectant.</p><div style="display:grid;gap:10px"><button class="btn primary wide" id="doOut">Se déconnecter</button><button class="btn wide" data-close>Annuler</button></div>`,
+    ()=>{$('doOut').onclick=async()=>{clearTimeout(pushT);await AUTH.push().catch(()=>{});await AUTH.signOut();store.del(GUEST);location.reload()}});
+  if(d)d.onclick=()=>modal(`<h3>Supprimer ton compte ?</h3><p>Ton compte et toute ta progression seront supprimés. C'est définitif.</p><div style="display:grid;gap:10px"><button class="btn wide danger" id="doDel">Supprimer définitivement</button><button class="btn primary wide" data-close>Annuler</button></div>`,
+    ()=>{$('doDel').onclick=async()=>{$('doDel').disabled=true;try{await AUTH.remove();store.del(GUEST);location.reload()}catch(e){$('doDel').disabled=false;$('doDel').textContent=tx(AERR.net,AERR_EN.net)}}})}
+
+/* page Progrès : graphiques */
+let CH={};
+async function renderCharts(){const t=dkey(),C=window.Chart;
+  const days=Array.from({length:14},(_,i)=>addDays(t,i-13));
+  if(C){C.defaults.color='rgba(255,255,255,.62)';C.defaults.font.family='Inter,system-ui,sans-serif';C.defaults.borderColor='rgba(255,255,255,.08)';
+    CH.xp&&CH.xp.destroy();
+    CH.xp=new C($('cXp'),{type:'bar',data:{labels:days.map(k=>{const d=dparse(k);return d.getDate()+'/'+(d.getMonth()+1)}),
+      datasets:[{data:days.map(k=>S.xpDay[k]||0),backgroundColor:days.map(k=>(S.xpDay[k]||0)>=S.goal?'#f5b942':'rgba(245,185,66,.45)'),borderRadius:6,maxBarThickness:22}]},
+      options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' '+tx('points','points')}}},
+        scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:7}},y:{beginAtZero:true,ticks:{precision:0}}}}})}
+  const dow=(new Date().getDay()+6)%7,start=addDays(t,-dow-17*7);
+  $('heat').innerHTML=Array.from({length:18*7},(_,i)=>{const k=addDays(start,i);if(k>t)return '<i style="visibility:hidden"></i>';const x=S.xpDay[k]||0;
+    const c=S.frozen.includes(k)?'hf':!x&&!S.days.includes(k)?'':x<10?'h1':x<20?'h2':x<40?'h3':'h4';return `<i class="${c}${k===t?' ht':''}" title="${k} · ${x}"></i>`}).join('');
+  if(!W)await hskData().catch(()=>{});
+  $('lvBars').innerHTML=[1,2,3,4,5,6].map(l=>{const all=(HL[l]||[]),tot=all.length,n=all.filter(w=>S.vocab[w.w]).length;
+    return `<div class="lvrow"><b>HSK ${l}</b><div class="bar"><i style="width:${tot?Math.max(n?2:0,n/tot*100):0}%"></i></div><small>${n} / ${tot}</small></div>`}).join('');
+  const boxes=[...Object.values(S.vocab),...Object.values(S.learned)].map(v=>v.box);
+  const mem=[boxes.filter(b=>b<=2).length,boxes.filter(b=>b===3||b===4).length,boxes.filter(b=>b>=5).length];
+  if(C){CH.mem&&CH.mem.destroy();const L=[tx('Nouveaux','New'),tx('En cours','Learning'),tx('Solides','Strong')];
+    CH.mem=new C($('cMem'),{type:'doughnut',data:{labels:L,datasets:[{data:mem.some(Boolean)?mem:[1],backgroundColor:mem.some(Boolean)?['#7dd3fc','#c084fc','#f5b942']:['rgba(255,255,255,.1)'],borderWidth:0}]},
+      options:{maintainAspectRatio:false,animation:false,cutout:'64%',plugins:{tooltip:{enabled:mem.some(Boolean)},legend:{position:'right',labels:{boxWidth:12,generateLabels:ch=>L.map((l,i)=>({text:l+' · '+mem[i],fillStyle:['#7dd3fc','#c084fc','#f5b942'][i],strokeStyle:'transparent',fontColor:'rgba(255,255,255,.75)',index:i}))}}}}})}}
+
 /* premier lancement */
 function onboarding(){$('session').classList.remove('hidden');$('sBar').style.width='0';$('sClose').classList.add('hidden');let g=S.goal,b=S.base;
   const draw=()=>{$('sBody').innerHTML=`<div class="onb"><img class="mascot" src="img/panda.svg" alt="" style="width:140px;height:140px;margin:0 auto 10px"><div class="bubble">Nǐ hǎo ! Moi, c'est Bao.</div><h2>Apprends le mandarin avec Pandao</h2><p>Du HSK 1 au HSK 6 : écouter beaucoup, comprendre, puis parler et écrire. Avec en bonus les 214 clés des caractères.</p>
@@ -1042,7 +1206,7 @@ function onboarding(){$('session').classList.remove('hidden');$('sBar').style.wi
   $('onbGo').onclick=()=>{S.goal=g;S.base=b;S.onboarded=true;save();b>1?startHsk(b):startSons('tons')}}
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)render()});
-load().then(()=>{applyLang();render();if(!S.onboarded)onboarding();else if(S.rem)schedule()});
+boot();
 }
 </script>
 </body>

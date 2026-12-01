@@ -124,6 +124,11 @@ text = "".join(rad.keys()) + "字"
 subprocess.run(["pyftsubset", HAN_OTF, f"--text={text}", "--flavor=woff2",
                 f"--output-file={OUT}/fonts/han.woff2", "--layout-features=*"], check=True)
 
+os.makedirs(f"{OUT}/lib", exist_ok=True)
+shutil.copy("node_modules/chart.js/dist/chart.umd.js", f"{OUT}/lib/chart.umd.js")
+shutil.copy("node_modules/@supabase/supabase-js/dist/umd/supabase.js", f"{OUT}/lib/supabase.js")
+if not os.path.exists(f"{OUT}/config.js"):
+    open(f"{OUT}/config.js", "w").write('/* Remplis ces deux valeurs avec celles de ton projet Supabase (Project Settings > API) pour activer les comptes en ligne. */\nwindow.PANDAO_CFG = { supabaseUrl: "", supabaseKey: "" };\n')
 lib = open("node_modules/hanzi-writer/dist/hanzi-writer.min.js").read() + "\n" + open("node_modules/pinyin-pro/dist/index.js").read()
 tpl = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", icon, open("app.html").read())
 I18N = json.load(open("data/i18n-en.json", encoding="utf-8"))

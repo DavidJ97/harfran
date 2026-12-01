@@ -31,8 +31,8 @@ Identifiant : `com.spiralia.cles214` · Nom affiché : **Pandao** (mascotte : Ba
 | Licences des contenus | Crédits dans Réglages ; toutes compatibles usage commercial |
 
 Réponses aux questionnaires :
-- **Apple – Confidentialité de l'app** : « Données non collectées ».
-- **Google – Sécurité des données** : aucune donnée collectée ni partagée ; pas de chiffrement en transit nécessaire (aucune transmission).
+- **Apple – Confidentialité de l'app** : Coordonnées (nom, courriel) et Contenu utilisateur (progression), liés à l'utilisateur, non utilisés pour le suivi. Fournir un compte de test aux examinateurs.
+- **Google – Sécurité des données** : nom, courriel et activité dans l'app collectés pour la gestion du compte, non partagés, chiffrés en transit, suppression possible dans l'app.
 - **Classification** : 4+ (Apple) / PEGI 3 – Tout public (Google).
 - **Chiffrement export (Apple)** : non (`ITSAppUsesNonExemptEncryption = false` déjà réglé).
 
@@ -61,7 +61,7 @@ Apprends le mandarin du HSK 1 au HSK 6 avec une méthode fondée sur la recherch
 • L'histoire de chaque clé : des os oraculaires (il y a 3 000 ans) à l'écriture d'aujourd'hui
 • Des révisions espacées : chaque clé revient au bon moment
 • Une série quotidienne, des objectifs et des protections de série pour garder l'habitude
-• Sans publicité, sans compte, sans collecte de données, utilisable hors ligne
+• Sans publicité, compte facultatif, progression synchronisée sur tous tes appareils
 
 **Mots-clés (Apple, 100 car.)** : chinois,mandarin,HSK,caractères,hanzi,pinyin,vocabulaire,prononciation,écoute,langue
 
@@ -70,3 +70,12 @@ Apprends le mandarin du HSK 1 au HSK 6 avec une méthode fondée sur la recherch
 - iPhone 6,9" (1320 × 2868) et iPad 13" (2064 × 2752) si iPad supporté
 - Android : téléphone 1080 × 1920 minimum + image de présentation 1024 × 500
 Écrans conseillés : accueil (parcours), nouvelle clé animée, écriture au doigt, question d'écoute, écran de série.
+
+## Comptes en ligne (Supabase, gratuit)
+
+1. Crée un projet sur https://supabase.com.
+2. SQL Editor : colle `supabase/schema.sql`, puis Run.
+3. Project Settings > API : copie l'URL et la clé « anon public » dans `www/config.js`.
+4. Authentication > URL Configuration : mets l'adresse de l'app comme Site URL.
+
+Tant que `config.js` est vide, les comptes sont gardés sur l'appareil (mots de passe chiffrés avec PBKDF2).
