@@ -1,0 +1,280 @@
+250|La température a baissé, habille-toi chaudement.
+251|Il a de la fièvre, il doit aller se faire faire une piqûre.
+252|J'ai mal au ventre, j'ai peut-être mangé quelque chose de mauvais.
+253|Pour un mal de dents aussi, il faut aller à l'hôpital.
+254|On lui a examiné le dos et la poitrine.
+255|Il fait un bilan de santé une fois par an.
+256|Il a subi une petite opération.
+257|L'infirmière fait des piqûres et donne les médicaments aux malades.
+258|Les techniques médicales progressent.
+259|Il faut faire de l'exercice régulièrement.
+260|Il fait de la musculation sans relâche, il est en pleine forme.
+261|Pour maigrir, il faut une méthode, ne va pas trop vite.
+262|Les larmes ont coulé.
+263|Il porte des lunettes.
+264|Respirer de l'air frais fait du bien au corps.
+265|Le médecin compatit avec les malades.
+266|Il a remercié à plusieurs reprises.
+267|Aucun article en promotion n'est remboursé.
+268|Tout le monde est du même avis.
+269|En général, il ne pleut pas souvent en automne.
+270|S'il pleut, on ira un autre jour.
+271|Je descends récupérer mon colis.
+272|L'argent lui est égal.
+273|Dépêche-toi, sinon on va être en retard.
+274|Peu importe la difficulté, il faut tenir bon.
+275|Ce n'est pas grave de se tromper.
+276|En cours, il faut se concentrer.
+277|Pendant son temps libre, il apprend à peindre.
+278|Ce professeur est très exigeant.
+279|Les exigences de l'entreprise sont très strictes.
+280|Le problème est très grave.
+281|L'individu et le collectif comptent tous les deux.
+282|Quelques personnes ne sont pas encore arrivées.
+283|Nous avons loué la maison par une agence.
+284|Il a gagné à la loterie !
+285|Le thème de la réunion, c'est l'écologie.
+286|Protéger l'environnement est le devoir de chacun.
+287|La lecture apporte beaucoup de plaisir.
+288|Je le connais très bien.
+289|Tout le monde s'est disputé pendant des heures.
+290|Il faut bien se préparer à l'avance.
+291|De nouvelles choses apparaissent sans cesse.
+292|La nuit est tombée, alors nous sommes rentrés.
+293|Les fleurs du jardin sont de toutes les couleurs.
+294|Il a participé aux Jeux asiatiques.
+295|Mange un peu plus de fruits.
+296|Nous avons échangé nos cartes de visite.
+297|Il est très doué pour les relations.
+298|Ce sont des partenaires très proches.
+299|Chers amis, bienvenue !
+300|Le succès demande des efforts.
+301|Qui peut le remplacer ?
+302|Les professeurs, les élèves et les parents sont tous venus.
+303|Ses résultats sont excellents.
+304|Le paysage ici est magnifique.
+305|La qualité du produit est excellente.
+306|Une bande de jeunes joue au ballon.
+307|La fête du Printemps est une fête traditionnelle.
+308|Ne fais pas de mal aux petits animaux.
+309|Il n'a pas l'air content.
+310|Il a ri comme un enfant.
+311|Retournez à votre place, s'il vous plaît.
+312|Elle fait de la gymnastique.
+313|En tant qu'élève, il faut bien étudier.
+314|Il a fait le bon choix.
+315|Il se souvient encore de ce jour.
+316|On ne peut pas compter uniquement sur ses parents.
+317|L'échec l'a poussé à réfléchir.
+318|Le sport favorise la santé.
+319|Ses idées sont un peu conservatrices.
+320|Il faut garder cette affaire secrète.
+321|Ces deux-là sont frères.
+322|Si j'ai le temps, j'irai sans faute.
+323|La voiture s'est arrêtée doucement.
+324|La préparation a été très complète.
+325|Bienvenue !
+326|Ce disque est un enregistrement classique.
+327|Le livre compte dix leçons en tout.
+328|Au sujet de ce problème, on en reparlera.
+329|Le magasin a fermé.
+330|Les enfants sont très excités.
+331|L'opéra de Pékin m'intéresse beaucoup.
+332|Sa passion, c'est la peinture.
+333|Il a été soldat.
+334|Il a ce qu'il faut pour être entraîneur.
+335|C'est un exemple typique.
+336|Il consulte en médecine interne.
+337|L'intérieur de l'immeuble est en rénovation.
+338|Il nous a remerciés encore et encore.
+339|Le lac a gelé.
+340|Il s'est précipité dans la classe.
+341|Les erreurs ont diminué.
+342|J'ai presque oublié cette affaire.
+343|Cette maison est à vendre.
+344|Il a été brillant.
+345|Le cours est divisé en trois étapes.
+346|Les bois s'étendent autour de la montagne.
+347|Ils se sont séparés.
+348|Ne disperse pas ton énergie.
+349|Coupe la pastèque en deux.
+350|Il a tracé une ligne.
+351|Fais la liste des noms, s'il te plaît.
+352|Cet endroit est classé zone protégée prioritaire.
+353|Cette affaire a été ajoutée au plan.
+354|On ne peut pas penser qu'au profit.
+355|Le poisson a des arêtes, mange doucement.
+356|Cette nouvelle l'a piqué au vif.
+357|Les jeunes ont de l'avenir.
+358|Il est très fort.
+359|On peut compter sur lui.
+360|Je suis entré dans l'équipe de l'école.
+361|Les enfants adorent les dessins animés.
+362|Il faut du courage pour affronter l'échec.
+363|Les frais comprennent le logement et les repas.
+364|Cette phrase a beaucoup de sens.
+365|On ne peut pas juger seulement sur le prix.
+366|J'aimerais parler en tête-à-tête.
+367|Elle est très naïve.
+368|La vie est un peu monotone.
+369|Il veut y aller, mais il n'a pas le temps.
+370|Ce livre est épais, celui-là est mince.
+371|Dans la vie, il faut avoir des principes.
+372|L'usine manque de matières premières.
+373|Tu as mis tes vêtements à l'envers.
+374|Cela révèle un problème.
+375|Après le médicament, ça fait encore plus mal.
+376|Il a donné le meilleur de lui-même.
+377|Il fait trop chaud, je ne supporte pas.
+378|On voit qu'il s'est beaucoup appliqué.
+379|En automne, les feuilles jaunissent.
+380|Laisse ton numéro de téléphone, s'il te plaît.
+381|Tout le monde a été très surpris.
+382|Il faut faire attention à tous les aspects.
+383|Pars vite, sinon tu seras en retard.
+384|Elle a les larmes aux yeux.
+385|Les fruits contiennent beaucoup de nutriments.
+386|Ce mot a un sens profond.
+387|La teneur en sucre est trop élevée.
+388|Bois avec une paille.
+389|L'émission a attiré beaucoup de spectateurs.
+390|Les plantes absorbent la lumière du soleil.
+391|Viens vite !
+392|Ce plat a bon goût.
+393|Même si c'est très dur, il faut finir.
+394|Il travaille dans le commerce.
+395|Tout le monde adore cette émission.
+396|La bouche du bébé est toute petite.
+397|Le cœur est un organe vital.
+398|L'heure est fixée au vendredi.
+399|Le motif sur ce vêtement est unique.
+400|Le quinzième jour du mois lunaire, la lune est pleine.
+401|La réunion s'est terminée avec succès.
+402|Les paysans aiment la terre.
+403|Ne te soucie pas de ce que disent les autres.
+404|Le succès tient à la persévérance.
+405|Il a une position très élevée.
+406|Ce pont est très solide.
+407|Il faut prendre de bonnes habitudes dès l'enfance.
+408|Ils ont créé de nouvelles semences.
+409|La porte est bloquée.
+410|Les gobelets en plastique ne sont pas écologiques.
+411|Fais l'exercice à trous, s'il te plaît.
+412|C'est une émission que le grand public adore.
+413|Il y a un grand événement dans le quartier.
+414|Nous avons tenu une petite réunion.
+415|La plupart d'entre eux sont étudiants.
+416|De grands travaux ont commencé.
+417|M. Wang et sa femme sont venus tous les deux.
+418|N'aie pas peur de l'échec.
+419|Se battre pour ses idéaux.
+420|Il a gagné un grand prix.
+421|L'anglais a vingt-six lettres.
+422|Il y a quatre saisons dans une année.
+423|Ce cours compte quarante heures en tout.
+424|On a installé une nouvelle lampe au-dessus de la porte.
+425|Il est devenu fonctionnaire, mais il est resté très chaleureux.
+426|Les autorités ont publié la nouvelle.
+427|L'heure est fixée ?
+428|L'enfant est le trésor de la famille.
+429|Ces livres, c'est son trésor.
+430|Le temps est précieux.
+431|Le nouveau plan est mis en œuvre.
+432|Il a l'esprit très ouvert.
+433|La forêt est très dense ici.
+434|Les deux pays ont des liens étroits.
+435|Sur cette affaire, je n'ai rien à redire.
+436|Ce problème n'est pas facile à régler.
+437|Compare les deux projets.
+438|La forte pluie a causé des bouchons.
+439|Cette route est fermée.
+440|Trace les lignes avec une règle.
+441|Je ferai de mon mieux.
+442|Réponds le plus vite possible, s'il te plaît.
+443|Le chien remue la queue.
+444|Le professeur a donné des devoirs.
+445|Il est très beau.
+446|C'est du bon sens.
+447|En moyenne, dix mille pas par jour.
+448|L'avion vole sans secousses.
+449|Les problèmes doivent être réglés à temps.
+450|Il y a une photo sous la boîte.
+451|Il a passé son enfance à la campagne.
+452|La réunion a été reportée.
+453|L'événement a duré jusqu'au soir.
+454|Le temps a été prolongé d'une heure.
+455|Cela a attiré l'attention de tous.
+456|Le professeur guide les élèves dans leur réflexion.
+457|L'entreprise a fait venir de nouveaux équipements.
+458|Il a cité un vers de poème.
+459|Il est faible, il doit faire plus d'exercice.
+460|Toutes ces choses sont à toi.
+461|La situation s'améliore de plus en plus.
+462|La beauté de ce paysage est indescriptible.
+463|L'ombre de l'arbre est très longue.
+464|Il faut régler le problème une bonne fois pour toutes.
+465|Il a conquis cette haute montagne.
+466|Demander l'avis de tout le monde.
+467|Il a gagné, il est très fier de lui.
+468|Il faut prendre soin de la santé mentale des enfants.
+469|Ne néglige pas les détails.
+470|Je doute qu'il soit jamais venu.
+471|Il est sorti en courant.
+472|Ces deux affaires sont de nature différente.
+473|Ce n'est pas ta faute.
+474|Bref, tout s'est bien passé.
+475|J'ai un peu la nausée, je ne me sens pas bien.
+476|Cette scène était très touchante.
+477|Mon pays natal me manque.
+478|Tu peux l'imaginer.
+479|Peut-être qu'il a oublié l'heure.
+480|La guerre apporte la souffrance.
+481|Les soldats combattent.
+482|Nous avons surmonté les difficultés.
+483|Les enfants font des travaux manuels.
+484|Ce vêtement est en solde.
+485|Nous avons battu l'adversaire.
+486|L'entreprise veut s'agrandir.
+487|Les activités ne cessent de se développer.
+488|C'est un arrangement provisoire.
+489|C'est quel modèle ?
+490|Ce problème n'est pas facile à traiter.
+491|Il traverse une période difficile.
+492|Installe bien les meubles.
+493|Il travaille au bureau de l'éducation.
+494|Le livre est au fond de la boîte.
+495|Il supporte une très grande pression.
+496|Il a assumé la responsabilité.
+497|Il a reconnu son erreur.
+498|Peindre demande de la technique.
+499|Recopie les nouveaux mots une fois, s'il te plaît.
+500|Le temps presse, dépêche-toi.
+501|Il a marqué le panier.
+502|Il a mis toute son énergie dans le travail.
+503|Le centre commercial fait une tombola, j'ai tiré un ticket.
+504|On ne peut pas fumer ici.
+505|La banque garantit le prêt.
+506|Maman s'inquiète pour ma santé.
+507|Ouvre les rideaux, s'il te plaît.
+508|Nous prenons des photos au parc.
+509|Il m'a salué.
+510|Organise la file pour tout le monde.
+511|Choisis celui qui te plaît.
+512|Il a choisi un cadeau.
+513|Les livres sont rangés dans l'ordre.
+514|La réunion est repoussée à la semaine prochaine.
+515|Décris cet endroit, s'il te plaît.
+516|Il a décrit la scène de ce moment-là.
+517|Ne laisse pas traîner tes affaires.
+518|L'arbre se balance dans le vent.
+519|Il s'est enfin libéré de la pression.
+520|J'ai récupéré l'argent que j'avais prêté.
+521|La récolte est très bonne cette année.
+522|La situation s'est améliorée.
+523|Corrige cette erreur, s'il te plaît.
+524|Le gouvernement a publié un avis.
+525|Il s'intéresse beaucoup à la politique.
+526|L'ennemi a été battu.
+527|C'est une leçon.
+528|La réunion est finie, tout le monde est parti.
+529|Cet endroit est tout plat.

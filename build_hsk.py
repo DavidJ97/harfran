@@ -71,11 +71,13 @@ for x in words:
     del x["fq"]
 
 frs = {}
-ids = json.load(open("data/phrases-fr/ids.json"))
-for f in sorted(glob.glob("data/phrases-fr/0*.txt")):
-    for line in open(f, encoding="utf-8"):
-        i, t = line.rstrip("\n").split("|", 1)
-        frs[ids[int(i)]] = t
+for idfile, pattern in (("data/phrases-fr/ids.json", "data/phrases-fr/0*.txt"), ("data/phrases-fr/ids-hsk4.json", "data/phrases-fr/hsk4-*.txt")):
+    ids = json.load(open(idfile))
+    for f in sorted(glob.glob(pattern)):
+        for line in open(f, encoding="utf-8"):
+            if "|" in line:
+                i, t = line.rstrip("\n").split("|", 1)
+                frs[ids[int(i)]] = t
 
 sents = []
 for s in json.load(open(SEN, encoding="utf-8")):

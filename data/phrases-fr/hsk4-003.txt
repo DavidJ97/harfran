@@ -1,0 +1,271 @@
+530|Il n'y a personne dans la pièce.
+531|Y aller ou pas, ça m'est égal.
+532|Seul à la maison, on s'ennuie.
+533|Il faut finir, quoi qu'il arrive.
+534|Sa force semble sans limite.
+535|Puisque tu es venu, amuse-toi bien.
+536|Un calendrier est accroché au mur.
+537|Êtes-vous d'accord ou non ?
+538|Les progrès sont remarquables.
+539|Il est très intelligent.
+540|Il m'a fait signe de me taire.
+541|Remplacer l'ancien par du neuf.
+542|Au début, je ne le connaissais pas.
+543|Il travaille avec beaucoup d'énergie.
+544|Ce jeu est très amusant.
+545|Le temps est limité, dépêche-toi.
+546|Tout le monde attend le résultat.
+547|Le remboursement a une date limite.
+548|Il ne viendra pas forcément.
+549|C'est une grande institution.
+550|Construire une maison demande des matériaux.
+551|La terre du champ est très meuble.
+552|Il est extrêmement sérieux.
+553|Ce mot est formé de deux caractères.
+554|La structure de ce pont est très complexe.
+555|En automne, les arbres sont couverts de fruits.
+556|Le feu rouge est le signal pour s'arrêter.
+557|En automne, les feuilles tombent.
+558|On décide d'y aller ou non selon la météo.
+559|Il a un très beau rêve.
+560|Le médecin a analysé son sang.
+561|Résume le contenu, s'il te plaît.
+562|Il a fabriqué une maquette d'avion.
+563|En plus, il y a encore un problème.
+564|Je ne connais pas cette personne.
+565|Le score des deux équipes est de deux à un.
+566|L'enfant tient un ballon.
+567|Je vais à la banque envoyer de l'argent.
+568|Ce fleuve est très long.
+569|Le bateau a coulé lentement.
+570|La caisse est très lourde.
+571|Il est resté silencieux longtemps.
+572|Je ne pensais pas que tu viendrais.
+573|Cette réponse est juste.
+574|Cette maladie doit être soignée à temps.
+575|Il va à l'hôpital se faire soigner.
+576|Il faut connaître la loi et la respecter.
+577|Tout le monde est égal devant la loi.
+578|Il a versé des larmes.
+579|Cette histoire se transmet depuis très longtemps.
+580|Le professeur a testé notre compréhension orale.
+581|Il y a un test demain.
+582|Mesure la longueur, s'il te plaît.
+583|Cette soupe a un goût très prononcé.
+584|La mer est profonde et bleue.
+585|Les aliments aident la digestion.
+586|Ce thé est très léger.
+587|Leur lien est très profond.
+588|Après une bonne nuit, on a l'esprit clair.
+589|Il a fait un discours.
+590|Au bord de la mer, c'est humide, mais l'air est bon.
+591|C'est la tendance de cette année.
+592|Le match a été très serré.
+593|Les lumières de la scène sont magnifiques.
+594|Il est un peu agacé.
+595|L'eau bout.
+596|Pourtant, il a tenu bon jusqu'au bout.
+597|Sa technique est très sûre.
+598|Les voitures ont besoin de carburant.
+599|Les déchets brûlent.
+600|Nous aimons tous notre pays.
+601|Il faut prendre soin des équipements publics.
+602|Ce point de vue est trop partial.
+603|Le magasin a accroché une nouvelle enseigne.
+604|Chaque animal a ses caractéristiques.
+605|C'est un jour spécial.
+606|Il aime vivre de façon indépendante.
+607|Il est parti seul dans une autre ville.
+608|Nous devons agir les premiers.
+609|Ce morceau de jade coûte très cher.
+610|Il y a des melons plantés dans le champ.
+611|Il a même oublié son propre nom.
+612|Cet outil sert à beaucoup de choses.
+613|Coupe le courant, s'il te plaît.
+614|Ces toilettes sont séparées hommes et femmes.
+615|J'ai une question.
+616|La personne âgée se repose dans la montagne.
+617|Il est monté au sommet de la haute montagne.
+618|Inscris d'abord ton nom, s'il te plaît.
+619|Mets le couvercle, s'il te plaît.
+620|Il y a des fruits dans l'assiette.
+621|Son attitude est exactement l'inverse.
+622|Ils s'entendent très bien.
+623|Il ne faut pas mépriser les autres.
+624|Je vais rendre visite au malade à l'hôpital.
+625|On dirait qu'il va pleuvoir aujourd'hui.
+626|L'heure est venue, il est très inquiet.
+627|La cuisine est en feu !
+628|Ce jeune homme est petit.
+629|L'usine a mis au point un nouveau produit.
+630|Il fait des recherches sur un sujet.
+631|Je vous souhaite d'être heureux.
+632|C'est un endroit mystérieux.
+633|Il raconte des légendes aux enfants.
+634|Le téléphone ne peut pas se passer de son chargeur.
+635|Les paysans cultivent du maïs dans les champs.
+636|On ne doit pas révéler les secrets des autres.
+637|Le professeur l'a félicité.
+638|Déplace un peu la table, s'il te plaît.
+639|Il paie avec son téléphone.
+640|L'avion vole de façon très stable.
+641|Son travail est très stable.
+642|Mais où est-il donc allé ?
+643|Sa famille est pauvre, mais très heureuse.
+644|La pièce est très spacieuse.
+645|Partez immédiatement, s'il vous plaît.
+646|Il a carrément oublié.
+647|Les enfants adorent écouter des contes.
+648|Que veut dire ce symbole ?
+649|La réponse correspond à la consigne.
+650|Ce genre de problème est très courant.
+651|Le tronc de cet arbre est très épais.
+652|Il est très étourdi.
+653|Les deux pays sont étroitement liés.
+654|Nous avons rendez-vous pour aller au cinéma.
+655|C'est un produit 100 % naturel.
+656|Les invités arrivent les uns après les autres.
+657|Ce fil est très fin.
+658|Un examen national commun.
+659|L'ordinateur est en panne, va le faire réparer.
+660|Il faut défendre ses droits.
+661|Il fait tout pour faire vivre sa famille.
+662|Tout bien considéré, le projet tient la route.
+663|Bois un peu d'eau pour te soulager.
+664|Il a inventé une histoire.
+665|Réduis la taille de l'image, s'il te plaît.
+666|Le temps a été raccourci.
+667|Cette belle femme est mannequin.
+668|Ça coûte combien de dollars américains ?
+669|Ouvre ton livre à la page dix.
+670|Il a traduit le chinois en anglais.
+671|Nous allons étudier les coutumes locales.
+672|Et c'est justement là que se trouve le problème.
+673|Ce n'est pas un professeur, mais un étudiant.
+674|Le week-end, on se retrouve entre amis.
+675|Nous avons fait une fête.
+676|Ce morceau de viande est très gras.
+677|La mer est à l'arrière-plan de la photo.
+678|Il est venu tout seul.
+679|Ses résultats sont bons.
+680|Ce tissu est rouge.
+681|Les couleurs de l'automne sont magnifiques.
+682|Il faut économiser l'électricité.
+683|Il a obtenu la première place.
+684|On trouve des informations sur Internet.
+685|Il a reçu un prix.
+686|Le magasin ouvre à neuf heures.
+687|C'est une œuvre célèbre.
+688|C'est un écrivain célèbre.
+689|Il y a un insecte sur la feuille.
+690|Ce secteur se développe très vite.
+691|Il a une drôle d'expression sur le visage.
+692|Le professeur m'a félicité.
+693|Il a été obligé de partir.
+694|Il y a un dispositif sur la machine.
+695|Chaque jeu a ses règles.
+696|La nature a ses propres lois.
+697|Il joue un rôle dans le film.
+698|Le professeur a expliqué ce mot.
+699|Ne dis pas de mal des autres dans leur dos.
+700|L'histoire a gardé la trace de cet événement.
+701|Il est très méticuleux.
+702|Règle le réveil, s'il te plaît.
+703|En affaires, il faut être honnête.
+704|C'est un malentendu.
+705|Il viendra peut-être.
+706|Je l'ai convaincu.
+707|C'est son bien personnel.
+708|Le savoir, c'est la richesse.
+709|Leur équipe a perdu.
+710|Le week-end, je fais les courses au centre commercial.
+711|L'eau est une ressource importante.
+712|L'entreprise a sponsorisé ce match.
+713|Je suis d'accord avec toi.
+714|Tout le monde admire son courage.
+715|C'est par l'effort qu'on gagne le succès.
+716|C'est la tendance de l'avenir.
+717|Les deux endroits sont très éloignés.
+718|Présentez votre carte d'identité, s'il vous plaît.
+719|Les roues tournent.
+720|Transmets-lui le message, s'il te plaît.
+721|Il a été transféré dans un autre hôpital.
+722|Il s'est retourné et il est parti.
+723|Ne change pas d'avis à la légère.
+724|Écouter de la musique détend.
+725|Les élèves font un débat.
+726|Il est parti en courant très vite.
+727|Faire comme ça, c'est un peu exagéré.
+728|Les athlètes s'entraînent.
+729|Je te souhaite bonne chance !
+730|Il faut apprendre à appliquer ses connaissances.
+731|Ce lot de marchandises est importé.
+732|La situation est urgente.
+733|Toute sa vie, il a poursuivi son idéal.
+734|Ce plastique est transparent.
+735|Il fait de plus en plus chaud.
+736|Il s'est peu à peu rétabli.
+737|Il a reçu sa lettre d'admission.
+738|Le week-end, on va faire du lèche-vitrine.
+739|La forme de ce vêtement est très originale.
+740|En chemin, j'ai croisé un vieil ami.
+741|Je l'ai rencontré dans la rue.
+742|C'est l'héritage laissé par grand-père.
+743|L'apparence est héréditaire.
+744|Pour traverser la rue, il faut éviter le danger.
+745|Le soir, ils vont au bar.
+746|Le journaliste a interviewé l'athlète.
+747|Cette caisse est très lourde.
+748|Mesure le poids et la quantité, s'il te plaît.
+749|Le médecin lui a fait une piqûre avec une aiguille.
+750|Ce projet est très ciblé.
+751|L'objectif est braqué sur l'acteur.
+752|Merci pour tes salutations.
+753|Arrête de faire l'idiot, sois sérieux.
+754|Il aime lire.
+755|La police l'a arrêté.
+756|La mer et la terre sont toutes les deux belles.
+757|La température a baissé.
+758|Allume la clim pour rafraîchir.
+759|La circulation est limitée ici.
+760|Il y a un mur entre les deux pièces.
+761|Sépare les deux places.
+762|Il est inévitable de faire des erreurs.
+763|La jeunesse est belle.
+764|Il est face à un choix.
+765|Ce n'est pas de l'or, c'est du jade.
+766|Il est rentré chez lui sous une pluie battante.
+767|Ce projet est très important.
+768|La météo permet de prévoir le temps.
+769|Chaque endroit a ses propres coutumes.
+770|Ses articles ont un style unique.
+771|Ce poème est très beau.
+772|Il y a un os dans la soupe.
+773|Les articles en promotion ne sont pas chers.
+774|Le match a atteint son point culminant.
+775|Sa position est très claire.
+776|Il a offert un bouquet de fleurs fraîches.
+777|Il fait complètement noir dans la pièce.
+778|Il travaille en silence.
+779|Il y a beaucoup de voitures de ce type.
+780|Partout, on parle de cette affaire.
+781|Il est assis sur la marche tout en bas.
+782|Cette méthode est bonne, celle-là marche aussi.
+783|Il a fait un rêve la nuit dernière.
+784|Il y a une pomme dans l'assiette.
+785|Seul loin de chez lui, il ne peut pas s'occuper de sa famille.
+786|Présentez votre carte d'identité, s'il vous plaît.
+787|La roue est bien ronde.
+788|Ce plastique est très transparent.
+789|En chemin, nous avons eu une grosse pluie.
+790|En voiture, il faut éviter le danger.
+791|Écarte un peu les deux tables.
+792|C'est lui qui est responsable de ce projet.
+793|Il a gagné l'admiration de tous.
+794|Le professeur lui a remis un prix.
+795|La couleur de ce tissu est très jolie.
+796|C'est lui qui a pris la décision.
+797|Ce gros monsieur adore rire.
+798|Peu importe la difficulté, il faut tenir jusqu'au bout.
+799|Où as-tu mis la chose ?
+800|Il adore le sport.

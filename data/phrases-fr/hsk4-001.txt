@@ -1,0 +1,250 @@
+0|Tante et oncle sont tous les deux venus au mariage.
+1|Le vieux monsieur et la vieille dame se promènent sur le terrain de sport.
+2|Les mariés sont tous les deux très émus.
+3|Ce couple, ce sont de bons amis à moi.
+4|Ce couple a un bébé.
+5|Sa femme est infirmière.
+6|Mon mari est avocat.
+7|Chéri, passe-moi le parapluie.
+8|Sa femme est comptable dans l'entreprise.
+9|Le professeur donne cours aux étudiants de master.
+10|Le guide nous a fait visiter les vieilles rues.
+11|Le vendeur présente les produits aux clients.
+12|Les juges travaillent au tribunal.
+13|La secrétaire a répondu au courriel à ma place.
+14|Le président et le Premier ministre ont assisté à l'assemblée.
+15|Le président a pris la parole à la réunion.
+16|Le diplomate parle plusieurs langues étrangères.
+17|Les soldats sont très courageux.
+18|Ce jeune homme est très beau garçon.
+19|Mesdames et messieurs, bonsoir !
+20|Le prix des billets n'est pas le même pour les enfants et les adultes.
+21|C'est une célébrité, et aussi un poète.
+22|Les pauvres aussi ont leurs droits.
+23|Frères et sœurs doivent s'entraider.
+24|Le petit-fils et la petite-fille s'occupent de grand-père.
+25|Mon frère aîné et ma sœur aînée travaillent tous les deux ailleurs.
+26|Les habitants sont très satisfaits des installations du quartier.
+27|Beaucoup d'immigrés habitent ici.
+28|C'est quelqu'un d'honnête et de gentil.
+29|Elle est à la fois compétente et généreuse.
+30|Cet enfant est un peu espiègle, mais très innocent.
+31|Il a confiance en lui, il ne flanche jamais.
+32|Tout le monde dit qu'il est extraordinaire.
+33|Il est petit, mais très courageux.
+34|Il a l'air lent, mais en fait il est très honnête.
+35|Elle a très bon cœur.
+36|Il travaille avec calme et minutie.
+37|Cette personne âgée a une grande noblesse d'âme.
+38|Il y a du yaourt et de l'eau minérale dans le frigo.
+39|Ferme la fenêtre, s'il te plaît : il tonne dehors.
+40|Il y a un verre d'eau sur le rebord de la fenêtre.
+41|Des serviettes et des chaussettes sèchent sur le balcon.
+42|En hiver, il y a le chauffage dans la chambre : c'est confortable.
+43|La lampe est cassée, je vais la réparer.
+44|L'immeuble a des ascenseurs et des escaliers.
+45|Le réveil sonne, il faut se lever.
+46|Dans le miroir, je me vois sourire.
+47|Chaque matin, on se brosse les dents avec une brosse à dents.
+48|J'ai mis les déchets dans un sac en plastique.
+49|Le week-end, je fais le ménage à la maison.
+50|Tous les jours, il essuie la table pour aider sa femme.
+51|La nouvelle maison est en rénovation.
+52|Il y a une garderie près de chez moi.
+53|Les jours de l'enfance sont les plus beaux.
+54|Les jours dans mon village natal me manquent.
+55|Maman m'a rappelé de prendre un parapluie en sortant.
+56|Il mesure 1,80 m et pèse 70 kilos.
+57|Ce tissu fait trois chi de long et deux de large.
+58|Un centimètre égale dix millimètres.
+59|Verse 200 millilitres d'eau bouillante, s'il te plaît.
+60|Cette pièce fait vingt mètres carrés.
+61|Il y a trois pins dans la cour.
+62|Ce lot de marchandises arrive demain.
+63|Il a acheté toute une série de livres.
+64|Le salaire a doublé par rapport à l'an dernier.
+65|Un tiers des élèves a participé à la fête sportive.
+66|Ce projet a pris trois ans en tout.
+67|J'y suis allé plusieurs fois.
+68|Il a vécu à l'étranger pendant de nombreuses années.
+69|Une paille et un rouleau de papier.
+70|Un tour du terrain fait 400 mètres.
+71|D'innombrables étoiles scintillent dans le ciel.
+72|Le magasin propose toutes sortes de produits.
+73|Les autres attendent dehors.
+74|C'est l'un des ponts les plus longs du monde.
+75|Il y a eu une averse.
+76|Un sac de riz et une caisse de fruits.
+77|Ce district compte cent mille foyers.
+78|La vie d'aujourd'hui est très différente d'autrefois.
+79|L'avenir sera meilleur.
+80|Je voyagerai pendant les vacances d'hiver et d'été.
+81|Il y a des examens à la mi-semestre et en fin de semestre.
+82|Les fleurs éclosent au printemps, les fruits viennent en automne.
+83|L'hiver est froid, l'été très chaud.
+84|Le mois dernier, il est allé sur le continent.
+85|Le mémoire est à rendre à la fin du mois prochain.
+86|Pendant cette période, il a fait des heures supplémentaires sans arrêt.
+87|L'histoire moderne est très importante.
+88|Après l'an 2000, Pékin a accueilli les Jeux.
+89|Depuis, il a pris l'habitude de tenir un journal.
+90|La réunion va bientôt commencer.
+91|Le ciel s'est assombri peu à peu.
+92|Les invités sont arrivés les uns après les autres.
+93|Il a enseigné ici autrefois.
+94|Rassemblez-vous à la cantine à l'heure, s'il vous plaît.
+95|Il est toujours ponctuel.
+96|Les gains du premier trimestre sont bons.
+97|C'est la meilleure saison pour l'escalade.
+98|Il est arrivé en retard au travail aujourd'hui.
+99|Il y a des bouchons, on n'aura pas le temps.
+100|Si on se dépêche, on a encore le temps.
+101|Il s'est allongé sur le lit et s'est vite endormi.
+102|Au milieu de la nuit, il s'est réveillé d'un coup.
+103|J'ai rêvé de la mer.
+104|Il monte l'escalier avec le bébé dans les bras.
+105|Mets ton bonnet et tes gants avant de sortir.
+106|Il fait froid, mets ton pull et ton manteau.
+107|Elle a enlevé son écharpe et son manteau.
+108|Il a fermé la porte en passant.
+109|Je vais à pied à la poste envoyer un colis.
+110|Le livreur passe chercher le colis demain.
+111|Il s'est penché pour caresser la tête du chiot.
+112|Ne tire pas trop fort, ça va casser.
+113|Il a plié la feuille et l'a collée au mur.
+114|Écris ton nom entre les parenthèses, s'il te plaît.
+115|Il brosse ses chaussures avec une brosse.
+116|Le sol est mouillé, je vais balayer.
+117|Fais sécher les vêtements dehors.
+118|J'ai recopié le texte une fois.
+119|Il est interdit de fumer ici.
+120|Respire profondément et détends-toi.
+121|Il est appuyé près de la fenêtre et regarde le paysage.
+122|Le téléphone n'a plus de batterie, charge-le avec le chargeur.
+123|Je mets mes écouteurs pour écouter de la musique.
+124|Il faut entrer le mot de passe pour se connecter au réseau.
+125|Télécharge les documents, s'il te plaît.
+126|Fais une copie du fichier.
+127|Ajoutons-nous sur WeChat.
+128|J'ai noté l'adresse du site dans mon carnet.
+129|Il cherche des informations sur Internet.
+130|Le système est en train de compiler les données.
+131|Ce programme est très intelligent.
+132|Après l'université, il est devenu enseignant.
+133|Les diplômés cherchent du travail.
+134|Ma licence est en médecine.
+135|Il a obtenu une bourse d'études.
+136|Ce semestre, j'ai pris vingt crédits.
+137|La nouvelle année scolaire apporte de nouveaux cours.
+138|Il est très savant et d'un excellent niveau universitaire.
+139|Mon expression orale et mon vocabulaire doivent progresser.
+140|La grammaire et la prononciation du chinois ne sont pas faciles.
+141|J'ai réussi l'examen, toutes les réponses étaient justes.
+142|Rendez vos copies, s'il vous plaît.
+143|Quand le professeur fait l'appel, levez la main.
+144|Il s'est inscrit à un cours d'expression orale.
+145|Cet après-midi, il y a une conférence universitaire.
+146|J'écris mon mémoire de fin d'études.
+147|Il a été admis à l'université.
+148|J'ai postulé à un master à l'étranger.
+149|Avant l'entretien, prépare bien ton CV.
+150|Il m'a donné sa carte de visite.
+151|Nous avons signé un contrat avec l'entreprise.
+152|Quand tu achètes quelque chose, pense à demander la facture.
+153|Ce mois-ci, il a reçu une prime.
+154|Les avantages de l'entreprise sont bons.
+155|Il fait des heures supplémentaires tous les jours, c'est très lourd.
+156|Il a perdu son emploi, mais pas espoir.
+157|Cette entreprise a fermé.
+158|La nouvelle de la faillite de l'entreprise est vraie.
+159|Il est le responsable du projet.
+160|Je dois faire un rapport de mon travail à la direction.
+161|Consultez ce document, s'il vous plaît.
+162|La réunion aura lieu la semaine prochaine.
+163|Il a assisté à cette réunion.
+164|Le directeur étudie ce projet.
+165|Nous devons prendre de nouvelles mesures.
+166|Établis le plan selon les orientations.
+167|Ce chantier est d'une ampleur énorme.
+168|L'efficacité au travail a augmenté.
+169|Il sait bien faire fonctionner les machines.
+170|Tout le monde doit respecter la discipline.
+171|Il a accumulé une riche expérience.
+172|Saisir les occasions, relever les défis.
+173|L'entreprise offre des formations à ses employés.
+174|Il a participé à la conception de ce projet.
+175|La source des données doit être fiable.
+176|Nous sommes arrivés à la bonne conclusion.
+177|La structure du rapport est très claire.
+178|Ce n'est que la première étape.
+179|Retiens d'abord l'ordre des opérations.
+180|La poste est juste à côté.
+181|Les rues du centre-ville sont très animées.
+182|Il y a un parking souterrain.
+183|Devant la maison il y a un jardin, derrière un bois.
+184|Des arbres sont plantés des deux côtés de la route.
+185|L'école est située au centre de la ville.
+186|Il tient une carte à la main.
+187|Les acteurs sur scène ont les yeux qui brillent.
+188|En chemin, nous nous sommes arrêtés à une station-service.
+189|Monte les marches doucement.
+190|Livraison gratuite à moins de cinq kilomètres.
+191|Il faut se laver les mains avant et après les repas.
+192|Il y a un district entre les deux montagnes.
+193|Le livre est tout en bas de l'étagère.
+194|À la fin du mois, nous déménageons au centre-ville.
+195|Le vol a deux heures de retard.
+196|J'y vais en TGV, c'est plus rapide que le car.
+197|Le train va bientôt entrer en gare.
+198|Le bateau avance lentement sur la mer.
+199|Il y a beaucoup de monde dans le bus.
+200|Il va au travail en vélo électrique.
+201|Fais attention quand tu recules.
+202|Le prix de l'essence a encore baissé.
+203|Pour un long voyage, emporte assez d'eau.
+204|Il pousse le fauteuil roulant de grand-mère pour la promener.
+205|La roue du vélo est cassée.
+206|Pendant l'atterrissage, restez assis.
+207|J'ai réservé le vol en ligne.
+208|Avant de partir, vérifie d'abord l'adresse.
+209|Ralentis dans les virages.
+210|La compagnie aérienne a offert un petit cadeau.
+211|Le grand magasin fait des promotions.
+212|Ce manteau est à moins 20 %.
+213|Les articles en promotion ne sont pas remboursables.
+214|La qualité des grandes marques est vraiment bonne.
+215|Une voiture d'occasion est bien moins chère qu'une neuve.
+216|Il a acheté un frigo dernier modèle.
+217|L'or et les pierres précieuses coûtent cher.
+218|Le taux de change a bougé : attention au risque sur les devises.
+219|Les intérêts de la banque sont bas.
+220|Investir comporte des risques, les gains ne sont pas garantis.
+221|Au Nouvel An, les adultes donnent des enveloppes rouges aux enfants.
+222|La facture est dans ma poche.
+223|Ce magasin vend surtout des produits numériques.
+224|L'offre ne suffit pas, les prix montent.
+225|Il y a beaucoup de sortes de produits.
+226|Un client s'est plaint du service de ce magasin.
+227|Vérifie le modèle et la taille avant d'acheter.
+228|Ce menu est pratique et pas cher.
+229|La marchandise est arrivée, confirme la réception.
+230|Les en-cas de la cantine sont vraiment bons.
+231|Le tofu et le concombre sont délicieux.
+232|En été, rien de mieux qu'une pastèque.
+233|Le maïs est une céréale importante.
+234|Il y a trop de sel dans le plat, c'est trop salé.
+235|Ce plat est un peu piquant et un peu acide.
+236|Ce médicament est très amer.
+237|Les fruits de mer ici sont très frais.
+238|Les enfants adorent les grignotages et le chocolat.
+239|Mieux vaut boire de l'eau pure que du soda.
+240|Fais le thé avec de l'eau bouillante : les feuilles sentent bon.
+241|Un yaourt au petit-déjeuner, c'est très nourrissant.
+242|Ne sors pas quand il y a du tonnerre et des éclairs.
+243|Il fait particulièrement froid aujourd'hui.
+244|Au sud, le printemps est très humide.
+245|La pièce est sombre et froide.
+246|La glace et la neige ont fondu, le sol est mouillé.
+247|Le lac est calme et peu profond.
+248|La nuit est paisible.
+249|La météo annonce une baisse des températures.
