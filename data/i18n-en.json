@@ -313,7 +313,11 @@
   "Interjections et gros mots": "Interjections and swear words",
   "Ce qu'on entend vraiment, et pourquoi on le dit": "What people really say, and why",
   "Mots vulgaires (18+)": "Swear words (18+)",
-  "Afficher les gros mots dans « La vraie langue »": "Show swear words in \"Real spoken Chinese\""
+  "Afficher les gros mots dans « La vraie langue »": "Show swear words in \"Real spoken Chinese\"",
+  "Bibliothèque": "Library",
+  "Défi et histoire": "Challenge and story",
+  "Texte lu sans faute": "Text read with no mistake",
+  "Lis un texte à voix haute pour lancer ta série.": "Read a text out loud to start your streak."
  },
  "regex": [
   [

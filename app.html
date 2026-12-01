@@ -263,7 +263,11 @@ select option{color:#111}
 .syl{padding:8px 12px;border-radius:12px;background:var(--surface);text-align:center;min-width:72px}
 .syl b{display:block;font-size:18px}.syl small{font-size:12px;color:var(--mute)}
 .syl.y{background:rgba(47,158,68,.12)}.syl.n{background:rgba(var(--ion-color-danger-rgb),.1)}
-.run-top{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 12px}.run-top b{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.run-top small{color:var(--mute);font-size:17px}.run-meta{color:var(--mute);font-size:14px}.lvl{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--glass2);color:var(--mute)}.lvl.l2{background:rgba(247,103,7,.14);color:var(--fire)}.lvl.l3{background:rgba(var(--ion-color-danger-rgb),.14);color:var(--red)}.rank{position:absolute;top:10px;left:14px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.toast600{margin:-4px 4px 10px;padding:8px 12px;border-radius:10px;background:rgba(47,158,68,.14);color:var(--ok);font-weight:600;font-size:14px;text-align:center}
+.run-top{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 12px}.run-top b{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.run-top small{color:var(--mute);font-size:17px}.run-meta{color:var(--mute);font-size:14px}
+.todaybox{padding:0;overflow:hidden}.tb-h{display:flex;align-items:baseline;justify-content:space-between;padding:16px 16px 10px}.tb-h b{font-size:22px;letter-spacing:-.01em}.tb-h span{color:var(--mute);font-size:14px}
+.todaybox .rows{margin:0;border-top:1px solid var(--line)}.todaybox .filrow .n{width:30px;height:30px}.todaybox .filrow.must .n{box-shadow:inset 0 0 0 2px var(--ion-color-primary)}
+.lib{margin-top:22px}.lib>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:var(--r);background:var(--surface);font-weight:600}.lib>summary::-webkit-details-marker{display:none}.lib>summary:after{content:"›";font-size:22px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.lib[open]>summary:after{transform:rotate(-90deg)}
+.saybox{padding:18px 16px;text-align:center}.saybox .zh{font:500 26px/1.5 var(--han)}.sylr{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:10px}.sylr span{padding:2px 6px;border-radius:6px;font-size:14px;background:var(--glass2)}.sylr .y{background:rgba(47,158,68,.16);color:var(--ok)}.sylr .n{background:rgba(var(--ion-color-danger-rgb),.14);color:var(--red);font-weight:600}.lvl{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--glass2);color:var(--mute)}.lvl.l2{background:rgba(247,103,7,.14);color:var(--fire)}.lvl.l3{background:rgba(var(--ion-color-danger-rgb),.14);color:var(--red)}.rank{position:absolute;top:10px;left:14px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.toast600{margin:-4px 4px 10px;padding:8px 12px;border-radius:10px;background:rgba(47,158,68,.14);color:var(--ok);font-weight:600;font-size:14px;text-align:center}
 .pair2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .auth{position:fixed;inset:0;z-index:40;overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 20px 28px;background:var(--ion-background-color)}
 .auth .box{width:100%;max-width:400px;padding:26px 22px}
@@ -327,14 +331,20 @@ select option{color:#111}
 <ion-content id="content">
 <main>
   <section id="v-learn">
-    <div class="glass today">
+    <div class="glass todaybox">
+      <div class="tb-h"><b>Aujourd'hui</b><span id="tbStreak"></span></div>
+      <div class="rows" id="todayList"></div>
+      <p class="note" id="tbNote" style="margin:10px 16px 14px"></p>
+    </div>
+    <details class="lib" id="lib"><summary>Bibliothèque</summary>
+    <div class="glass today hidden">
       <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" style="stroke:rgba(var(--ion-text-color-rgb),.12)" stroke-width="4"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" style="stroke:var(--ion-color-primary)" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg><b id="ringTxt">0/20</b></div>
       <div><h2 id="todayT">Objectif du jour</h2><p id="todayP"></p></div>
       <img class="mascot" src="img/bao.png" alt="">
     </div>
     <button class="glass next" id="d600Btn"><div class="han" style="font:700 20px var(--ion-font-family);letter-spacing:-.02em">600</div><div><div class="t">Défi des 600 caractères</div><div class="s" id="d600P"></div></div><span class="go">{{i:play}}</span></button>
     <button class="glass next" id="nextBtn"><div class="han" id="nextHan">一</div><div><div class="t" id="nextT"></div><div class="s" id="nextS"></div></div><span class="go">{{i:play}}</span></button>
-    <div class="sec">Mon histoire</div>
+    <div class="sec">Défi et histoire</div>
     <button class="glass essc" id="storyBtn"><img class="mascot" src="img/bao.png" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Ta conversation à réciter</div><div class="s" id="storyP"></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)">{{i:play}}</span></button>
     <div class="sec">La vraie langue</div>
     <button class="glass essc" id="vraiBtn"><div class="han" style="width:52px;height:52px;flex:none;border-radius:12px;display:grid;place-items:center;font:500 22px var(--han);background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)">哇</div><div style="flex:1"><div class="t">Interjections et gros mots</div><div class="s">Ce qu'on entend vraiment, et pourquoi on le dit</div></div><span class="go" style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)">{{i:play}}</span></button>
@@ -363,6 +373,7 @@ select option{color:#111}
     <div class="glass list" id="filList" style="padding:0"></div>
     <div class="sec">Les 214 clés</div>
     <div id="units"></div>
+    </details>
   </section>
 
   <section id="v-listen" class="hidden">
@@ -514,7 +525,7 @@ const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacit
 const P=n=>CAP?window.Capacitor.Plugins[n]:null;
 const KEY='cles214.v1';
 let S;
-const fresh=()=>({txt:{},d600:{cur:0,best:0,runs:0},story:[],smask:0,hz:{},fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
+const fresh=()=>({readLog:{},readNext:1,txt:{},d600:{cur:0,best:0,runs:0},story:[],smask:0,hz:{},fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
 const store={async get(k){try{return P('Preferences')?(await P('Preferences').get({key:k})).value:localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{P('Preferences')?P('Preferences').set({key:k,value:v}):localStorage.setItem(k,v)}catch(e){}},
   del(k){try{P('Preferences')?P('Preferences').remove({key:k}):localStorage.removeItem(k)}catch(e){}}};
@@ -533,7 +544,8 @@ const addDays=(k,n)=>{const d=dparse(k);d.setDate(d.getDate()+n);return dkey(d)}
 /* série : une séance par jour suffit ; protections gagnées tous les 7 jours (2 max) */
 function liveStreak(){const st=S.streak;if(!st.last)return 0;const gap=ddiff(st.last,dkey());return gap<=1||gap-1<=st.frz?st.n:0}
 const doneToday=()=>S.streak.last===dkey();
-function extendStreak(){const st=S.streak,t=dkey();let used=0,milestone=false;
+function extendStreak(){return{changed:false}}
+function streakRead(){const st=S.streak,t=dkey();let used=0,milestone=false;
   if(st.last===t)return{changed:false};
   if(!st.last)st.n=1;
   else{const gap=ddiff(st.last,t);
@@ -587,7 +599,7 @@ function render(){
   const d=due().length+dueW().length+dueP().length;$('dueDot').textContent=d;$('dueDot').classList.toggle('hidden',!d);
   ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings})[view]()}
 
-function renderLearn(){renderHsk().then(renderV3);renderFil();renderStoryCard();renderTexts();
+function renderLearn(){renderHsk().then(renderV3);renderFil();renderStoryCard();renderTexts();renderToday();
   {const D=Object.assign({best:0,today:{}},S.d600||{}),t=D.today&&D.today[dkey()];$('d600P').textContent=t!=null?tx(`Aujourd'hui ${t} · record ${D.best}`,`Today ${t} · best ${D.best}`):tx(`Record ${D.best} · pas encore joué aujourd'hui`,`Best ${D.best} · not played today`)}
   const xp=xpToday(),g=S.goal,p=Math.min(1,xp/g);
   $('ringArc').style.strokeDashoffset=97.4*(1-p);$('ringTxt').textContent=Math.min(xp,g)+'/'+g;
@@ -624,7 +636,7 @@ $('known').onclick=e=>{const b=e.target.closest('.k');if(!b)return;const x=BY[b.
 
 function renderStreak(){
   const n=liveStreak(),t=dkey();$('bigStreak').textContent=n;$('bigFlame').classList.toggle('off',!doneToday());
-  $('streakP').textContent=doneToday()?(n>1?'jours d\'affilée. Série gardée aujourd\'hui.':'jour. Ta série a commencé.'):n?`${n>1?'jours':'jour'} d'affilée. Fais une leçon aujourd'hui pour la garder.`:'Fais une leçon pour lancer ta série.';
+  $('streakP').textContent=doneToday()?(n>1?'jours d\'affilée. Série gardée aujourd\'hui.':'jour. Ta série a commencé.'):n?`${n>1?'jours':'jour'} d'affilée. Lis ton texte du jour à voix haute pour la garder.`:'Lis un texte à voix haute pour lancer ta série.';
   const dow=(new Date().getDay()+6)%7,mon=addDays(t,-dow);
   $('week').innerHTML=(S.lang==='en'?['M','T','W','T','F','S','S']:['L','M','M','J','V','S','D']).map((l,i)=>{const k=addDays(mon,i),c=S.days.includes(k)?'on':S.frozen.includes(k)?'frz':'';
     return `<div class="day ${c}${k===t?' today':''}"><span>${c==='on'?IC.check:c==='frz'?IC.frz:''}</span>${l}</div>`}).join('');
@@ -685,14 +697,14 @@ function evoHTML(x,g){const gl=g[x.c]||{};let k=0;
 const SR=()=>P('SpeechRecognition');
 const WSR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const canSpeak=()=>!!(SR()||WSR);
-async function listen(){
+async function listen(ms){ms=ms||4000;
   const N=SR();
   if(N){const a=await N.available();if(!a.available)throw 'indisponible';
     const p=await N.requestPermissions();if(p.speechRecognition!=='granted')throw 'refus';
-    const t=setTimeout(()=>{N.stop().catch(()=>{})},3500);
+    const t=setTimeout(()=>{N.stop().catch(()=>{})},ms);
     try{const r=await N.start({language:'zh-CN',maxResults:5,partialResults:false,popup:false});return r.matches||[]}finally{clearTimeout(t)}}
   return new Promise((res,rej)=>{const r=new WSR();r.lang='zh-CN';r.maxAlternatives=5;r.interimResults=false;
-    r.onresult=e=>res([...e.results[0]].map(a=>a.transcript));r.onerror=e=>rej(e.error);r.onend=()=>res([]);r.start();setTimeout(()=>{try{r.stop()}catch(e){}},4000)})}
+    r.onresult=e=>res([...e.results[0]].map(a=>a.transcript));r.onerror=e=>rej(e.error);r.onend=()=>res([]);r.start();setTimeout(()=>{try{r.stop()}catch(e){}},ms)})}
 const INI=['zh','ch','sh','b','p','m','f','d','t','n','l','g','k','h','j','q','x','r','z','c','s','y','w'];
 function splitSyl(s){const m=s.match(/^([a-zü]+)(\d)?$/);if(!m)return null;let b=m[1].replace(/ü/g,'v');const i=INI.find(k=>b.startsWith(k))||'';return{ini:i,fin:b.slice(i.length),tone:(+m[2]||5)}}
 function analyze(x,matches){let best=null;
@@ -1176,16 +1188,17 @@ function answer(ok,x,detail){const q=Q[qi],id=x.c+q.t;
 
 function finish(){bar();if(mode==='practice')return closeSession();
   if(mode==='sons')S.sonsDone=(S.sonsDone||0)+1;
+  let rr=null;if(mode==='read'){S.readLog=S.readLog||{};S.readLog[dkey()]={n:curRead.n,parts:curRead.parts.length};S.txt[curRead.n]=1;S.readNext=curRead.n%10+1;rr=streakRead()}
   if(mode==='story'&&!S.story.includes(dkey()))S.story.push(dkey());
   if(mode==='ess'){curEss.ps.forEach(s=>{if(!S.phr[s.id])S.phr[s.id]={box:1,due:addDays(dkey(),1)}});if((S.ess||0)===curEss.i)S.ess=curEss.i+1}
   if(mode==='hsk'){curHsk.ws.forEach(w=>{if(!S.vocab[w.w])S.vocab[w.w]={box:1,due:addDays(dkey(),1)}});if((S.hl[curHsk.lv]||0)===curHsk.i)S.hl[curHsk.lv]=curHsk.i+1}
   if(mode==='lesson'){LESSONS[lessonIdx].items.forEach(x=>{if(!S.learned[x.c])S.learned[x.c]={box:1,due:addDays(dkey(),1)}});if(lessonIdx===S.lessonsDone)S.lessonsDone++}
-  const before=xpToday();addXP(10);const r=extendStreak();save();
+  const before=xpToday();addXP(10);const r=rr||extendStreak();save();
   const goalHit=before<S.goal&&xpToday()>=S.goal,acc=Math.round(firstOk/Math.max(1,mode==='listen'?Q.length:n0)*100);
   sfx.win();haptic('ok');
   const msg=r.used?'Une protection a sauvé ta série.':r.milestone?'7 jours de suite : tu gagnes une protection de série.':goalHit?'Objectif du jour atteint.':r.changed?'Ta série continue. Reviens demain.':'Continue comme ça.';
   $('sBody').innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><div class="badge${r.changed?' fire':''}" style="width:56px;height:56px;border-radius:18px;margin-top:-6px">${r.changed?IC.flame:IC.trophy}</div>
-    <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'||mode==='hsk'||mode==='ess'||mode==='sons'?'Leçon terminée':mode==='listen'?'Écoute terminée':mode==='tri'?'Tri terminé':mode==='top'?'Séance terminée':mode==='story'?'Histoire récitée':'Révision terminée'}</h2><p>${msg}</p>
+    <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'||mode==='hsk'||mode==='ess'||mode==='sons'?'Leçon terminée':mode==='listen'?'Écoute terminée':mode==='tri'?'Tri terminé':mode==='top'?'Séance terminée':mode==='story'?'Histoire récitée':mode==='read'?'Texte lu sans faute':'Révision terminée'}</h2><p>${msg}</p>
     <div class="kpis"><div class="glass"><b>+10</b><small>points</small></div><div class="glass"><b>${acc}%</b><small>${mode==='listen'?'compris':'du premier coup'}</small></div><div class="glass"><b>${mode==='lesson'?Object.keys(S.learned).length:Object.keys(S.vocab).length}</b><small>${mode==='lesson'?'clés apprises':'mots appris'}</small></div></div></div>`;
   foot(`<ion-button expand="block" id="sDone">Terminer</ion-button>`);$('sDone').onclick=closeSession}
 
@@ -1417,7 +1430,7 @@ async function openText(i){const T=await txData(),t=T[i];if(!t)return;await hskD
   R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${tx('Fermer','Close')}">${IC.x}</button><span class="sp">${t.n} / ${T.length}</span><span style="width:44px"></span></div>
     <div class="rd-era">${tx('Mots','Words')} 1–${t.n*100}</div><h2><span style="font-family:var(--han)">${esc(t.zh)}</span> · ${esc(S.lang==='en'?t.en:t.fr)}</h2>
     <div class="seg" id="smask" style="margin:12px 0">${M.map((m,j)=>`<button data-m="${j}" class="${(S.smask||0)===j?'on':''}">${m}</button>`).join('')}</div>
-    <div class="pair"><ion-button expand="block" id="song">${IC.music} ${tx('Écouter tout','Play all')}</ion-button><ion-button expand="block" color="light" id="txDone">${IC.check} ${S.txt[t.n]?tx('Lu','Read'):tx("J'ai lu","I've read it")}</ion-button></div>
+    <div class="pair"><ion-button expand="block" id="song">${IC.music} ${tx('Écouter tout','Play all')}</ion-button><ion-button expand="block" color="light" id="txRead">${IC.mic} ${tx('Lire au micro','Read into the mic')}</ion-button></div>
     <div id="lines" class="m${S.smask||0}"><div class="glass ex">${t.lines.map((s,j)=>txLine(s,j)).join('')}</div></div>
     ${i+1<T.length?`<div style="margin-top:14px"><ion-button expand="block" color="light" id="rdNext">${tx('Texte suivant','Next text')} ${IC.next}</ion-button></div>`:''}`;
   const stop=()=>{txSong=false;PLAYER.pause();segEnd=null;const b=$('song');if(b)b.innerHTML=IC.music+' '+tx('Écouter tout','Play all')};
@@ -1425,7 +1438,7 @@ async function openText(i){const T=await txData(),t=T[i];if(!t)return;await hskD
   $('smask').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.smask=+b.dataset.m;save();$('lines').className='m'+S.smask;$('smask').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
   $('song').onclick=async()=>{if(txSong)return stop();txSong=true;$('song').innerHTML=IC.square+' '+tx('Arrêter','Stop');
     for(let j=0;j<t.lines.length&&txSong;j++){const l=t.lines[j];mark(String(j));if(!(await playSeg(t.file,l.a)))break;await segDone();if(!txSong)break;await wait(Math.max(1200,(l.a[1]-l.a[0])*1000*.9))}stop()};
-  $('txDone').onclick=()=>{if(!S.txt[t.n]){S.txt[t.n]=1;addXP(10);extendStreak();save();haptic('ok')}$('txDone').innerHTML=IC.check+' '+tx('Lu','Read')};
+  $('txRead').onclick=()=>{stop();closeFil();startRead(t.n)};
   if($('rdNext'))$('rdNext').onclick=()=>{stop();openText(i+1)};
   $('rdClose').onclick=()=>{stop();closeFil()}}
 /* ---------- la vraie langue : interjections et gros mots, avec le pourquoi ---------- */
@@ -1444,6 +1457,37 @@ async function openVrai(tab){if(!VRAI){try{VRAI=await (await fetch('vrai.json'))
   $('vTab').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;if(b.dataset.t==='v'&&!S.vulg){modal(`<h3>${tx('Mots vulgaires','Swear words')}</h3><p>${tx('Ces mots sont réservés aux adultes. Tu peux les activer dans Réglages.','These words are for adults only. You can turn them on in Settings.')}</p><ion-button expand="block" data-close>OK</ion-button>`);return}openVrai(b.dataset.t)};
   $('rdClose').onclick=()=>{PLAYER.pause();closeFil()}}
 $('vraiBtn').onclick=()=>{haptic();openVrai('i')};
+/* ---------- aujourd'hui : ce qu'il faut faire, dans l'ordre ---------- */
+const readToday=()=>!!(S.readLog||{})[dkey()];
+async function renderToday(){const T=await txData();if(!T.length)return;S.readLog=S.readLog||{};
+  const t=dkey(),log=S.readLog[t],n=log?log.n:(S.readNext||1),tx0=T[n-1]||T[0],D=S.d600||{},played=D.today&&D.today[t]!=null,story=(S.story||[]).includes(t);
+  const dueN=due().length+dueW().length+dueP().length;
+  let k=0;const row=(id,ok,must,title,sub)=>(k++,`<button class="filrow${ok?' done':''}${must&&!ok?' must':''}" id="${id}"><span class="n">${ok?IC.check:k}</span><span class="t">${title}<small>${sub}</small></span>${IC.next}</button>`);
+  $('todayList').innerHTML=row('tdRead',!!log,true,tx('Lire un texte à voix haute','Read a text out loud'),`${tx('Texte','Text')} ${tx0.n} · <span style="font-family:var(--han)">${esc(tx0.zh)}</span> · ${log?tx('lu sans faute','read with no mistake'):tx('obligatoire pour la série','required for your streak')}`)
+    +row('td600',played,false,tx('Défi des 600 caractères','600-character challenge'),played?tx(`Aujourd'hui ${D.today[t]} · record ${D.best||0}`,`Today ${D.today[t]} · best ${D.best||0}`):tx(`Record ${D.best||0}`,`Best ${D.best||0}`))
+    +row('tdStory',story,false,tx('Réciter mon histoire','Recite my story'),tx('Ta conversation, en entier','Your whole conversation'))
+    +row('tdRev',!dueN,false,tx('Révisions','Reviews'),dueN?tx(`${dueN} à revoir`,`${dueN} due`):tx('Rien à revoir','Nothing due'));
+  $('tbStreak').textContent=tx(`Série : ${S.streak.n} j`,`Streak: ${S.streak.n} d`);
+  $('tbNote').textContent=log?tx('Série gardée aujourd\'hui. Le reste est en bonus.','Streak kept today. The rest is a bonus.'):tx('Ta série n\'avance que si tu lis le texte du jour en entier, au micro, sans faute.','Your streak only grows if you read the whole text of the day into the mic, with no mistake.');
+  $('tdRead').onclick=()=>{haptic();startRead(tx0.n)};$('td600').onclick=()=>{haptic();start600()};$('tdStory').onclick=()=>{haptic();openStory()};
+  $('tdRev').onclick=()=>{haptic();if(dueN)startReview();else go('review')}}
+const toneSyl=t=>pinyinPro.pinyin(t.replace(/[^㐀-鿿]/g,''),{type:'array',toneType:'num'}).map(x=>/\d$/.test(x)?x:x+'5');
+/* phrase par phrase : la phrase dite doit avoir exactement les mêmes syllables et les mêmes tons */
+async function startRead(n){const T=await txData(),t=T[n-1];if(!t)return;await hskData();
+  const parts=[];t.lines.forEach(l=>l.zh.split(/(?<=[。！？])/).map(x=>x.replace(/[“”‘’「」]/g,'').trim()).filter(x=>/[㐀-鿿]/.test(x)).forEach(x=>parts.push(x)));
+  mode='read';curRead={n,parts};Q=parts.map((z,i)=>({t:'say',x:{c:'r'+i},z,i}));begin()}
+let curRead=null;
+MSTEP.say=(q,B)=>{const target=toneSyl(q.z),py=pinyinPro.pinyin(q.z.replace(/[^㐀-鿿，、]/g,''));
+  const draw=(res)=>{B.innerHTML=kind(IC.mic,tx(`Lecture à voix haute · ${q.i+1} / ${curRead.parts.length}`,`Reading aloud · ${q.i+1} / ${curRead.parts.length}`))+`<div class="glass saybox"><div class="py" style="font-size:16px;margin:0 0 6px">${colorPy(py)}</div><div class="zh">${colorHz(q.z)}</div>${res||''}</div>
+    <button class="mic" id="rMic" aria-label="${tx('Parler','Speak')}">${IC.mic}</button><p class="mic-l" id="rMsg">${canSpeak()?tx('Touche le micro et lis la phrase.','Tap the mic and read the sentence.'):tx('La reconnaissance vocale n\'est pas disponible ici. Ouvre l\'app sur ton téléphone ou dans Chrome.','Speech recognition is not available here. Open the app on your phone or in Chrome.')}</p>`;
+    $('rMic').onclick=go1};
+  const go1=async()=>{if(!canSpeak())return;const m=$('rMic');m.classList.add('on');$('rMsg').textContent=tx('Je t\'écoute…','Listening…');let matches=[];
+    try{matches=await listen(Math.max(5000,q.z.length*450))}catch(e){matches=[]}m.classList.remove('on');
+    let best=null;for(const h of matches){const hs=toneSyl(h),ok=hs.length===target.length&&hs.every((x,i)=>x===target[i]);const sc=hs.filter((x,i)=>x===target[i]).length;if(!best||ok||sc>best.sc)best={hs,ok,sc,h};if(ok)break}
+    if(best&&best.ok){sfx.ok();haptic('ok');firstOk++;qi++;setTimeout(step,500);draw(`<p style="color:var(--ok);font-weight:600;margin:10px 0 0">${tx('Parfait','Perfect')}</p>`);return}
+    sfx.no&&sfx.no();haptic('no');
+    const hs=best?best.hs:[];draw(`<div class="sylr">${target.map((x,i)=>`<span class="${hs[i]===x?'y':'n'}">${pinyinPro.convert(x.replace(/5$/,'0'),{format:'numToSymbol'})}</span>`).join('')}</div><p class="meta" style="margin:8px 0 0">${best?tx('Entendu','Heard')+' : '+esc(best.h):tx('Je n\'ai rien entendu.','I heard nothing.')} · ${tx('Recommence la phrase.','Try the sentence again.')}</p>`)};
+  draw();foot(`<ion-button expand="block" color="light" id="rListen">${IC.vol} ${tx('Écouter le modèle','Hear the model')}</ion-button>`);$('rListen').onclick=()=>tts(q.z,.8)};
 /* ---------- mon histoire : la conversation à réciter chaque jour ---------- */
 function renderStoryCard(){const n=(S.story||[]).length,today=(S.story||[]).includes(dkey());
   $('storyP').textContent=today?tx(`Récitée aujourd'hui · ${n} jour${n>1?'s':''} en tout`,`Recited today · ${n} day${n>1?'s':''} in total`):n?tx(`Récitée ${n} jour${n>1?'s':''} · à réciter aujourd'hui`,`Recited ${n} day${n>1?'s':''} · recite it today`):tx('10 échanges, en chanson ou en conversation','10 exchanges, as a song or a conversation')}
