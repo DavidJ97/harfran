@@ -275,7 +275,9 @@
   "Ta progression reste dans ton compte. Tu la retrouveras en te reconnectant.": "Your progress stays in your account. You'll get it back when you sign in again.",
   "Supprimer ton compte ?": "Delete your account?",
   "Ton compte et toute ta progression seront supprimés. C'est définitif.": "Your account and all your progress will be deleted. This can't be undone.",
-  "Supprimer définitivement": "Delete permanently"
+  "Supprimer définitivement": "Delete permanently",
+  "6 · Fondations · les 214 clés, de 1 à 17 traits": "6 · Foundations · the 214 radicals, from 1 to 17 strokes",
+  "5 · Le fil du temps · pourquoi les caractères ont cette forme": "5 · Through time · why characters look the way they do"
  },
  "regex": [
   [

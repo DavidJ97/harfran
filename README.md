@@ -9,3 +9,5 @@ Fonctionnalités : parcours de 54 leçons, écriture au doigt, audio réel, rév
 
 Build web : `npm i && python3 build.py <chinese-radicals.json> <hanzi-writer-data/data> <NotoSerifSC-Medium.otf>` → `www/`.
 Apps natives (Capacitor) : voir `STORE.md`.
+
+- `python3 build_fil.py <hanzi-glyphs-svg>` : le fil du temps (`data/fil-du-temps.json` → `www/fil.json`).

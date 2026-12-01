@@ -274,6 +274,25 @@ select option{color:#111}
 .heat-leg{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:8px;font-size:12px;color:var(--mute)}.heat-leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
 .lvrow{display:grid;grid-template-columns:62px 1fr 74px;align-items:center;gap:10px;margin:8px 0;font-size:14px}.lvrow small{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
 .lvrow .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}.lvrow .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.reader{position:fixed;inset:0;z-index:25;overflow:auto;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#0d1a33);padding:calc(var(--st) + 12px) 16px calc(var(--sb) + 28px)}
+.reader .in{max-width:620px;margin:0 auto}
+.rd-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.rd-top .sp{flex:1;color:var(--mute);font-size:14px;text-align:center}
+.rd-era{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.reader h2{font-size:28px;line-height:1.15;margin:6px 0 18px}
+.q4{display:grid;gap:10px}@media (min-width:560px){.q4{grid-template-columns:1fr 1fr}}
+.q4 .glass{padding:14px 16px}.q4 b{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);margin-bottom:6px}.q4 b .i{width:18px;height:18px}.q4 p{margin:0;line-height:1.5}
+.wit{padding:14px 16px;margin-top:10px}
+.wit-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.wit-h .hz{font-family:'Noto Serif SC',serif;font-size:40px;line-height:1;background:none;border:0;cursor:pointer;padding:0}
+.wit-h p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.strip figure{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.05)}
+.strip svg{width:38px;height:38px;color:#f3e9d2}.strip .mod{font-family:'Noto Serif SC',serif;font-size:32px;line-height:38px;height:38px}#reader .fd{display:none}
+.strip figcaption{font-size:10px;color:var(--mute);white-space:nowrap}.strip .arr{flex:0 0 auto;align-self:center;color:var(--mute);background:none;padding:0}
+.cmp{padding:14px 16px;margin-top:10px}.cmp b{display:block;color:var(--gold);font-size:14px;margin-bottom:4px}.cmp p{margin:0;line-height:1.5}
+.endq{margin:14px 0 0;padding:14px 16px;border-left:3px solid var(--gold);font-size:17px;line-height:1.45}
+.filrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.filrow:last-child{border-bottom:0}.filrow .n{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(255,255,255,.08)}
+.filrow.done .n{background:var(--ok);color:#06240f}.filrow .t{flex:1}.filrow .t small{display:block;color:var(--mute);font-size:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -313,7 +332,9 @@ select option{color:#111}
     </div>
     <div class="sec">4 · Mandarin · HSK 1 à 6</div>
     <div class="lvgrid" id="hskLevels"></div>
-    <div class="sec">5 · Fondations · les 214 clés, de 1 à 17 traits</div>
+    <div class="sec">5 · Le fil du temps · pourquoi les caractères ont cette forme</div>
+    <div class="glass list" id="filList" style="padding:0"></div>
+    <div class="sec">6 · Fondations · les 214 clés, de 1 à 17 traits</div>
     <div id="units"></div>
   </section>
 
@@ -419,6 +440,7 @@ select option{color:#111}
   <div class="s-foot" id="sFoot"></div>
 </div>
 
+<div class="reader hidden" id="reader"><div class="in" id="readerIn"></div></div>
 <div class="auth hidden" id="auth"><div class="glass box" id="authBox"></div></div>
 
 <div class="modal hidden" id="modal"><div class="glass box" id="modalBox"></div></div>
@@ -430,7 +452,7 @@ select option{color:#111}
 {
 const ITEMS=/*ITEMS*/;
 const STROKES=/*STROKES*/;
-const IC={check:`{{i:check}}`,x:`{{i:x}}`,vol:`{{i:volume-2}}`,eye:`{{i:eye}}`,lock:`{{i:lock}}`,back:`{{i:arrow-left}}`,eyeOff:`{{i:eye-off}}`,logout:`{{i:log-out}}`,user:`{{i:user-plus}}`,trash:`{{i:trash-2}}`,cloud:`{{i:cloud}}`,phone:`{{i:smartphone}}`,flame:`{{i:flame}}`,trophy:`{{i:trophy}}`,frz:`{{i:snowflake}}`,pen:`{{i:pen-line}}`,ear:`{{i:ear}}`,sparkles:`{{i:sparkles}}`,book:`{{i:book-open}}`,mic:`{{i:mic}}`,history:`{{i:history}}`,headphones:`{{i:headphones}}`,snail:`{{i:snail}}`,puzzle:`{{i:puzzle}}`,languages:`{{i:languages}}`,plus:`{{i:plus}}`,repeat:`{{i:repeat-2}}`,music:`{{i:music}}`,square:`{{i:square}}`,play:`{{i:play}}`,message:`{{i:message-circle}}`,layers:`{{i:layers}}`};
+const IC={check:`{{i:check}}`,x:`{{i:x}}`,vol:`{{i:volume-2}}`,eye:`{{i:eye}}`,lock:`{{i:lock}}`,who:`{{i:users}}`,need:`{{i:wheat}}`,tool:`{{i:pen-tool}}`,form:`{{i:shapes}}`,hist:`{{i:landmark}}`,next:`{{i:arrow-right}}`,back:`{{i:arrow-left}}`,eyeOff:`{{i:eye-off}}`,logout:`{{i:log-out}}`,user:`{{i:user-plus}}`,trash:`{{i:trash-2}}`,cloud:`{{i:cloud}}`,phone:`{{i:smartphone}}`,flame:`{{i:flame}}`,trophy:`{{i:trophy}}`,frz:`{{i:snowflake}}`,pen:`{{i:pen-line}}`,ear:`{{i:ear}}`,sparkles:`{{i:sparkles}}`,book:`{{i:book-open}}`,mic:`{{i:mic}}`,history:`{{i:history}}`,headphones:`{{i:headphones}}`,snail:`{{i:snail}}`,puzzle:`{{i:puzzle}}`,languages:`{{i:languages}}`,plus:`{{i:plus}}`,repeat:`{{i:repeat-2}}`,music:`{{i:music}}`,square:`{{i:square}}`,play:`{{i:play}}`,message:`{{i:message-circle}}`,layers:`{{i:layers}}`};
 const $=id=>document.getElementById(id);
 const BY={};ITEMS.forEach(x=>BY[x.c]=x);
 const UNIT=12,LES=4,UNITS=[];for(let i=0;i<ITEMS.length;i+=UNIT)UNITS.push(ITEMS.slice(i,i+UNIT));
@@ -445,7 +467,7 @@ const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacit
 const P=n=>CAP?window.Capacitor.Plugins[n]:null;
 const KEY='cles214.v1';
 let S;
-const fresh=()=>({todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
+const fresh=()=>({fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
 const store={async get(k){try{return P('Preferences')?(await P('Preferences').get({key:k})).value:localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{P('Preferences')?P('Preferences').set({key:k,value:v}):localStorage.setItem(k,v)}catch(e){}},
   del(k){try{P('Preferences')?P('Preferences').remove({key:k}):localStorage.removeItem(k)}catch(e){}}};
@@ -518,7 +540,7 @@ function render(){
   const d=due().length+dueW().length+dueP().length;$('dueDot').textContent=d;$('dueDot').classList.toggle('hidden',!d);
   ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings})[view]()}
 
-function renderLearn(){renderHsk().then(renderV3);
+function renderLearn(){renderHsk().then(renderV3);renderFil();
   const xp=xpToday(),g=S.goal,p=Math.min(1,xp/g);
   $('ringArc').style.strokeDashoffset=97.4*(1-p);$('ringTxt').textContent=Math.min(xp,g)+'/'+g;
   $('todayT').textContent=p>=1?'Objectif atteint':doneToday()?'Série gardée aujourd\'hui':'Objectif du jour';
@@ -1190,6 +1212,36 @@ async function renderCharts(){const t=dkey(),C=window.Chart;
   if(C){CH.mem&&CH.mem.destroy();const L=[tx('Nouveaux','New'),tx('En cours','Learning'),tx('Solides','Strong')];
     CH.mem=new C($('cMem'),{type:'doughnut',data:{labels:L,datasets:[{data:mem.some(Boolean)?mem:[1],backgroundColor:mem.some(Boolean)?['#7dd3fc','#c084fc','#f5b942']:['rgba(255,255,255,.1)'],borderWidth:0}]},
       options:{maintainAspectRatio:false,animation:false,cutout:'64%',plugins:{tooltip:{enabled:mem.some(Boolean)},legend:{position:'right',labels:{boxWidth:12,generateLabels:ch=>L.map((l,i)=>({text:l+' · '+mem[i],fillStyle:['#7dd3fc','#c084fc','#f5b942'][i],strokeStyle:'transparent',fontColor:'rgba(255,255,255,.75)',index:i}))}}}}})}}
+
+/* ---------- le fil du temps ---------- */
+let FIL=null;
+async function filData(){if(!FIL){try{FIL=await (await fetch('fil.json')).json()}catch(e){FIL=[]}}return FIL}
+const L2=o=>o?(o[S.lang]||o.fr):'';
+async function renderFil(){const F=await filData(),done=F.filter(c=>S.fil[c.id]).length;
+  $('filList').innerHTML=F.map((c,i)=>`<button class="filrow${S.fil[c.id]?' done':''}" data-f="${i}"><span class="n">${S.fil[c.id]?IC.check:i+1}</span><span class="t">${esc(L2(c.title))}<small>${esc(L2(c.era))}</small></span>${IC.next}</button>`).join('');
+  $('filList').onclick=e=>{const b=e.target.closest('[data-f]');if(b){haptic();openFil(+b.dataset.f)}}}
+const SCR=[['oracle','Os','Bone'],['bronze','Bronze','Bronze'],['seal','Sceau','Seal'],['clerical','Lishu','Clerical'],['caoshu','Cursive','Cursive']];
+async function openFil(i){const F=await filData(),c=F[i];if(!c)return;const R=$('readerIn');$('reader').classList.remove('hidden');$('reader').scrollTop=0;
+  const card=(k,fr,en,txt)=>`<div class="glass"><b>${IC[k]}${tx(fr,en)}</b><p>${esc(L2(txt))}</p></div>`;
+  const wit=c.wit.map((w,j)=>{const t5=hzTones(w.c);
+    const strip=SCR.filter(x=>w.g[x[0]]).map(x=>`<figure>${w.g[x[0]]}<figcaption>${tx(x[1],x[2])}</figcaption></figure>`);
+    strip.push(`<figure><span class="mod">${colorHz(w.c,t5)}</span><figcaption>${tx("Aujourd'hui",'Today')}</figcaption></figure>`);
+    return `<div class="glass wit"><div class="wit-h"><button class="hz" data-say="${esc(w.c)}" aria-label="${tx('Écouter','Listen')}">${colorHz(w.c,t5)}</button><div><span class="py2">${colorPy(w.py)}</span><p>${esc(L2(w.n))}</p></div></div><div class="strip">${strip.join('')}</div></div>`}).join('');
+  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${tx('Fermer','Close')}">${IC.x||IC.back}</button><span class="sp">${i+1} / ${F.length}</span><span style="width:44px"></span></div>
+    <div class="rd-era">${esc(L2(c.era))}</div><h2>${esc(L2(c.title))}</h2>
+    ${c.cmp?c.cmp.map(x=>`<div class="glass cmp"><b>${esc(L2(x.name))}</b><p>${esc(L2(x.text))}</p></div>`).join('')+`<p class="glass endq">${esc(L2(c.end))}</p>`
+      :`<div class="q4">${card('who','Qui écrit ?','Who writes?',c.who)}${card('need','Pour quel besoin ?','For what need?',c.need)}${card('tool','Avec quel outil ?','With what tool?',c.tool)}${card('form','Ce que ça change à la forme','What it does to the shape',c.form)}</div>`}
+    ${wit?`<div class="sec">${tx('Caractères témoins','Witness characters')}</div>${wit}`:''}
+    <div class="sec">${tx('Lis-le en chinois','Read it in Chinese')}</div>${ctxBox(c.s,null)}
+    <div style="display:grid;gap:10px;margin-top:18px">${S.fil[c.id]?'':`<button class="btn primary wide" id="rdDone">${IC.check}${tx("J'ai lu ce chapitre · +10 points",'I read this chapter · +10 points')}</button>`}
+      ${i+1<F.length?`<button class="btn wide" id="rdNext">${tx('Chapitre suivant','Next chapter')} ${IC.next}</button>`:''}</div>`;
+  bindCtx(c.s);
+  R.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>sayW(b.dataset.say));
+  $('rdClose').onclick=closeFil;
+  if($('rdNext'))$('rdNext').onclick=()=>openFil(i+1);
+  if($('rdDone'))$('rdDone').onclick=()=>{S.fil[c.id]=1;addXP(10);extendStreak();save();haptic('ok');
+    $('rdDone').outerHTML=`<p style="text-align:center;color:var(--ok);margin:4px 0">${tx('Chapitre lu · +10 points','Chapter read · +10 points')}</p>`;renderFil()}}
+function closeFil(){$('reader').classList.add('hidden');render()}
 
 /* premier lancement */
 function onboarding(){$('session').classList.remove('hidden');$('sBar').style.width='0';$('sClose').classList.add('hidden');let g=S.goal,b=S.base;
