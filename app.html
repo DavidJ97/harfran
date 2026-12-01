@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f9f9f9">
 <title>Pandao</title>
 <link rel="stylesheet" href="lib/ionic/css/ionic.bundle.css">
-<link rel="stylesheet" href="lib/ionic/css/palettes/dark.system.css">
+<link rel="stylesheet" href="lib/ionic/css/palettes/dark.class.css">
+<script>/* thème choisi, appliqué avant l'affichage pour éviter un flash */
+(function(){var t='auto';try{t=localStorage.getItem('pandao.theme')||'auto'}catch(e){}var d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('ion-palette-dark',d)})();</script>
 <script src="lib/ionic/ionic.js"></script>
 <style>
 /* Interface : composants Ionic (ionic-team/ionic-framework, MIT), aspect natif iOS / Android, clair ou sombre selon le téléphone.
@@ -21,9 +23,9 @@
   --ion-background-color:#f2f2f7;--ion-background-color-rgb:242,242,247;--ion-toolbar-background:#f9f9f9;--ion-tab-bar-background:#f9f9f9;
   --surface:#fff;--ink:var(--ion-text-color);--mute:rgba(var(--ion-text-color-rgb),.58);--line:rgba(var(--ion-text-color-rgb),.12);--glass:var(--surface);--glass2:rgba(var(--ion-text-color-rgb),.07);
   --red:var(--ion-color-danger);--ok:#2b8a3e;--fire:#f76707;--ice:#1c7ed6;--r:14px;--han:Han,"Noto Serif SC","Songti SC",serif;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
-@media (prefers-color-scheme:dark){:root{--t1:#ff8787;--t2:#69db7c;--t3:#74c0fc;--t4:#da77f2;--t5:#adb5bd;
+html.ion-palette-dark.ion-palette-dark{color-scheme:dark;--t1:#ff8787;--t2:#69db7c;--t3:#74c0fc;--t4:#da77f2;--t5:#adb5bd;
   --ion-color-primary:#f2f2f7;--ion-color-primary-rgb:242,242,247;--ion-color-primary-contrast:#000;--ion-color-primary-contrast-rgb:0,0,0;--ion-color-primary-shade:#d5d5d9;--ion-color-primary-tint:#fff;
-  --ion-background-color:#000;--ion-background-color-rgb:0,0,0;--ion-toolbar-background:#121212;--ion-tab-bar-background:#121212;--surface:#1c1c1e;--ok:#69db7c;--fire:#ff922b;--ice:#74c0fc}}
+  --ion-background-color:#000;--ion-background-color-rgb:0,0,0;--ion-toolbar-background:#121212;--ion-tab-bar-background:#121212;--surface:#1c1c1e;--ok:#69db7c;--fire:#ff922b;--ice:#74c0fc}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{margin:0;height:100%}
 body{color:var(--ink);font-family:var(--ion-font-family);font-size:16px;line-height:1.5}
@@ -108,7 +110,7 @@ ion-button{margin:0;--border-radius:12px;--box-shadow:none;font-weight:600;text-
 .li:last-child{border-bottom:0}
 .li .l{flex:1}.li small{display:block;color:var(--mute);font-size:13px}
 .seg{display:flex;gap:2px;padding:2px;border-radius:9px;background:rgba(var(--ion-text-color-rgb),.08)}
-.seg button{flex:1;white-space:nowrap;border:0;background:none;min-width:44px;padding:6px 10px;border-radius:7px;font-weight:500;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg button{flex:1;white-space:nowrap;border:0;background:none;min-width:36px;padding:6px 8px;border-radius:7px;font-weight:500;font-size:14px;cursor:pointer;color:var(--ink)}
 .seg button.on{background:var(--surface);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .sw{width:51px;height:31px;border-radius:16px;background:rgba(var(--ion-text-color-rgb),.16);border:0;position:relative;cursor:pointer;flex:none}
 .sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .2s}
@@ -435,6 +437,8 @@ select option{color:#111}
     <div class="glass list">
       <div class="li"><div class="l">Langue<small>Interface et traductions</small></div>
         <div class="seg" id="langSeg"><button data-l="fr">Français</button><button data-l="en">English</button></div></div>
+      <div class="li"><div class="l">Apparence<small>Clair, sombre ou comme le téléphone</small></div>
+        <div class="seg" id="themeSeg"><button data-t="auto">Auto</button><button data-t="light">Clair</button><button data-t="dark">Sombre</button></div></div>
       <div class="li"><div class="l">Objectif du jour<small>Points à gagner chaque jour</small></div>
         <div class="seg" id="goalSeg"><button data-g="10">10</button><button data-g="20">20</button><button data-g="30">30</button></div></div>
       <div class="li"><div class="l">Sons<small>Prononciation et effets</small></div><button class="sw" id="swSound" aria-label="Sons"></button></div>
@@ -623,11 +627,20 @@ function renderStreak(){
 
 function renderSettings(){renderAcct();
   document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
+  document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===themePref()));
   document.querySelectorAll('#goalSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.g===S.goal));
   $('swSound').classList.toggle('on',S.sound);$('swRem').classList.toggle('on',S.rem);
   if(!$('remHour').options.length)$('remHour').innerHTML=Array.from({length:15},(_,i)=>i+7).map(h=>`<option value="${h}">${h} h</option>`).join('');
   $('remHour').value=S.remHour;
   if(!P('LocalNotifications')){$('remSub').textContent='Disponible dans l\'application mobile';$('swRem').disabled=true;$('remHour').disabled=true}}
+const themePref=()=>{try{return localStorage.getItem('pandao.theme')||'auto'}catch(e){return 'auto'}};
+const DARKQ=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){const t=themePref(),d=t==='dark'||(t==='auto'&&DARKQ.matches);document.documentElement.classList.toggle('ion-palette-dark',d);
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.setAttribute('content',d?'#121212':'#f9f9f9'));
+  try{P('StatusBar')&&P('StatusBar').setStyle({style:d?'DARK':'LIGHT'})}catch(e){}
+  if(view==='streak')renderStreak()}
+DARKQ.addEventListener&&DARKQ.addEventListener('change',applyTheme);
+$('themeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;haptic();try{localStorage.setItem('pandao.theme',b.dataset.t)}catch(e){}S.theme=b.dataset.t;save();applyTheme();renderSettings()};
 $('langSeg').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.l===S.lang)return;S.lang=b.dataset.l;save();location.reload()};
 $('goalSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.goal=+b.dataset.g;save();render()}};
 $('swSound').onclick=()=>{S.sound=!S.sound;save();render()};

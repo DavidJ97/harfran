@@ -130,7 +130,7 @@ import subprocess
 subprocess.run(["npx", "esbuild", "tools/ionic-entry.js", "--bundle", "--minify", "--format=iife", f"--outfile={OUT}/lib/ionic/ionic.js", "--log-level=error"], check=True)  # seulement les composants utilisés, en un fichier
 os.makedirs(f"{OUT}/lib/ionic/css/palettes", exist_ok=True)
 shutil.copy("node_modules/@ionic/core/css/ionic.bundle.css", f"{OUT}/lib/ionic/css/ionic.bundle.css")
-shutil.copy("node_modules/@ionic/core/css/palettes/dark.system.css", f"{OUT}/lib/ionic/css/palettes/dark.system.css")
+shutil.copy("node_modules/@ionic/core/css/palettes/dark.class.css", f"{OUT}/lib/ionic/css/palettes/dark.class.css")
 shutil.copy("node_modules/chart.js/dist/chart.umd.js", f"{OUT}/lib/chart.umd.js")
 shutil.copy("node_modules/@supabase/supabase-js/dist/umd/supabase.js", f"{OUT}/lib/supabase.js")
 if not os.path.exists(f"{OUT}/config.js"):
