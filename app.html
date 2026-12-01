@@ -982,7 +982,7 @@ $('topW').onclick=()=>startTop('w');$('topS').onclick=()=>startTop('s');
 MSTEP.card=(q,B)=>{let shown=false;const isW=q.k==='w',x=q.x,s=q.s;
   const ex=isW?(TIDX[x.w]||[]).map(i=>SE[i]).filter(e=>e.fr&&e.zh.length<=14)[0]:null;
   const draw=()=>{if(isW){B.innerHTML=kind(IC.sparkles,tx('Mot très utilisé','Very common word'))+`<div class="glass stage tricard">${picSlot(x.w,84)}<div class="hero-han" style="font-size:${x.w.length>2?54:76}px;margin:6px 0 0">${colorHz(x.w)}</div><div class="py">${colorPy(pyOf(x.w))}</div>
-      ${shown?`<div class="mean">${esc(meanW(x))}</div>${ex?`<p class="meta" style="margin-top:8px">${colorHz(ex.zh)}<br>${esc(S.lang==='en'?ex.en:ex.fr)}</p>`:''}`:`<p class="meta">${tx('Tu sais ce que ça veut dire ?','Do you know what it means?')}</p>`}
+      ${shown?`<div class="mean">${esc(meanW(x))}</div>${ex?`<p class="meta" style="margin-top:8px;font-size:17px">${colorHz(ex.zh)}</p>${fdBox(ex)}<p class="meta" style="margin-top:6px">${esc(S.lang==='en'?ex.en:ex.fr)}</p>`:''}`:`<p class="meta">${tx('Tu sais ce que ça veut dire ?','Do you know what it means?')}</p>`}
       <div class="tools"><button class="btn" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</button></div></div>`;$('wSay').onclick=()=>sayW(x.w)}
     else{B.innerHTML=kind(IC.message,tx('Phrase utile','Useful sentence'))+`<h2 class="prompt">${shown?tx('Tu l\'avais comprise ?','Did you understand it?'):tx('Écoute, puis répète à voix haute.','Listen, then repeat it out loud.')}</h2>`+ctxBox(s,null);bindCtx(s);if(shown)$('trans').classList.remove('hidden')}};
   const grade=ok=>{if(isW)gradeW(x.w,ok);else gradeP(s.id,ok);save();
