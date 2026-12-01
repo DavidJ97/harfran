@@ -37,7 +37,7 @@ svg.i{width:20px;height:20px;flex:none}
 .glass{background:var(--surface);border:0;border-radius:var(--r)}
 .hidden{display:none!important}
 
-ion-tab-button svg.i{width:24px;height:24px;margin-bottom:2px}ion-tab-button ion-badge{font-size:11px}
+ion-tab-button svg.i{width:24px;height:24px;margin-bottom:2px}ion-tab-button{--padding-start:2px;--padding-end:2px}ion-tab-button ion-label{font-size:11px;white-space:nowrap}ion-tab-button ion-badge{font-size:11px}
 .chip{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px;margin-left:6px;border-radius:999px;border:0;background:var(--glass2);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer}
 .chip svg{width:18px;height:18px}
 .chip.fire{color:var(--fire)}.chip.fire.off{color:var(--mute)}
@@ -261,6 +261,7 @@ select option{color:#111}
 .syl{padding:8px 12px;border-radius:12px;background:var(--surface);text-align:center;min-width:72px}
 .syl b{display:block;font-size:18px}.syl small{font-size:12px;color:var(--mute)}
 .syl.y{background:rgba(47,158,68,.12)}.syl.n{background:rgba(var(--ion-color-danger-rgb),.1)}
+.run-top{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 12px}.run-top b{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.run-top small{color:var(--mute);font-size:17px}.run-meta{color:var(--mute);font-size:14px}
 .pair2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .auth{position:fixed;inset:0;z-index:40;overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 20px 28px;background:var(--ion-background-color)}
 .auth .box{width:100%;max-width:400px;padding:26px 22px}
@@ -327,12 +328,12 @@ select option{color:#111}
     <div class="glass today">
       <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" style="stroke:rgba(var(--ion-text-color-rgb),.12)" stroke-width="4"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" style="stroke:var(--ion-color-primary)" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg><b id="ringTxt">0/20</b></div>
       <div><h2 id="todayT">Objectif du jour</h2><p id="todayP"></p></div>
-      <img class="mascot" src="img/panda.svg" alt="">
+      <img class="mascot" src="img/bao.png" alt="">
     </div>
     <button class="glass next" id="nextBtn"><div class="han" id="nextHan">一</div><div><div class="t" id="nextT"></div><div class="s" id="nextS"></div></div><span class="go">{{i:play}}</span></button>
-    <div class="sec">Mon histoire · à réciter chaque jour</div>
-    <button class="glass essc" id="storyBtn"><img class="mascot" src="img/panda.svg" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Ta conversation, comme une chanson</div><div class="s" id="storyP"></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)">{{i:play}}</span></button>
-    <div class="sec">1 · Sons et tons</div>
+    <div class="sec">Mon histoire</div>
+    <button class="glass essc" id="storyBtn"><img class="mascot" src="img/bao.png" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Ta conversation à réciter</div><div class="s" id="storyP"></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)">{{i:play}}</span></button>
+    <div class="sec">Sons et tons</div>
     <div class="tiles3" id="sonsGrid">
       <button class="glass tile3" data-s="tons"><div class="big"><span class="t1">ā</span><span class="t2">á</span><span class="t3">ǎ</span><span class="t4">à</span></div><b>Les 4 tons</b><small>Comptine + exercice</small></button>
       <button class="glass tile3" data-s="ini"><div class="big" style="font-family:Inter">b p m</div><b>Comptines</b><small>Initiales</small></button>
@@ -342,18 +343,18 @@ select option{color:#111}
       <button class="glass tile3" data-s="table"><div class="big" style="font-family:Inter">zh ü</div><b>Tableau</b><small>Tous les sons</small></button>
     </div>
     <p class="note" id="sonsP"></p>
-    <div class="sec">2 · Phrases essentielles</div>
-    <button class="glass essc" id="essBtn"><img class="mascot" src="img/panda.svg" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Les phrases qui reviennent tout le temps</div><div class="s" id="essP"></div><div class="prog"><i id="essBar" style="width:0"></i></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)">{{i:play}}</span></button>
-    <div class="sec">3 · Mots cadeaux</div>
+    <div class="sec">Phrases essentielles</div>
+    <button class="glass essc" id="essBtn"><img class="mascot" src="img/bao.png" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Les phrases qui reviennent tout le temps</div><div class="s" id="essP"></div><div class="prog"><i id="essBar" style="width:0"></i></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)">{{i:play}}</span></button>
+    <div class="sec">Mots cadeaux</div>
     <div class="pair2" id="giftGrid">
       <button class="glass tile3" data-g="emprunts"><div class="big">咖啡</div><b>Mots venus d'ailleurs</b><small>kāfēi = café · <span id="giftE"></span></small></button>
       <button class="glass tile3" data-g="images"><div class="big">电脑</div><b>Mots images</b><small>« cerveau électrique » · <span id="giftI"></span></small></button>
     </div>
-    <div class="sec">4 · Mandarin · HSK 1 à 6</div>
+    <div class="sec">HSK 1 à 6</div>
     <div class="lvgrid" id="hskLevels"></div>
-    <div class="sec">5 · Le fil du temps · pourquoi les caractères ont cette forme</div>
+    <div class="sec">Le fil du temps</div>
     <div class="glass list" id="filList" style="padding:0"></div>
-    <div class="sec">6 · Fondations · les 214 clés, de 1 à 17 traits</div>
+    <div class="sec">Les 214 clés</div>
     <div id="units"></div>
   </section>
 
@@ -369,7 +370,7 @@ select option{color:#111}
       <div class="glass stat"><b>{{i:audio-lines}}<span id="lsDone">0</span></b><small>Phrases écoutées</small></div>
       <div class="glass stat"><b>{{i:languages}}<span id="lsWords">0</span></b><small>Mots connus</small></div>
     </div>
-    <p class="note">La méthode : on apprend surtout en comprenant beaucoup de chinois un peu au-dessus de son niveau (entrée compréhensible), puis en s'obligeant à produire des phrases (sortie). Ici, chaque phrase contient au moins 90 % de mots que tu connais déjà. Touche un mot inconnu pour voir son sens et l'ajouter à tes révisions.</p>
+    
   </section>
 
   <section id="v-review" class="hidden">
@@ -378,22 +379,22 @@ select option{color:#111}
       <p id="dueP"></p>
       <ion-button expand="block" id="reviewBtn">{{i:rotate-ccw}} Commencer la révision</ion-button>
     </div>
-    <div class="sec">Les essentiels · ce qu'on entend le plus</div>
+    <div class="sec">Les essentiels</div>
     <div class="glass list" style="padding:16px">
       <div style="display:flex;align-items:baseline;gap:10px"><b id="covN" style="font-size:40px;line-height:1;color:var(--ion-color-primary);white-space:nowrap;flex:none">0 %</b><span class="note" style="margin:0" id="covP"></span></div>
       <div class="lvrow" style="grid-template-columns:1fr"><div class="bar"><i id="covBar" style="width:0"></i></div></div>
       <div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><b id="covH" style="font-size:28px;line-height:1;color:var(--ion-color-primary);white-space:nowrap;flex:none">0 %</b><span class="note" style="margin:0" id="covHP"></span></div>
       <div class="lvrow" style="grid-template-columns:1fr"><div class="bar"><i id="covHBar" style="width:0"></i></div></div>
-      <p class="note" style="margin:4px 0 12px">Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Les 600 caractères de base du HSK font près de 80 % des caractères. Chaque carte revient jusqu'à ce que tu la saches.</p>
+      <div style="height:12px"></div>
       <div class="rows">
         <button class="filrow" id="topW"><span class="n">{{i:sparkles}}</span><span class="t">Mots les plus utilisés</span><small id="topWN">0 / 1000</small>{{i:chevron-right}}</button>
-        <button class="filrow" id="topH"><span class="n">{{i:pen-line}}</span><span class="t">Les 600 caractères de base</span><small id="topHN">0 / 600</small>{{i:chevron-right}}</button>
+        <button class="filrow" id="topH"><span class="n">{{i:trophy}}</span><span class="t">Défi des 600 caractères</span><small id="topHN">0 / 600</small>{{i:chevron-right}}</button>
         <button class="filrow" id="topS"><span class="n">{{i:message-circle}}</span><span class="t">Phrases les plus utiles</span><small id="topSN">0 / 500</small>{{i:chevron-right}}</button>
       </div>
     </div>
-    <div class="sec">Tri rapide : je connais / je ne connais pas</div>
+    <div class="sec">Tri rapide</div>
     <div class="glass list" style="padding:14px 16px">
-      <p class="note" style="margin:0 0 10px">Choisis un niveau : les mots défilent, tu dis si tu les connais. Ceux que tu ne connais pas reviennent jusqu'à ce que tu les saches.</p>
+      
       <div class="seg" id="triSel" style="flex-wrap:wrap"></div>
       <div class="li"><div class="l">À étudier<small>Mots marqués « je ne connais pas »</small></div><b id="todoN" style="font-size:20px">0</b></div>
       <div class="ptab" id="todoList" style="margin:6px 0 10px"></div>
@@ -402,7 +403,7 @@ select option{color:#111}
     </div>
     <div class="sec" id="knownT">Clés apprises</div>
     <div class="known" id="known"></div>
-    <p class="note empty" id="knownEmpty"><img class="mascot" src="img/panda.svg" alt="">Les clés que tu apprends dans le parcours apparaîtront ici. Chaque clé revient au bon moment pour que tu ne l'oublies pas.</p>
+    <p class="note empty" id="knownEmpty"><img class="mascot" src="img/bao.png" alt="">Les clés que tu apprends dans le parcours apparaîtront ici. Chaque clé revient au bon moment pour que tu ne l'oublies pas.</p>
   </section>
 
   <section id="v-streak" class="hidden">
@@ -418,12 +419,12 @@ select option{color:#111}
       <div class="glass stat"><b>{{i:calendar-check}}<span id="daysN">0</span></b><small>Jours d'étude</small></div>
       <div class="glass stat"><b>{{i:zap}}<span id="xpN">0</span></b><small>Points au total</small></div>
     </div>
-    <p class="note">Fais une leçon ou une révision par jour pour garder ta série. Tous les 7 jours, tu gagnes une protection (2 au maximum) : elle sauve ta série si tu oublies un jour.</p>
+    <p class="note">Une protection tous les 7 jours (2 au maximum).</p>
     <div class="glass chartbox"><h3>Points des 14 derniers jours</h3><div style="height:180px"><canvas id="cXp"></canvas></div></div>
     <div class="glass chartbox"><h3>Activité des 18 dernières semaines</h3><div class="heat" id="heat"></div>
       <div class="heat-leg">Moins <i style="background:rgba(var(--ion-text-color-rgb),.07)"></i><i style="background:rgba(var(--ion-color-primary-rgb),.3)"></i><i style="background:rgba(var(--ion-color-primary-rgb),.55)"></i><i style="background:rgba(var(--ion-color-primary-rgb),.8)"></i><i style="background:var(--ion-color-primary)"></i> Plus</div></div>
     <div class="glass chartbox"><h3>Mots appris par niveau HSK</h3><div id="lvBars"></div></div>
-    <div class="glass chartbox"><h3>Solidité de ta mémoire</h3><div style="height:200px"><canvas id="cMem"></canvas></div><p class="note">Plus tu réussis un mot en révision, plus il revient tard. Un mot « solide » revient dans un mois ou plus.</p></div>
+    <div class="glass chartbox"><h3>Solidité de ta mémoire</h3><div style="height:200px"><canvas id="cMem"></canvas></div></div>
   </section>
 
   <section id="v-settings" class="hidden">
@@ -503,7 +504,7 @@ const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacit
 const P=n=>CAP?window.Capacitor.Plugins[n]:null;
 const KEY='cles214.v1';
 let S;
-const fresh=()=>({story:[],smask:0,hz:{},fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
+const fresh=()=>({d600:{cur:0,best:0,runs:0},story:[],smask:0,hz:{},fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
 const store={async get(k){try{return P('Preferences')?(await P('Preferences').get({key:k})).value:localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{P('Preferences')?P('Preferences').set({key:k,value:v}):localStorage.setItem(k,v)}catch(e){}},
   del(k){try{P('Preferences')?P('Preferences').remove({key:k}):localStorage.removeItem(k)}catch(e){}}};
@@ -1001,7 +1002,7 @@ async function renderTop(){const T=await topData().catch(()=>null);if(!T)return;
   $('topSN').textContent=T.s.filter(id=>S.phr[id]).length+' / '+T.s.length;
   const ch=T.h.reduce((a,x)=>a+(knowsH(x[0])?x[1]:0),0),tot=T.h.reduce((a,x)=>a+x[1],0);
   $('covH').textContent=Math.round(ch*100)+' %';$('covHP').textContent=tx('des caractères d\'un dialogue, tu les reconnais','of the characters in a conversation, you recognise them');
-  $('covHBar').style.width=Math.min(100,ch/tot*100)+'%';$('topHN').textContent=T.h.filter(x=>S.hz[x[0]]).length+' / '+T.h.length}
+  $('covHBar').style.width=Math.min(100,ch/tot*100)+'%';const D=S.d600||{};$('topHN').textContent=tx(`record ${D.best||0}`,`best ${D.best||0}`)}
 const knowsH=c=>(S.hz[c]&&S.hz[c].box>=2)||knowsW(c);
 function gradeH(c,ok){const nw=!S.hz[c],L=S.hz[c]||(S.hz[c]={box:0,due:dkey()});L.box=ok?(nw?2:Math.min(L.box+1,INT.length-1)):1;L.due=addDays(dkey(),INT[L.box])}
 async function startTop(kind){const T=await topData(),t=dkey();let items;
@@ -1012,7 +1013,7 @@ async function startTop(kind){const T=await topData(),t=dkey();let items;
   else{const due=T.s.filter(id=>S.phr[id]&&S.phr[id].due<=t),nw=T.s.filter(id=>!S.phr[id]);
     items=[...due.slice(0,4),...nw].slice(0,8).map(id=>({t:'card',s:SEB[id],x:{c:id},k:'p'})).filter(q=>q.s)}
   if(!items.length)return;mode='top';Q=items;begin()}
-$('topW').onclick=()=>startTop('w');$('topH').onclick=()=>startTop('h');$('topS').onclick=()=>startTop('s');
+$('topW').onclick=()=>startTop('w');$('topH').onclick=()=>start600();$('topS').onclick=()=>startTop('s');
 MSTEP.card=(q,B)=>{let shown=false;const isW=q.k==='w',isH=q.k==='h',x=q.x,s=q.s;
   if(isH){const draw=()=>{B.innerHTML=kind(IC.pen,tx('Caractère de base','Core character'))+`<div class="glass stage tricard"><div class="hero-han" style="font-size:96px;margin:4px 0 0">${colorHz(x.c)}</div><div class="py">${colorPy(pyOf(x.c))}</div>
       ${shown?`<div class="mean">${esc((S.lang==='en'?x.en:x.fr)||x.fr||x.en)}</div>${x.ex.length?`<p class="meta" style="margin:10px 0 6px">${tx('On le retrouve dans','You find it in')}</p><div style="display:grid;gap:6px">${x.ex.map(w=>`<ion-button color="light" data-w="${esc(w)}" style="justify-content:flex-start;min-height:44px;text-align:left"><b style="font-family:'Noto Serif SC',serif;font-size:20px">${colorHz(w)}</b><span style="color:var(--mute);font-size:14px">${esc(WL[w]?meanW(WL[w]).split(/[,;]/)[0]:'')}</span></ion-button>`).join('')}</div>`:''}`:`<p class="meta">${tx('Tu sais ce que ce caractère veut dire ?','Do you know what this character means?')}</p>`}
@@ -1095,7 +1096,7 @@ async function startReview(){await hskData();mode='review';const wt=['wmean','wf
     ...dueW().slice(0,14).map(w=>({t:wt[Math.random()*wt.length|0],x:WL[w],k:'w'})).filter(q=>q.x),
     ...(await extraData(),dueP().slice(0,6).map(id=>ESS.find(s=>s.id===id)||SEB[id]).filter(Boolean).map(s=>({t:Math.random()<.5?'pmean':'build',x:{c:s.id},s,k:'p'})))]);begin()}
 function begin(){qi=0;n0=Q.filter(q=>!['intro','story','disc','read','chant','pdisc'].includes(q.t)).length;firstOk=0;missed=new Set();$('sClose').classList.remove('hidden');$('session').classList.remove('hidden');step()}
-$('sClose').onclick=()=>{if(qi>=Q.length)return closeSession();
+$('sClose').onclick=()=>{if(qi>=Q.length||mode==='d600'){save();return closeSession()}
   modal(`<h3>Quitter ${mode==='review'?'la révision':mode==='listen'?'l\'écoute':'la leçon'} ?</h3><p>Ta progression dans cette séance sera perdue.</p><div class="pair"><ion-button expand="block" color="light" data-close>Continuer</ion-button><ion-button expand="block" color="danger" fill="outline" id="quitBtn">Quitter</ion-button></div>`,
     ()=>{$('quitBtn').onclick=()=>{closeModal();closeSession()}})};
 function closeSession(){stopChant();try{writer&&writer.cancelQuiz()}catch(e){}$('session').classList.add('hidden');render()}
@@ -1162,7 +1163,7 @@ function finish(){bar();if(mode==='practice')return closeSession();
   const goalHit=before<S.goal&&xpToday()>=S.goal,acc=Math.round(firstOk/Math.max(1,mode==='listen'?Q.length:n0)*100);
   sfx.win();haptic('ok');
   const msg=r.used?'Une protection a sauvé ta série.':r.milestone?'7 jours de suite : tu gagnes une protection de série.':goalHit?'Objectif du jour atteint.':r.changed?'Ta série continue. Reviens demain.':'Continue comme ça.';
-  $('sBody').innerHTML=`<div class="end"><img class="mascot pop" src="img/panda.svg" alt=""><div class="bubble">${pick(CHEER)}</div><div class="badge${r.changed?' fire':''}" style="width:56px;height:56px;border-radius:18px;margin-top:-6px">${r.changed?IC.flame:IC.trophy}</div>
+  $('sBody').innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><div class="badge${r.changed?' fire':''}" style="width:56px;height:56px;border-radius:18px;margin-top:-6px">${r.changed?IC.flame:IC.trophy}</div>
     <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'||mode==='hsk'||mode==='ess'||mode==='sons'?'Leçon terminée':mode==='listen'?'Écoute terminée':mode==='tri'?'Tri terminé':mode==='top'?'Séance terminée':mode==='story'?'Histoire récitée':'Révision terminée'}</h2><p>${msg}</p>
     <div class="kpis"><div class="glass"><b>+10</b><small>points</small></div><div class="glass"><b>${acc}%</b><small>${mode==='listen'?'compris':'du premier coup'}</small></div><div class="glass"><b>${mode==='lesson'?Object.keys(S.learned).length:Object.keys(S.vocab).length}</b><small>${mode==='lesson'?'clés apprises':'mots appris'}</small></div></div></div>`;
   foot(`<ion-button expand="block" id="sDone">Terminer</ion-button>`);$('sDone').onclick=closeSession}
@@ -1209,7 +1210,7 @@ function openAuth(v){$('auth').classList.remove('hidden');const B=$('authBox');
   const pw=(id,ac)=>`<label class="field"><span>Mot de passe</span><div class="pw"><input class="inp" id="${id}" type="password" autocomplete="${ac}"><button type="button" class="icon-btn eye" data-eye="${id}" aria-label="Afficher le mot de passe">${IC.eye}</button></div></label>`;
   const mail=`<label class="field"><span>Courriel</span><input class="inp" id="aMail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></label>`;
   B.innerHTML={
-    welcome:`<img class="mascot" src="img/panda.svg" alt="" style="width:120px;height:120px;margin:0 auto 8px;display:block"><h2 class="at">Pandao</h2><p class="as">Le mandarin du HSK 1 au HSK 6, avec Bao.</p>
+    welcome:`<img class="mascot" src="img/bao.png" alt="" style="width:120px;height:120px;margin:0 auto 8px;display:block"><h2 class="at">Pandao</h2><p class="as">Le mandarin du HSK 1 au HSK 6, avec Bao.</p>
       <ion-button expand="block" type="button" data-a="signup">Créer un compte</ion-button>
       <ion-button expand="block" color="light" type="button" data-a="signin" style="margin-top:10px">J'ai déjà un compte</ion-button>
       <button class="link" type="button" id="aGuest">Continuer sans compte</button>`,
@@ -1223,7 +1224,7 @@ function openAuth(v){$('auth').classList.remove('hidden');const B=$('authBox');
       ${CLOUD?'<button class="link" type="button" data-a="forgot">Mot de passe oublié ?</button>':''}${back}`,
     forgot:`<h2 class="at">Mot de passe oublié</h2><p class="as">Écris ton courriel : tu recevras un lien pour choisir un nouveau mot de passe.</p>
       <form id="aForm" novalidate>${mail}<div class="err" id="aErr"></div><ion-button expand="block" type="submit" id="aGo">Envoyer le lien</ion-button></form>${back}`,
-    sent:`<img class="mascot" src="img/panda.svg" alt="" style="width:96px;height:96px;margin:0 auto 8px;display:block"><h2 class="at">Regarde tes courriels</h2><p class="as">Nous t'avons envoyé un lien. Ouvre-le, puis reviens te connecter.</p>
+    sent:`<img class="mascot" src="img/bao.png" alt="" style="width:96px;height:96px;margin:0 auto 8px;display:block"><h2 class="at">Regarde tes courriels</h2><p class="as">Nous t'avons envoyé un lien. Ouvre-le, puis reviens te connecter.</p>
       <ion-button expand="block" type="button" data-a="signin">Se connecter</ion-button>`}[v];
   translate(B);const f=$('aForm');if(f){const first=f.querySelector('input');setTimeout(()=>first.focus(),50);f.onsubmit=e=>{e.preventDefault();submitAuth(v)}}
   const g=$('aGuest');if(g)g.onclick=()=>{store.set(GUEST,'1');closeAuth();startApp()}}
@@ -1330,17 +1331,41 @@ function closeFil(){$('reader').classList.add('hidden');render()}
 const cssv=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
 const TH=()=>{const ink=cssv('--ion-text-color')||'#000',inkR=cssv('--ion-text-color-rgb')||'0,0,0',pR=cssv('--ion-color-primary-rgb')||'28,28,30';
   return{ink,mute:`rgba(${inkR},.55)`,faint:`rgba(${inkR},.12)`,primary:cssv('--ion-color-primary')||'#1c1c1e',pa:a=>`rgba(${pR},${a})`,t3:cssv('--t3'),t4:cssv('--t4')}};
+/* ---------- défi des 600 : du 1er au 600e caractère sans faute, une erreur et on repart de 0 ---------- */
+const PALIERS=[10,25,50,100,150,200,300,400,500,600];
+const short=t=>String(t||'').replace(/\([^)]*\)/g,'').split(/[,;]/)[0].trim();
+async function start600(){const T=await topData();S.d600=Object.assign({cur:0,best:0,runs:0},S.d600||{});mode='d600';Q=[{t:'run',x:{c:'d600'}}];begin()}
+MSTEP.run=(q,B)=>{const T=TOP,H=T.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=en?(x[3]||x[2]):x[2];return short(t)||String(t).replace(/[()]/g,'').split(/[,;]/)[0].trim()||x[0]};
+  const ask=()=>{if(D.cur>=H.length){won();return}const x=H[D.cur],right=sense(x);
+    const pool=shuffle(H.filter(y=>y[0]!==x[0]&&sense(y)!==right)).slice(0,3),opts=shuffle([x,...pool]);
+    const next=PALIERS.find(p=>p>D.cur)||H.length;$('sBar').style.width=(D.cur/H.length*100)+'%';
+    B.innerHTML=`<div class="run-top"><div><b>${D.cur}</b><small> / ${H.length}</small></div><div class="run-meta">${tx('Palier','Next')} ${next} · ${tx('record','best')} ${D.best}</div></div>
+      <div class="glass stage" style="padding:22px 18px"><div class="hero-han" style="font-size:104px;margin:0">${colorHz(x[0])}</div><div class="py" id="rPy" style="visibility:hidden;margin-top:4px">${colorPy(pyOf(x[0]))}</div></div>
+      <div class="opts" style="grid-template-columns:1fr;margin-top:12px">${opts.map(o=>`<button class="glass opt" data-c="${esc(o[0])}" style="min-height:56px">${esc(sense(o))}</button>`).join('')}</div>`;
+    foot(`<ion-button expand="block" color="light" id="rStop">${tx('Arrêter ici','Stop here')}</ion-button>`);$('rStop').onclick=()=>{save();closeSession()};
+    let locked=false;B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;locked=true;const ok=b.dataset.c===x[0];
+      B.querySelectorAll('.opt').forEach(o=>{if(o.dataset.c===x[0])o.classList.add('ok');else if(o===b)o.classList.add('no')});$('rPy').style.visibility='visible';sayW(x[0]);
+      if(ok){sfx.ok();haptic('ok');gradeH(x[0],true);D.cur++;if(D.cur>D.best)D.best=D.cur;save();const hit=PALIERS.includes(D.cur);
+        setTimeout(()=>hit?palier():ask(),hit?600:650)}
+      else{sfx.no&&sfx.no();haptic('no');gradeH(x[0],false);const lost=D.cur;D.cur=0;D.runs++;save();
+        B.insertAdjacentHTML('beforeend',`<div class="glass" style="padding:16px;margin-top:12px;text-align:center"><b style="font-size:18px">${tx('Retour à 0','Back to 0')}</b><p class="meta" style="margin:4px 0 0">${colorHz(x[0])} = ${esc(sense(x))} · ${tx('tu étais à','you were at')} ${lost} · ${tx('record','best')} ${D.best}</p></div>`);
+        foot(`<div class="pair"><ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button><ion-button expand="block" id="rAgain">${tx('Recommencer','Start again')}</ion-button></div>`);
+        $('rStop').onclick=()=>closeSession();$('rAgain').onclick=ask}}};
+  const palier=()=>{B.innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><h2>${tx('Palier','Milestone')} ${D.cur}</h2><p>${tx('Sans une seule erreur.','Without a single mistake.')}</p></div>`;
+    addXP(10);extendStreak();save();foot(`<ion-button expand="block" id="rGo">${tx('Continuer','Keep going')}</ion-button>`);$('rGo').onclick=ask};
+  const won=()=>{B.innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><h2>600 / 600</h2><p>${tx('Tu connais les 600 caractères de base.','You know all 600 core characters.')}</p></div>`;
+    D.cur=0;save();foot(`<ion-button expand="block" id="rGo">${tx('Terminer','Finish')}</ion-button>`);$('rGo').onclick=()=>closeSession()};
+  ask()};
 /* ---------- mon histoire : la conversation à réciter chaque jour ---------- */
 function renderStoryCard(){const n=(S.story||[]).length,today=(S.story||[]).includes(dkey());
-  $('storyP').textContent=today?tx(`Récitée aujourd'hui · ${n} jour${n>1?'s':''} en tout`,`Recited today · ${n} day${n>1?'s':''} in total`):n?tx(`Récitée ${n} jour${n>1?'s':''} · à réciter aujourd'hui`,`Recited ${n} day${n>1?'s':''} · recite it today`):tx('Les questions qu\'on va te poser et tes réponses, en français, franc-darin et chinois.','The questions people will ask you and your answers, in French, Chinese word order and Chinese.')}
+  $('storyP').textContent=today?tx(`Récitée aujourd'hui · ${n} jour${n>1?'s':''} en tout`,`Recited today · ${n} day${n>1?'s':''} in total`):n?tx(`Récitée ${n} jour${n>1?'s':''} · à réciter aujourd'hui`,`Recited ${n} day${n>1?'s':''} · recite it today`):tx('10 échanges, en chanson ou en conversation','10 exchanges, as a song or a conversation')}
 $('storyBtn').onclick=()=>{haptic();openStory()};
 const lineHTML=(s,me,k)=>`<button class="ln${me?' me':''}" data-k="${k}">${S.lang==='en'?'':''}<div class="pyl">${colorPy(s.py)}</div><div class="zh">${s.tk.map(t=>t[1]?colorTok(t):esc(t[0])).join('')}</div><div class="fdl">${esc(S.lang==='en'?s.tk.filter(t=>t[1]).map(t=>glossTok(t)).join(' '):s.fd)}</div><div class="frl">${esc(S.lang==='en'?s.en:s.fr)}</div></button>`;
 let songOn=false;
 async function openStory(){await extraData();const R=$('readerIn');$('reader').classList.remove('hidden');$('reader').scrollTop=0;
   const M=[tx('Tout','All'),tx('Sans pinyin','No pinyin'),tx('Sans chinois','No Chinese'),tx('Français seul','French only')];
   R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${tx('Fermer','Close')}">${IC.x}</button><span class="sp">${tx('Mon histoire','My story')}</span><span style="width:44px"></span></div>
-    <div class="rd-era">${tx('À réciter chaque jour','Recite it every day')}</div><h2>${tx('Ta conversation, comme une chanson','Your conversation, like a song')}</h2>
-    <p class="note" style="margin-top:-8px">${tx('Écoute-la, répète chaque ligne à voix haute, puis cache le chinois petit à petit. Au bout de quelques semaines, les réponses sortent toutes seules.','Listen, repeat each line out loud, then hide the Chinese little by little. After a few weeks, the answers come out on their own.')}</p>
+    <div class="rd-era">${tx('À réciter chaque jour','Recite it every day')}</div><h2>${tx('Mon histoire','My story')}</h2>
     <div class="seg" id="smask" style="margin:12px 0">${M.map((m,i)=>`<button data-m="${i}" class="${(S.smask||0)===i?'on':''}">${m}</button>`).join('')}</div>
     <div class="pair"><ion-button expand="block" id="song">${IC.music} ${tx('Chanson','Song')}</ion-button><ion-button expand="block" color="light" id="talk">${IC.message} ${tx('Conversation','Conversation')}</ion-button></div>
     <div id="lines" class="m${S.smask||0}">${HIST.map((x,i)=>`<div class="glass ex">${x.q?`<p class="who">${tx('On te dit','They say')}</p>${lineHTML(x.q,false,i+'q')}`:''}<p class="who"${x.q?' style="margin-top:8px"':''}>${x.q?tx('Tu réponds','You answer'):tx('Si tu ne comprends pas','If you don\'t understand')}</p>${lineHTML(x.a,true,i+'a')}</div>`).join('')}</div>`;
@@ -1371,7 +1396,7 @@ MSTEP.talk=(q,B)=>{let shown=false;
 
 /* premier lancement */
 function onboarding(){$('session').classList.remove('hidden');$('sBar').style.width='0';$('sClose').classList.add('hidden');let g=S.goal,b=S.base;
-  const draw=()=>{$('sBody').innerHTML=`<div class="onb"><img class="mascot" src="img/panda.svg" alt="" style="width:140px;height:140px;margin:0 auto 10px"><div class="bubble">Nǐ hǎo ! Moi, c'est Bao.</div><h2>Apprends le mandarin avec Pandao</h2><p>Du HSK 1 au HSK 6 : écouter beaucoup, comprendre, puis parler et écrire. Avec en bonus les 214 clés des caractères.</p>
+  const draw=()=>{$('sBody').innerHTML=`<div class="onb"><img class="mascot" src="img/bao.png" alt="" style="width:140px;height:140px;margin:0 auto 10px"><div class="bubble">Nǐ hǎo ! Moi, c'est Bao.</div><h2>Apprends le mandarin avec Pandao</h2><p>Du HSK 1 au HSK 6 : écouter beaucoup, comprendre, puis parler et écrire. Avec en bonus les 214 clés des caractères.</p>
     <div class="seg" id="onbLang" style="margin:0 auto 6px;width:max-content"><button data-l="fr" class="${S.lang==='fr'?'on':''}">Français</button><button data-l="en" class="${S.lang==='en'?'on':''}">English</button></div>
     <div class="sec" style="text-align:left">Ton niveau</div>
     ${[[1,'Je débute','On commence au HSK 1'],[2,'J\'ai le niveau HSK 1','On commence au HSK 2'],[3,'J\'ai le niveau HSK 2','On commence au HSK 3'],[4,'J\'ai le niveau HSK 3','On commence au HSK 4'],[5,'J\'ai le niveau HSK 4 ou plus','On commence au HSK 5']].map(([v,l,t])=>`<button class="glass goal${b===v?' on':''}" data-b="${v}"><b>${l}</b><small>${t}</small></button>`).join('')}
