@@ -11,7 +11,7 @@ npx cap open ios      # Xcode (Mac obligatoire) → Product > Archive → TestFl
 npx cap open android  # Android Studio → Build > Generate Signed App Bundle (.aab)
 ```
 
-Identifiant : `com.spiralia.cles214` · Nom affiché : **214 clés** · Version 1.0 (build 1) · Android : minSdk 26, targetSdk 37.
+Identifiant : `com.spiralia.cles214` · Nom affiché : **Pandao** (mascotte : Bao le panda) · Version 1.0 (build 1) · Android : minSdk 26, targetSdk 37.
 
 ## 2. Comptes
 
@@ -38,7 +38,7 @@ Réponses aux questionnaires :
 
 ## 4. Fiche du store (FR)
 
-**Nom** : 214 clés – Apprendre le mandarin
+**Nom** : Pandao – Apprendre le mandarin (FR) / Pandao – Learn Mandarin (EN)
 **Sous-titre** (30 car.) : Du HSK 1 au HSK 6
 **Description courte** (Google, 80 car.) : Apprends les 214 clés du chinois : écriture, prononciation, révisions.
 
@@ -50,6 +50,8 @@ Apprends le mandarin du HSK 1 au HSK 6 avec une méthode fondée sur la recherch
 • Plus de 4 000 phrases graduées à écouter : l'app choisit celles dont tu connais au moins 80 % des mots
 • Construire des phrases, répéter après le modèle (shadowing), prononcer au micro avec correction du ton
 • Les 214 clés des caractères : écriture au doigt et histoire de chaque clé
+• Vraies voix enregistrées pour 4 305 mots et 4 354 phrases, utilisables hors ligne
+• Application en français ou en anglais
 
 • Un parcours de 18 unités et 54 leçons courtes
 • L'animation de chaque trait, dans le bon ordre

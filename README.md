@@ -1,4 +1,4 @@
-# Les 214 clés du chinois — jeu pour enfants
+# Pandao — apprendre le mandarin (HSK 1-6 + 214 clés)
 
 Jeu web pour apprendre les 214 clés (radicaux Kangxi), du plus simple (1 trait) au plus dur (17 traits).
 

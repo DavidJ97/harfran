@@ -46,6 +46,11 @@ def fr(word, num=None):
     return ", ".join(dict.fromkeys(senses[:3]))
 
 
+def charwise(w):
+    parts = [fr(c).split(",")[0] for c in w if fr(c)]
+    return " + ".join(parts)
+
+
 words, seen = [], set()
 for lv in range(1, 7):
     for w in json.load(open(f"{HSK}/wordlists/exclusive/new/{lv}.json", encoding="utf-8")):
@@ -54,10 +59,11 @@ for lv in range(1, 7):
             continue
         seen.add(s)
         f0 = w["forms"][0]
-        mean = fr(s, f0["transcriptions"]["numeric"])
-        en = "; ".join(f0["meanings"][:2])
+        mean = fr(s, f0["transcriptions"]["numeric"]) or charwise(s)
+        ms = [re.sub(r"\s*\([^)]*\)", "", m).strip() for m in f0["meanings"] if not re.match(r"(surname|variant of|abbr\.|used in|old variant|see |CL:)", m)]
+        en = "; ".join([m for m in ms if m][:2]) or "; ".join(f0["meanings"][:1])
         words.append({"w": s, "p": f0["transcriptions"]["pinyin"], "n": f0["transcriptions"]["numeric"],
-                      "lv": lv, "fq": w.get("frequency") or 99999, "fr": mean or "", **({} if mean else {"en": en})})
+                      "lv": lv, "fq": w.get("frequency") or 99999, "fr": mean, "en": en})
 # frequent words first inside each level
 words.sort(key=lambda x: (x["lv"], x["fq"]))
 for x in words:
@@ -74,12 +80,11 @@ sents = []
 for s in json.load(open(SEN, encoding="utf-8")):
     if s["hsk_level"] > 6:
         continue
-    toks = [[t["word"], t["pinyin"], fr(t["word"]) or t["gloss_en"]] for t in s["tokens"]]
+    toks = [[t["word"], t["pinyin"], fr(t["word"]) or charwise(t["word"]), t["gloss_en"]] for t in s["tokens"]]
     e = {"id": s["id"], "lv": s["hsk_level"], "t": s["topic"], "zh": s["chinese"], "py": s["pinyin"], "tk": toks}
+    e["en"] = s["translation"]["en"]
     if s["id"] in frs:
         e["fr"] = frs[s["id"]]
-    else:
-        e["en"] = s["translation"]["en"]
     sents.append(e)
 
 json.dump(words, open("www/hsk-words.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

@@ -87,7 +87,7 @@ for i, (c, v) in enumerate(rad.items()):
         shutil.copy(f"{AUDIO}/{a}.mp3", f"{OUT}/audio/{a}.mp3")
     else:
         missing_audio.append(c)
-    items.append({"c": c, "p": v["pinyin"], "f": FIX.get(c, v["name"]["fr"]).strip(),
+    items.append({"c": c, "p": v["pinyin"], "f": FIX.get(c, v["name"]["fr"]).strip(), "fe": v["name"]["en"].strip(),
                   "n": len(data["strokes"]), "k": i + 1, "a": a})
 # étymologie + formes anciennes
 ETY_FR = json.load(open("data/etymologie-fr.json"))
@@ -101,6 +101,8 @@ for it in items:
     e = (mm.get(c) or mm.get(t) or {}).get("etymology") or {}
     if c in ETY_FR:
         it["e"] = ETY_FR[c]; it["et"] = e.get("type", "")
+    if e.get("hint"):
+        it["ee"] = e["hint"].replace("\u00a0", " ")
     it["ini"], it["fin"], it["tone"] = syllable(it["p"])
     g = {}
     for script, r in PICK["map"][c].items():
@@ -124,6 +126,8 @@ subprocess.run(["pyftsubset", HAN_OTF, f"--text={text}", "--flavor=woff2",
 
 lib = open("node_modules/hanzi-writer/dist/hanzi-writer.min.js").read() + "\n" + open("node_modules/pinyin-pro/dist/index.js").read()
 tpl = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", icon, open("app.html").read())
+I18N = json.load(open("data/i18n-en.json", encoding="utf-8"))
+tpl = tpl.replace("/*EN*/", json.dumps(I18N["exact"], ensure_ascii=False)).replace("/*ENR*/", json.dumps(I18N["regex"], ensure_ascii=False))
 out = (tpl.replace("/*LIB*/", lib)
           .replace("/*ITEMS*/", json.dumps(items, ensure_ascii=False))
           .replace("/*STROKES*/", json.dumps(strokes, ensure_ascii=False, separators=(",", ":"))))

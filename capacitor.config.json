@@ -1,11 +1,18 @@
 {
   "appId": "com.spiralia.cles214",
-  "appName": "214 clés",
+  "appName": "Pandao",
   "webDir": "www",
   "backgroundColor": "#0b1026",
-  "ios": { "contentInset": "never", "backgroundColor": "#0b1026" },
-  "android": { "backgroundColor": "#0b1026" },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0b1026"
+  },
+  "android": {
+    "backgroundColor": "#0b1026"
+  },
   "plugins": {
-    "LocalNotifications": { "iconColor": "#F5B942" }
+    "LocalNotifications": {
+      "iconColor": "#F5B942"
+    }
   }
 }

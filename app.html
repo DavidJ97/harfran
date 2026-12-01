@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b1026">
-<title>Les 214 clés du chinois</title>
+<title>Pandao</title>
 <style>
 /* VOICE: calme, sérieux, encourageant · IDEA: un cahier de calligraphie en verre dépoli sous une lumière chaude
    PICTURE: le caractère animé, grand, sur sa grille · COLOUR: nuit d'encre, rouge sceau, or · TYPE: Inter + Noto Serif SC (embarquées)
@@ -47,7 +47,13 @@ main{max-width:640px;margin:0 auto;padding:6px 16px calc(var(--sb) + 104px)}
 .btn.primary:disabled{background:var(--glass2);color:var(--mute);box-shadow:none;cursor:default}
 .btn.wide{width:100%}.btn.danger{color:var(--red)}
 .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--glass2);cursor:pointer;flex:none}
-.today{padding:18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.today{padding:18px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.mascot{display:block;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.today .mascot{width:64px;height:64px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.end .mascot{width:132px;height:132px;margin:0 auto 10px}
+.bubble{position:relative;display:inline-block;padding:10px 14px;border-radius:16px;background:var(--glass2);border:1px solid var(--line);font-weight:600;margin-bottom:14px}
+.empty{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px;margin:12px 4px}.empty img{width:56px;height:56px;flex:none}
 .ring{width:76px;height:76px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{transition:stroke-dashoffset .6s}
@@ -245,6 +251,7 @@ select option{color:#111}
     <div class="glass today">
       <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" stroke="#f5b942" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg><b id="ringTxt">0/20</b></div>
       <div><h2 id="todayT">Objectif du jour</h2><p id="todayP"></p></div>
+      <img class="mascot" src="img/panda.svg" alt="">
     </div>
     <button class="glass next" id="nextBtn"><div class="han" id="nextHan">一</div><div><div class="t" id="nextT"></div><div class="s" id="nextS"></div></div><span class="go">{{i:play}}</span></button>
     <div class="sec">Mandarin · HSK 1 à 6</div>
@@ -276,7 +283,7 @@ select option{color:#111}
     </div>
     <div class="sec" id="knownT">Clés apprises</div>
     <div class="known" id="known"></div>
-    <p class="note" id="knownEmpty">Les clés que tu apprends dans le parcours apparaîtront ici. Chaque clé revient au bon moment pour que tu ne l'oublies pas.</p>
+    <p class="note empty" id="knownEmpty"><img class="mascot" src="img/panda.svg" alt="">Les clés que tu apprends dans le parcours apparaîtront ici. Chaque clé revient au bon moment pour que tu ne l'oublies pas.</p>
   </section>
 
   <section id="v-streak" class="hidden">
@@ -298,6 +305,8 @@ select option{color:#111}
   <section id="v-settings" class="hidden">
     <div class="sec">Apprentissage</div>
     <div class="glass list">
+      <div class="li"><div class="l">Langue<small>Interface et traductions</small></div>
+        <div class="seg" id="langSeg"><button data-l="fr">Français</button><button data-l="en">English</button></div></div>
       <div class="li"><div class="l">Objectif du jour<small>Points à gagner chaque jour</small></div>
         <div class="seg" id="goalSeg"><button data-g="10">10</button><button data-g="20">20</button><button data-g="30">30</button></div></div>
       <div class="li"><div class="l">Sons<small>Prononciation et effets</small></div><button class="sw" id="swSound" aria-label="Sons"></button></div>
@@ -311,13 +320,14 @@ select option{color:#111}
     </div>
     <div class="sec">À propos</div>
     <div class="glass credits">
-      <b>214 clés · Mandarin</b> · version 2.0<br>
+      <b>Pandao</b> · version 2.0<br>
       Ordre des traits : Hanzi Writer (MIT), données Make Me a Hanzi (Arphic Public License).<br>
       Liste des clés et traductions : chinese-radicals, Nicolas Jaussaud.<br>
       Enregistrements audio : mp3-chinese-pinyin-sound (domaine public).<br>
       Vocabulaire HSK : complete-hsk-vocabulary (MIT). Dictionnaire français : CFDICT, Chine-Informations.com (CC BY-SA 3.0). Phrases graduées : hsk-sentences-audio (CC BY-SA 4.0), traductions françaises HSK 1-3 réalisées pour l'app (CC BY-SA 4.0).<br>
       Formes anciennes : hanzi-glyphs-svg (CC0 ; os oraculaires : Li & Bian, CC BY 4.0). Origines : Make Me a Hanzi. Pinyin : pinyin-pro (MIT).<br>
-      Polices : Inter et Noto Serif SC (SIL Open Font License). Icônes : Lucide (ISC).
+      Polices : Inter et Noto Serif SC (SIL Open Font License). Icônes : Lucide (ISC). Mascotte Bao : Fluent Emoji de Microsoft (MIT).<br>
+      Enregistrements : phrases hsk-sentences-audio (CC BY-SA 4.0) ; mots audio-cmn, voix de Yue Tan, Shtooka (CC BY-SA).
     </div>
   </section>
 </main>
@@ -358,7 +368,7 @@ const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacit
 const P=n=>CAP?window.Capacitor.Plugins[n]:null;
 const KEY='cles214.v1';
 let S;
-const fresh=()=>({base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
+const fresh=()=>({lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
 async function load(){let raw=null;try{raw=P('Preferences')?(await P('Preferences').get({key:KEY})).value:localStorage.getItem(KEY)}catch(e){}
   try{S=Object.assign(fresh(),raw?JSON.parse(raw):{})}catch(e){S=fresh()}}
 function save(){const v=JSON.stringify(S);try{P('Preferences')?P('Preferences').set({key:KEY,value:v}):localStorage.setItem(KEY,v)}catch(e){}}
@@ -391,13 +401,26 @@ function grade(c,ok){const L=S.learned[c]||(S.learned[c]={box:0,due:dkey()});L.b
 
 /* sons, voix, vibrations */
 let AC=null,curAudio=null;
-function tone(seq){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;
-  seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.8})}catch(e){}}
+function tone(seq,vol){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();let t=AC.currentTime;
+  seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.8})}catch(e){}}
 const sfx={ok:()=>tone([[660,.12],[990,.22]]),no:()=>tone([[220,.25]]),win:()=>tone([[523,.14],[659,.14],[784,.14],[1047,.35]])};
 function haptic(k){try{const H=P('Haptics');if(!H)return;k==='ok'?H.notification({type:'SUCCESS'}):k==='no'?H.notification({type:'ERROR'}):H.impact({style:'LIGHT'})}catch(e){}}
-function speak(c){if(!S.sound)return;const x=BY[c];try{curAudio&&curAudio.pause()}catch(e){}
-  if(x&&x.a){curAudio=new Audio('audio/'+x.a+'.mp3');curAudio.play().catch(()=>tts(c))}else tts(c)}
-function tts(c){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c);u.lang='zh-CN';u.rate=.7;speechSynthesis.speak(u)}catch(e){}}
+/* lecteur audio : un seul élément <audio>, déverrouillé au premier toucher (iOS / Android / aperçu web) */
+const PLAYER=new Audio();PLAYER.preload='auto';let unlocked=false,curURL=null,AIDX=null;const PACKS={};
+function unlockAudio(){if(unlocked)return;unlocked=true;PLAYER.src='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAACQAABCAARUVFRUVFRUVFRUVdXV1dXV1dXV1dXXR0dHR0dHR0dHR0i4uLi4uLi4uLi4uioqKioqKioqKiorq6urq6urq6urq60dHR0dHR0dHR0dHo6Ojo6Ojo6Ojo6P//////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQD8AAAAAAAAAQgDeb0IwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';PLAYER.play().catch(()=>{});
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}}
+document.addEventListener('pointerdown',e=>{unlockAudio();if(S&&S.sound&&e.target.closest('button'))tone([[1400,.035]],.05)},{capture:true});
+async function aIdx(){if(!AIDX){try{AIDX=await (await fetch('audio-index.json')).json()}catch(e){AIDX={s:{},w:{}}}}return AIDX}
+function packOf(n){return PACKS[n]||(PACKS[n]=fetch('rec/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete PACKS[n];throw e}))}
+async function playSrc(src,rate){PLAYER.pause();PLAYER.src=src;PLAYER.playbackRate=rate||1;try{PLAYER.preservesPitch=true;PLAYER.webkitPreservesPitch=true}catch(e){}
+  try{await PLAYER.play();return true}catch(e){return false}}
+async function playRec(kind,key,rate){try{const e=(await aIdx())[kind][key];if(!e)return false;const buf=await packOf(kind+String(e[0]).padStart(2,'0'));
+  if(curURL)URL.revokeObjectURL(curURL);curURL=URL.createObjectURL(new Blob([buf.slice(e[1],e[1]+e[2])],{type:'audio/mpeg'}));return await playSrc(curURL,rate)}catch(e){return false}}
+function tts(text,rate){const T=P('TextToSpeech');if(T){T.stop().catch(()=>{}).finally(()=>T.speak({text,lang:'zh-CN',rate:rate||1}).catch(()=>{}));return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=(rate||1)*.85;speechSynthesis.speak(u)}catch(e){}}
+async function sayW(w,rate){if(!S.sound)return;if(await playRec('w',w,rate))return;const x=BY[w];if(x&&x.a&&await playSrc('audio/'+x.a+'.mp3',rate))return;tts(w,rate)}
+async function sayS(s,rate){if(!S.sound)return;if(await playRec('s',s.id,rate))return;tts(s.zh,rate)}
+function speak(c){sayW(c)}
 
 /* navigation */
 let view='learn';
@@ -456,11 +479,13 @@ function renderStreak(){
   $('bestN').textContent=S.streak.best;$('frzN').textContent=S.streak.frz;$('daysN').textContent=S.days.length;$('xpN').textContent=S.xp}
 
 function renderSettings(){
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   document.querySelectorAll('#goalSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.g===S.goal));
   $('swSound').classList.toggle('on',S.sound);$('swRem').classList.toggle('on',S.rem);
   if(!$('remHour').options.length)$('remHour').innerHTML=Array.from({length:15},(_,i)=>i+7).map(h=>`<option value="${h}">${h} h</option>`).join('');
   $('remHour').value=S.remHour;
   if(!P('LocalNotifications')){$('remSub').textContent='Disponible dans l\'application mobile';$('swRem').disabled=true;$('remHour').disabled=true}}
+$('langSeg').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.l===S.lang)return;S.lang=b.dataset.l;save();location.reload()};
 $('goalSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.goal=+b.dataset.g;save();render()}};
 $('swSound').onclick=()=>{S.sound=!S.sound;save();render()};
 $('remHour').onchange=()=>{S.remHour=+$('remHour').value;save();if(S.rem)schedule()};
@@ -507,29 +532,29 @@ async function listen(){
   return new Promise((res,rej)=>{const r=new WSR();r.lang='zh-CN';r.maxAlternatives=5;r.interimResults=false;
     r.onresult=e=>res([...e.results[0]].map(a=>a.transcript));r.onerror=e=>rej(e.error);r.onend=()=>res([]);r.start();setTimeout(()=>{try{r.stop()}catch(e){}},4000)})}
 const INI=['zh','ch','sh','b','p','m','f','d','t','n','l','g','k','h','j','q','x','r','z','c','s','y','w'];
-function splitSyl(s){const m=s.match(/^([a-zü]+)(\d)?$/);if(!m)return null;let b=m[1].replace(/ü/g,'v');const i=INI.find(k=>b.startsWith(k))||'';return{ini:i,fin:b.slice(i.length),tone:+(m[2]||5)}}
+function splitSyl(s){const m=s.match(/^([a-zü]+)(\d)?$/);if(!m)return null;let b=m[1].replace(/ü/g,'v');const i=INI.find(k=>b.startsWith(k))||'';return{ini:i,fin:b.slice(i.length),tone:(+m[2]||5)}}
 function analyze(x,matches){let best=null;
   for(const m of matches)for(const ch of (m.match(/[㐀-鿿]/g)||[])){
     const s=splitSyl(pinyinPro.pinyin(ch,{type:'array',toneType:'num',v:true})[0]||'');if(!s)continue;
     const ok={ini:s.ini===x.ini,fin:s.fin===x.fin,tone:s.tone===x.tone},sc=ok.ini+ok.fin+ok.tone*1.1;
     if(!best||sc>best.sc)best={sc,ok,h:s,ch}}
   return best}
-const TONE={1:['1er ton','haut et plat','Chante une note haute et tiens-la, comme un « aaa » de chanteur.',[[0,5],[1,5]]],
+let TONE={1:['1er ton','haut et plat','Chante une note haute et tiens-la, comme un « aaa » de chanteur.',[[0,5],[1,5]]],
   2:['2e ton','qui monte','Monte la voix comme quand tu demandes « Hein ? ».',[[0,3],[1,5]]],
   3:['3e ton','qui descend puis remonte','Descends tout en bas puis remonte un peu, comme un « Ah bon ? » étonné.',[[0,2],[.45,1],[1,4]]],
   4:['4e ton','qui tombe','Fais tomber la voix d\'un coup, comme un ordre : « Non ! ».',[[0,5],[1,1]]],
   5:['ton neutre','léger et court','Dis-le doucement et rapidement, sans forcer.',[[0,3],[.5,3]]]};
-const INI_TIP={zh:'Recourbe le bout de la langue vers le haut du palais, puis dis « dj » sans souffle.',ch:'Langue recourbée vers le palais, comme pour zh, mais avec un fort souffle d\'air : « tch ».',sh:'Langue recourbée vers l\'arrière, et dis « ch » comme dans « chat ».',r:'Langue recourbée, sans toucher le palais : un son entre le « j » de « jour » et le « r » anglais.',
+let INI_TIP={zh:'Recourbe le bout de la langue vers le haut du palais, puis dis « dj » sans souffle.',ch:'Langue recourbée vers le palais, comme pour zh, mais avec un fort souffle d\'air : « tch ».',sh:'Langue recourbée vers l\'arrière, et dis « ch » comme dans « chat ».',r:'Langue recourbée, sans toucher le palais : un son entre le « j » de « jour » et le « r » anglais.',
   z:'Langue derrière les dents du haut : « dz », sans souffle.',c:'« ts » avec un vrai souffle d\'air, comme dans « tsar ».',s:'Un « s » bien net, comme dans « serpent ».',
   j:'Lèvres étirées en sourire, langue à plat contre les dents du bas : un « dj » très doux.',q:'Lèvres en sourire, langue à plat : « tch » doux avec un souffle d\'air.',x:'Lèvres en sourire : un son entre « s » et « ch ».',
   b:'Comme un « p » français, mais sans souffle d\'air.',p:'Un « p » avec un vrai souffle : mets ta main devant la bouche, tu dois sentir l\'air.',d:'Comme un « t » français, sans souffle.',t:'Un « t » avec un souffle d\'air bien fort.',g:'Comme un « k » français, sans souffle.',k:'Un « k » avec un souffle d\'air bien fort.',
   h:'Un léger raclement au fond de la gorge, comme la « jota » espagnole.',f:'Comme le « f » français.',m:'Comme le « m » français.',n:'Le bout de la langue touche derrière les dents du haut : « n ».',l:'Comme le « l » français.',
   y:'Commence comme un « i » très court.',w:'Commence comme un « ou » très court.','':'Commence directement par la voyelle, sans consonne avant.'};
-const FIN_TIP={v:'Dis « u » comme dans « lune » : lèvres en rond et langue en avant.',u:'Dis « ou » comme dans « loup ».',e:'Un « eu » ouvert, qui vient du fond de la gorge.',i:'Dis « i » comme dans « lit ».',ou:'Dis « o » puis glisse vers « ou ».',ao:'Dis « a » puis glisse vers « o » : « a-o ».',ai:'Dis « aï » comme dans « ail ».',ei:'Dis « éi » comme dans « soleil ».',
+let FIN_TIP={v:'Dis « u » comme dans « lune » : lèvres en rond et langue en avant.',u:'Dis « ou » comme dans « loup ».',e:'Un « eu » ouvert, qui vient du fond de la gorge.',i:'Dis « i » comme dans « lit ».',ou:'Dis « o » puis glisse vers « ou ».',ao:'Dis « a » puis glisse vers « o » : « a-o ».',ai:'Dis « aï » comme dans « ail ».',ei:'Dis « éi » comme dans « soleil ».',
   ie:'Dis « yé ».',uo:'Dis « ouo », comme « ou » puis « o ».',an:'« an » qui finit avec la langue collée derrière les dents, comme « ane ».',en:'« eun » qui finit avec la langue derrière les dents.',in:'« ine » avec la langue derrière les dents.',
   ang:'« ang » qui reste au fond du nez, la bouche ouverte : ne colle pas la langue.',eng:'« eung » au fond du nez, bouche ouverte.',ing:'« ing » comme dans « parking ».',ong:'« oung » au fond du nez.',iu:'Dis « i-ou ».',ui:'Dis « ouéi ».',un:'Dis « ouen ».',ia:'Dis « ia ».',iao:'Dis « iao ».',ian:'Dis « iène ».',iang:'Dis « iang ».',ve:'Dis « u » de « lune » puis « é ».',van:'Dis « u » de « lune » puis « ène ».',uan:'Dis « ouane ».',uang:'Dis « ouang ».',ua:'Dis « oua ».',uai:'Dis « ouaï ».',a:'Un « a » bien ouvert.',o:'Un « o » bien rond, avec un petit « ou » au début.'};
 const fmtSyl=s=>(s.ini+s.fin).replace(/v/g,'ü');
-function finTip(x){if(x.fin==='i'&&['z','c','s','zh','ch','sh','r'].includes(x.ini))return'Ici, le « i » ne se dit pas « i » : garde la langue en place après la consonne et fais juste vibrer la voix.';return FIN_TIP[x.fin]||`Écoute le modèle et répète lentement la fin du son : « ${x.fin.replace(/v/g,'ü')} ».`}
+function finTip(x){const en=S.lang==='en';if(x.fin==='i'&&['z','c','s','zh','ch','sh','r'].includes(x.ini))return en?TIPS_EN.FINI:'Ici, le « i » ne se dit pas « i » : garde la langue en place après la consonne et fais juste vibrer la voix.';return FIN_TIP[x.fin]||(en?TIPS_EN.FINDEF(x.fin.replace(/v/g,'ü')):`Écoute le modèle et répète lentement la fin du son : « ${x.fin.replace(/v/g,'ü')} ».`)}
 function contour(exp,heard){const pt=p=>p.map(([a,b])=>`${10+a*180},${100-b*18}`).join(' ');
   return `<svg class="contour" viewBox="0 0 200 110">${[1,2,3,4,5].map(l=>`<line x1="10" x2="190" y1="${100-l*18}" y2="${100-l*18}" stroke="rgba(255,255,255,.1)"/>`).join('')}
   ${heard&&heard!==exp?`<polyline points="${pt(TONE[heard][3])}" fill="none" stroke="#ff5a6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10"/>`:''}
@@ -540,7 +565,7 @@ function speakStep(x,B,q){let tries=0;
     <div class="say-target"><div class="hz">${x.c}</div><div><div class="py">${esc(x.p)}</div><button class="btn" id="spModel" style="min-height:40px;margin-top:6px">${IC.vol} Modèle</button></div></div>`;
   const idle=(msg)=>{B.innerHTML=head+`<button class="mic" id="micBtn" aria-label="Parler">${IC.mic}</button><div class="mic-l" id="micL">${msg||'Touche le micro, puis parle'}</div>`;
     $('spModel').onclick=()=>speak(x.c);$('micBtn').onclick=go_};
-  const go_=async()=>{const m=$('micBtn');if(m.classList.contains('on'))return;try{curAudio&&curAudio.pause()}catch(e){}
+  const go_=async()=>{const m=$('micBtn');if(m.classList.contains('on'))return;try{PLAYER.pause()}catch(e){}
     m.classList.add('on');$('micL').textContent='Je t\'écoute…';haptic();let res;
     try{res=await listen()}catch(e){idle(e==='refus'?'Autorise le micro dans les réglages du téléphone.':'Le micro n\'est pas disponible ici.');return}
     tries++;const a=analyze(x,res);
@@ -573,24 +598,21 @@ function coverage(s){let k=0,n=0;for(const t of s.tk){if(PUNCT.test(t[0]))contin
 function ctxFor(w,n){return (TIDX[w]||[]).map(i=>SE[i]).map(s=>({s,u:s.tk.filter(t=>t[0]!==w&&!isKnown(t[0])).length,l:s.tk.length})).sort((a,b)=>a.u-b.u||a.l-b.l).slice(0,n).map(o=>o.s)}
 function curLv(){let lv=Math.max(1,S.base);for(let l=1;l<=6;l++)if((S.hl[l]||0)>0&&l>lv)lv=l;while(lv<6&&HL[lv]&&(S.hl[lv]||0)>=lessonsOf(lv))lv++;return lv}
 const knownCount=()=>W?W.filter(x=>isKnown(x.w)).length:Object.keys(S.vocab).length;
-const tr=s=>s.fr?esc(s.fr):`${esc(s.en)} <small>(traduction anglaise)</small>`;
-const meanW=w=>w.fr||w.en||'';
-const firstW=w=>meanW(w).split(/[,;]/)[0].trim();
+const tr=s=>S.lang==='en'?esc(s.en):s.fr?esc(s.fr):`<small>Mot à mot :</small> ${s.tk.map(t=>esc(t[2].split(',')[0])).join(' · ')}`;
+const meanW=w=>(S.lang==='en'?w.en:w.fr)||w.fr||w.en||'';
+const firstW=w=>meanW(w).replace(/\([^)]*\)/g,'').split(/[,;]/)[0].trim()||meanW(w).replace(/[()]/g,'').split(/[,;]/)[0].trim();
 function dueW(){const t=dkey();return Object.keys(S.vocab).filter(w=>S.vocab[w].due<=t)}
 function gradeW(w,ok){const L=S.vocab[w]||(S.vocab[w]={box:0,due:dkey()});L.box=ok?Math.min(L.box+1,INT.length-1):1;L.due=addDays(dkey(),INT[L.box])}
-function say(text,rate){if(!S.sound)return;try{curAudio&&curAudio.pause()}catch(e){}const T=P('TextToSpeech');
-  if(T){T.stop().catch(()=>{}).finally(()=>T.speak({text,lang:'zh-CN',rate:rate||1}).catch(()=>{}));return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=(rate||1)*.85;speechSynthesis.speak(u)}catch(e){}}
 function sentHTML(s,hl){return `<div class="sent">${s.tk.map((t,i)=>PUNCT.test(t[0])?'':`<button class="tok${t[0]===hl?' hl':''}${t[0]!==hl&&!isKnown(t[0])?' nw':''}" data-i="${i}"><small>${esc(t[1])}</small>${esc(t[0])}</button>`).join('')}</div>`}
 function bindTokens(box,s){box.querySelector('.sent').onclick=e=>{const b=e.target.closest('.tok');if(!b)return;const t=s.tk[+b.dataset.i],w=WL[t[0]];
-  box.querySelectorAll('.tok').forEach(o=>o.classList.remove('on'));b.classList.add('on');say(t[0]);
+  box.querySelectorAll('.tok').forEach(o=>o.classList.remove('on'));b.classList.add('on');sayW(t[0]);
   const add=w&&!S.vocab[w.w]&&!isKnown(w.w);
-  box.querySelector('.tokinfo').innerHTML=`<b>${esc(t[0])}</b><span class="py2">${esc(t[1])}</span>${esc(w?meanW(w):t[2])}${w?` <small style="color:var(--mute)">· HSK ${w.lv}</small>`:''}${add?`<div style="margin-top:8px"><button class="btn" id="addW" style="min-height:40px">${IC.plus} Ajouter à mes révisions</button></div>`:''}`;
+  box.querySelector('.tokinfo').innerHTML=`<b>${esc(t[0])}</b><span class="py2">${esc(t[1])}</span>${esc(w?meanW(w):(S.lang==='en'?t[3]:t[2]))}${w?` <small style="color:var(--mute)">· HSK ${w.lv}</small>`:''}${add?`<div style="margin-top:8px"><button class="btn" id="addW" style="min-height:40px">${IC.plus} Ajouter à mes révisions</button></div>`:''}`;
   const a=box.querySelector('#addW');if(a)a.onclick=()=>{S.vocab[w.w]={box:1,due:addDays(dkey(),1)};save();a.outerHTML='<small style="color:var(--ok)">Ajouté aux révisions</small>';b.classList.remove('nw')}}}
 function ctxBox(s,hl,opt={}){return `<div class="glass ctx${opt.blur?' blurred':''}" id="ctx">${sentHTML(s,hl)}<div class="tokinfo"></div>
   <div class="tools" style="flex-wrap:wrap"><button class="btn" id="sSay">${IC.vol} Phrase</button><button class="btn" id="sSlow">${IC.snail} Lent</button>${opt.blur?`<button class="btn" id="sShow">${IC.eye} Texte</button>`:''}<button class="btn" id="sTr">${IC.languages} Sens</button></div>
   <p class="trans hidden" id="trans">${tr(s)}</p></div>`}
-function bindCtx(s){const c=$('ctx');bindTokens(c,s);$('sSay').onclick=()=>say(s.zh);$('sSlow').onclick=()=>say(s.zh,.6);$('sTr').onclick=()=>$('trans').classList.toggle('hidden');
+function bindCtx(s){const c=$('ctx');bindTokens(c,s);$('sSay').onclick=()=>sayS(s);$('sSlow').onclick=()=>sayS(s,.7);$('sTr').onclick=()=>$('trans').classList.toggle('hidden');
   if($('sShow'))$('sShow').onclick=()=>{c.classList.remove('blurred');$('sShow').remove()}}
 function wdis(w,n){const pool=(HL[w.lv]||W).filter(y=>y.w!==w.w&&firstW(y)!==firstW(w)&&y.w.length===w.w.length);return shuffle(pool.length>=n?pool:W.filter(y=>y.w!==w.w)).slice(0,n)}
 function syls(t){return pinyinPro.pinyin(t.replace(/[^㐀-鿿]/g,''),{type:'array',toneType:'num',v:true}).map(splitSyl).filter(Boolean)}
@@ -599,19 +621,19 @@ const MSTEP={
   disc(q,B){const w=q.x,s=q.s;
     B.innerHTML=kind(IC.sparkles,`Nouveau mot · HSK ${w.lv}`)+`<div class="glass stage"><div class="hero-han" style="font-size:${w.w.length>2?56:76}px;margin:0">${esc(w.w)}</div><div class="py">${esc(w.p)}</div><div class="mean">${esc(meanW(w))}</div>
       <div class="tools"><button class="btn" id="wSay">${IC.vol} Écouter</button></div></div>${s?`<div class="sec">En contexte</div>${ctxBox(s,w.w)}`:''}`;
-    $('wSay').onclick=()=>say(w.w);if(s)bindCtx(s);setTimeout(()=>say(w.w),250);
+    $('wSay').onclick=()=>sayW(w.w);if(s)bindCtx(s);setTimeout(()=>sayW(w.w),250);
     foot(`<button class="btn primary wide" id="sNext">Continuer</button>`);$('sNext').onclick=()=>{qi++;step()}},
   wmean(q,B){const w=q.x;chooseW(B,q,kind(IC.book,'Comprendre')+`<h2 class="prompt">Que veut dire ce mot ?</h2><div class="hero-han" style="font-size:72px">${esc(w.w)}</div>`,o=>esc(firstW(o)),false)},
   wfr(q,B){const w=q.x;chooseW(B,q,kind(IC.book,'Reconnaître')+`<h2 class="prompt">Comment dit-on « ${esc(firstW(w))} » ?</h2>`,o=>esc(o.w),true)},
-  wlisten(q,B){const w=q.x;chooseW(B,q,kind(IC.ear,'Écouter')+`<h2 class="prompt">Quel mot entends-tu ?</h2><button class="listen" id="lBtn" aria-label="Écouter">${IC.vol}</button>`,o=>esc(o.w),true);$('lBtn').onclick=()=>say(w.w);setTimeout(()=>say(w.w),250)},
+  wlisten(q,B){const w=q.x;chooseW(B,q,kind(IC.ear,'Écouter')+`<h2 class="prompt">Quel mot entends-tu ?</h2><button class="listen" id="lBtn" aria-label="Écouter">${IC.vol}</button>`,o=>esc(o.w),true);$('lBtn').onclick=()=>sayW(w.w);setTimeout(()=>sayW(w.w),250)},
   build(q,B){const s=q.s,words=s.tk.map(t=>t[0]).filter(t=>!PUNCT.test(t)),tiles=shuffle(words.map((t,i)=>({t,i})));let ans=[];
-    B.innerHTML=kind(IC.puzzle,'Construire la phrase')+`<h2 class="prompt">Dis en chinois : « ${s.fr?esc(s.fr):esc(s.en)} »</h2><div class="answer" id="ans"></div><div class="tiles" id="tiles">${tiles.map((o,k)=>`<button class="tile" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>`;
+    B.innerHTML=kind(IC.puzzle,'Construire la phrase')+`<h2 class="prompt">Dis en chinois : « ${S.lang==='en'?esc(s.en):s.fr?esc(s.fr):s.tk.map(t=>esc(t[2].split(',')[0])).join(' · ')} »</h2><div class="answer" id="ans"></div><div class="tiles" id="tiles">${tiles.map((o,k)=>`<button class="tile" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>`;
     const draw=()=>{$('ans').innerHTML=ans.map((k,j)=>`<button class="tile" data-j="${j}">${esc(tiles[k].t)}</button>`).join('');
       $('tiles').querySelectorAll('.tile').forEach(b=>b.classList.toggle('used',ans.includes(+b.dataset.k)));$('chk').disabled=ans.length!==tiles.length};
     foot(`<button class="btn primary wide" id="chk" disabled>Vérifier</button>`);
-    $('tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.classList.contains('used'))return;haptic();ans.push(+b.dataset.k);say(tiles[+b.dataset.k].t);draw()};
+    $('tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.classList.contains('used'))return;haptic();ans.push(+b.dataset.k);sayW(tiles[+b.dataset.k].t);draw()};
     $('ans').onclick=e=>{const b=e.target.closest('.tile');if(!b||$('chk').dataset.done)return;ans.splice(+b.dataset.j,1);draw()};
-    $('chk').onclick=()=>{$('chk').dataset.done=1;const ok=ans.map(k=>tiles[k].t).join('')===words.join('');$('ans').classList.add(ok?'ok':'no');say(s.zh);
+    $('chk').onclick=()=>{$('chk').dataset.done=1;const ok=ans.map(k=>tiles[k].t).join('')===words.join('');$('ans').classList.add(ok?'ok':'no');sayS(s);
       answer(ok,q.x,ok?`${s.zh}`:`La bonne phrase : ${s.zh}`)}},
   shadow(q,B){const s=q.s,target=s.zh.replace(/[^㐀-鿿]/g,'');let tries=0;
     const head=kind(IC.repeat,'Répéter (shadowing)')+`<h2 class="prompt">Écoute, puis répète la phrase</h2>${ctxBox(s,null)}`;
@@ -627,10 +649,10 @@ const MSTEP={
         <p>${ok?'Très bien. Répète-la encore une fois en suivant le rythme du modèle.':`À retravailler : ${miss.slice(0,6).map(c=>`${c} (${pinyinPro.pinyin(c)})`).join(', ')}. Écoute la version lente, puis réessaie.`}</p><p style="color:var(--mute)">On a entendu : « ${esc(best.h||'—')} »</p></div>`;
       bindCtx(s);foot(`<div class="pair"><button class="btn wide" id="spAgain">${IC.mic} Réessayer</button><button class="btn primary wide" id="sNext">Continuer</button></div>`);
       $('spAgain').onclick=()=>{foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};idle()};$('sNext').onclick=()=>{qi++;step()}};
-    idle();foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>say(s.zh),300)},
+    idle();foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>sayS(s),300)},
   wspeak(q,B){const w=q.x,T=syls(w.w);let tries=0;
     const head=kind(IC.mic,'Prononciation')+`<h2 class="prompt">Dis ce mot à voix haute</h2><div class="say-target"><div class="hz" style="font-size:${w.w.length>2?48:72}px">${esc(w.w)}</div><div><div class="py">${esc(w.p)}</div><button class="btn" id="spModel" style="min-height:40px;margin-top:6px">${IC.vol} Modèle</button></div></div>`;
-    const idle=m=>{B.innerHTML=head+`<button class="mic" id="micBtn" aria-label="Parler">${IC.mic}</button><div class="mic-l" id="micL">${m||'Touche le micro, puis parle'}</div>`;$('spModel').onclick=()=>say(w.w);$('micBtn').onclick=go_};
+    const idle=m=>{B.innerHTML=head+`<button class="mic" id="micBtn" aria-label="Parler">${IC.mic}</button><div class="mic-l" id="micL">${m||'Touche le micro, puis parle'}</div>`;$('spModel').onclick=()=>sayW(w.w);$('micBtn').onclick=go_};
     const go_=async()=>{const m=$('micBtn');if(m.classList.contains('on'))return;m.classList.add('on');$('micL').textContent='Je t\'écoute…';let res;
       try{res=await listen()}catch(e){idle(e==='refus'?'Autorise le micro dans les réglages du téléphone.':'Le micro n\'est pas disponible ici.');return}
       let best=null;for(const r of res){const H=syls(r);if(!H.length)continue;
@@ -646,13 +668,13 @@ const MSTEP={
         if(!bad.ok.tone)tip+=`<p><b>Ton de « ${fmtSyl(t)} »</b> : tu as fait le ${TONE[h.tone][0]}, il faut le ${TONE[t.tone][0]} (${TONE[t.tone][1]}). ${esc(TONE[t.tone][2])}</p>${contour(t.tone,h.tone)}`}
       B.innerHTML=head+`<div class="sylls">${best.cmp.map(c=>{const g=c.ok.ini&&c.ok.fin&&c.ok.tone;return `<div class="syl ${g?'y':'n'}"><b>${fmtSyl(c.t)}${c.t.tone}</b><small>${c.h?'entendu : '+fmtSyl(c.h)+c.h.tone:'non entendu'}</small></div>`}).join('')}</div>
         <div class="glass tips">${all?`<h4 style="color:var(--ok)">Parfait, on a bien entendu « ${esc(w.p)} »</h4>`:`<h4>Presque. Voici quoi corriger :</h4>${tip}`}</div>`;
-      $('spModel').onclick=()=>say(w.w);
+      $('spModel').onclick=()=>sayW(w.w);
       foot(`<div class="pair"><button class="btn wide" id="spAgain">${IC.mic} Réessayer</button><button class="btn primary wide" id="sNext">Continuer</button></div>`);
       $('spAgain').onclick=()=>{foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};idle()};$('sNext').onclick=()=>{qi++;step()}};
-    idle();foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>say(w.w),250)},
+    idle();foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>sayW(w.w),250)},
   read(q,B){const s=q.s,blur=S.lmode==='audio';
     B.innerHTML=kind(IC.headphones,`Écoute · HSK ${s.lv} · ${Math.round(coverage(s)*100)} % de mots connus`)+`<h2 class="prompt">${blur?'Écoute d\'abord. Tu comprends ?':'Lis et écoute. Tu comprends ?'}</h2>`+ctxBox(s,null,{blur});
-    bindCtx(s);setTimeout(()=>say(s.zh),300);
+    bindCtx(s);setTimeout(()=>sayS(s),300);
     foot(`<div class="pair"><button class="btn wide" id="rNo">Pas compris</button><button class="btn primary wide" id="rYes">Compris</button></div>`);
     const done=ok=>{S.seen.push(s.id);if(S.seen.length>800)S.seen=S.seen.slice(-800);S.heard=(S.heard||0)+1;if(ok)firstOk++;if(!ok)$('trans').classList.remove('hidden');
       if(!ok){foot(`<button class="btn primary wide" id="sNext">Continuer</button>`);$('sNext').onclick=()=>{qi++;step()};$('ctx').classList.remove('blurred')}else{qi++;step()}};
@@ -664,7 +686,7 @@ function chooseW(B,q,head,label,han){const w=q.x,opts=shuffle([w,...wdis(w,3)]);
   B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;haptic();B.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;$('chk').disabled=false};
   $('chk').onclick=()=>{if(!sel||locked)return;locked=true;const ok=sel===w.w;
     B.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');if(o.dataset.v===w.w)o.classList.add('ok');else if(o.dataset.v===sel)o.classList.add('no')});
-    say(w.w);answer(ok,w,`${w.w} · ${w.p} · ${firstW(w)}`)}}
+    sayW(w.w);answer(ok,w,`${w.w} · ${w.p} · ${firstW(w)}`)}}
 function lcsMask(a,b){const A=[...a],Bc=[...b],n=A.length,m=Bc.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=A[i]===Bc[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
   const mask=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(A[i]===Bc[j]){mask[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return mask}
@@ -699,6 +721,26 @@ async function renderListen(){await hskData();document.querySelectorAll('#lsMode
   $('lsP').textContent=n>=5?`${n} phrases sont prêtes pour toi : tu y connais au moins 80 % des mots.`:`Fais encore quelques leçons : les phrases se débloquent quand tu connais au moins 80 % de leurs mots.`}
 $('lsMode').onclick=e=>{const b=e.target.closest('button');if(b){S.lmode=b.dataset.m;save();renderListen()}};
 $('lsBtn').onclick=()=>startListen();
+
+/* ---------- langue : interface et contenus dans une seule langue ---------- */
+const TIPS_EN={TONE:{1:['1st tone','high and flat','Sing a high note and hold it, like a long "aaah".'],2:['2nd tone','rising','Raise your voice like when you ask "Huh?".'],3:['3rd tone','dipping then rising','Go all the way down, then come back up a little, like a surprised "Oh really?".'],4:['4th tone','falling','Drop your voice sharply, like a firm "No!".'],5:['neutral tone','light and short','Say it softly and quickly, without stress.']},
+ INI:{zh:'Curl the tip of your tongue up to the roof of your mouth and say "j" with no puff of air.',ch:'Tongue curled up like zh, but with a strong puff of air: "ch".',sh:'Tongue curled back, then say "sh" as in "shoe".',r:'Tongue curled back without touching the roof: between the "s" of "measure" and an English "r".',z:'Tongue behind the upper teeth: "dz", no puff of air.',c:'"ts" with a real puff of air, as in "cats".',s:'A clear "s" as in "sun".',j:'Lips spread in a smile, tongue flat behind the lower teeth: a very soft "j".',q:'Lips in a smile, tongue flat: a soft "ch" with a puff of air.',x:'Lips in a smile: a sound between "s" and "sh".',b:'Like an English "p" in "spin": no puff of air.',p:'A "p" with a real puff of air: put your hand in front of your mouth, you should feel it.',d:'Like the "t" in "stop": no puff of air.',t:'A "t" with a strong puff of air.',g:'Like the "k" in "skin": no puff of air.',k:'A "k" with a strong puff of air.',h:'A light rasp at the back of the throat, like the Spanish "j".',f:'Like the English "f".',m:'Like the English "m".',n:'The tip of the tongue touches behind the upper teeth: "n".',l:'Like the English "l".',y:'Start with a very short "ee".',w:'Start with a very short "oo".','':'Start directly with the vowel, no consonant before it.'},
+ FIN:{v:'Say "ee" with rounded lips, like the French "u" in "lune".',u:'Say "oo" as in "food".',e:'An open "uh", coming from the back of the throat.',i:'Say "ee" as in "see".',ou:'Say "o" then glide to "oo".',ao:'Say "a" then glide to "o", like "ow" in "cow".',ai:'Say "eye".',ei:'Say "ay" as in "day".',ie:'Say "yeh".',uo:'Say "wo".',an:'"an" ending with the tongue behind the teeth.',en:'"un" ending with the tongue behind the teeth.',in:'"een" with the tongue behind the teeth.',ang:'"ahng" at the back of the nose, mouth open: don\'t touch the roof with your tongue.',eng:'"ung" at the back of the nose, mouth open.',ing:'"ing" as in "sing".',ong:'"oong" at the back of the nose.',iu:'Say "yo".',ui:'Say "way".',un:'Say "wun".',ia:'Say "ya".',iao:'Say "yow".',ian:'Say "yen".',iang:'Say "yahng".',ve:'Say the rounded "ü" then "eh".',van:'Say the rounded "ü" then "en".',uan:'Say "wan".',uang:'Say "wahng".',ua:'Say "wa".',uai:'Say "why".',a:'A wide-open "ah".',o:'A round "o", with a small "w" at the start.'},
+ FINI:'Here the "i" is not "ee": keep your tongue where the consonant was and just let your voice buzz.',FINDEF:f=>`Listen to the model and slowly repeat the end of the sound: "${f}".`};
+const TIPS_FR={TONE:null,INI:null,FIN:null};
+function applyLang(){const en=S.lang==='en';document.documentElement.lang=en?'en':'fr';
+  if(!TIPS_FR.TONE){TIPS_FR.TONE=JSON.parse(JSON.stringify(TONE));TIPS_FR.INI=INI_TIP;TIPS_FR.FIN=FIN_TIP}
+  for(const k of [1,2,3,4,5]){const src=en?TIPS_EN.TONE[k]:TIPS_FR.TONE[k];TONE[k][0]=src[0];TONE[k][1]=src[1];TONE[k][2]=src[2]}
+  INI_TIP=en?TIPS_EN.INI:TIPS_FR.INI;FIN_TIP=en?TIPS_EN.FIN:TIPS_FR.FIN;
+  ITEMS.forEach(x=>{if(x.ffr==null){x.ffr=x.f;x.efr=x.e}x.f=en?(x.fe||x.ffr):x.ffr;x.e=en?x.ee:x.efr});
+  translate(document.body)}
+const EN=/*EN*/;
+const ENR=/*ENR*/.map(([a,b])=>[new RegExp('^'+a+'$'),b]);
+function trText(v){const k=v.trim();if(!k)return v;let r=EN[k];if(r==null)for(const[re,rp]of ENR){if(re.test(k)){r=k.replace(re,rp);break}}return r==null?v:v.replace(k,r)}
+function translate(root){if(!S||S.lang!=='en'||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const v=n.nodeValue;if(/[A-Za-zÀ-ÿ]/.test(v)&&!(n.parentElement&&n.parentElement.closest('.sent,.hz,.hero-han,.py,script,style'))){const r=trText(v);if(r!==v)n.nodeValue=r}}
+  if(root.querySelectorAll)root.querySelectorAll('[aria-label]').forEach(e=>{const r=trText(e.getAttribute('aria-label'));e.setAttribute('aria-label',r)})}
+new MutationObserver(ms=>{if(!S||S.lang!=='en')return;for(const m of ms)m.addedNodes.forEach(n=>translate(n.nodeType===3?n.parentElement:n))}).observe(document.body,{childList:true,subtree:true});
 
 /* séances : leçon ou révision */
 let Q=[],qi=0,n0=0,mode='',lessonIdx=0,firstOk=0,writer=null,missed=new Set();
@@ -775,25 +817,28 @@ function finish(){bar();if(mode==='practice')return closeSession();
   const goalHit=before<S.goal&&xpToday()>=S.goal,acc=Math.round(firstOk/Math.max(1,mode==='listen'?Q.length:n0)*100);
   sfx.win();haptic('ok');
   const msg=r.used?'Une protection a sauvé ta série.':r.milestone?'7 jours de suite : tu gagnes une protection de série.':goalHit?'Objectif du jour atteint.':r.changed?'Ta série continue. Reviens demain.':'Continue comme ça.';
-  $('sBody').innerHTML=`<div class="end"><div class="badge${r.changed?' fire':''} pop">${r.changed?IC.flame:IC.trophy}</div>
+  $('sBody').innerHTML=`<div class="end"><img class="mascot pop" src="img/panda.svg" alt=""><div class="bubble">${pick(CHEER)}</div><div class="badge${r.changed?' fire':''}" style="width:56px;height:56px;border-radius:18px;margin-top:-6px">${r.changed?IC.flame:IC.trophy}</div>
     <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'||mode==='hsk'?'Leçon terminée':mode==='listen'?'Écoute terminée':'Révision terminée'}</h2><p>${msg}</p>
     <div class="kpis"><div class="glass"><b>+10</b><small>points</small></div><div class="glass"><b>${acc}%</b><small>${mode==='listen'?'compris':'du premier coup'}</small></div><div class="glass"><b>${mode==='lesson'?Object.keys(S.learned).length:Object.keys(S.vocab).length}</b><small>${mode==='lesson'?'clés apprises':'mots appris'}</small></div></div></div>`;
   foot(`<button class="btn primary wide" id="sDone">Terminer</button>`);$('sDone').onclick=closeSession}
 
+const CHEER=['Bravo !','Super !','Génial !','Bien joué !','Continue comme ça !'];const pick=a=>a[Math.random()*a.length|0];
 /* premier lancement */
 function onboarding(){$('session').classList.remove('hidden');$('sBar').style.width='0';$('sClose').classList.add('hidden');let g=S.goal,b=S.base;
-  const draw=()=>{$('sBody').innerHTML=`<div class="onb"><div class="seal">中</div><h2>Apprends le mandarin</h2><p>Du HSK 1 au HSK 6 : écouter beaucoup, comprendre, puis parler et écrire. Avec en bonus les 214 clés des caractères.</p>
+  const draw=()=>{$('sBody').innerHTML=`<div class="onb"><img class="mascot" src="img/panda.svg" alt="" style="width:140px;height:140px;margin:0 auto 10px"><div class="bubble">Nǐ hǎo ! Moi, c'est Bao.</div><h2>Apprends le mandarin avec Pandao</h2><p>Du HSK 1 au HSK 6 : écouter beaucoup, comprendre, puis parler et écrire. Avec en bonus les 214 clés des caractères.</p>
+    <div class="seg" id="onbLang" style="margin:0 auto 6px;width:max-content"><button data-l="fr" class="${S.lang==='fr'?'on':''}">Français</button><button data-l="en" class="${S.lang==='en'?'on':''}">English</button></div>
     <div class="sec" style="text-align:left">Ton niveau</div>
     ${[[1,'Je débute','On commence au HSK 1'],[2,'J\'ai le niveau HSK 1','On commence au HSK 2'],[3,'J\'ai le niveau HSK 2','On commence au HSK 3'],[4,'J\'ai le niveau HSK 3','On commence au HSK 4'],[5,'J\'ai le niveau HSK 4 ou plus','On commence au HSK 5']].map(([v,l,t])=>`<button class="glass goal${b===v?' on':''}" data-b="${v}"><b>${l}</b><small>${t}</small></button>`).join('')}
     <div class="sec" style="text-align:left">Combien de temps par jour ?</div>
     ${[[10,'Tranquille','1 séance · 5 min'],[20,'Régulier','2 séances · 10 min'],[30,'Sérieux','3 séances · 15 min']].map(([v,l,t])=>`<button class="glass goal${g===v?' on':''}" data-g="${v}"><b>${l}</b><small>${t}</small></button>`).join('')}</div>`;
     $('sBody').querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{g=+x.dataset.g;haptic();draw()});
-    $('sBody').querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{b=+x.dataset.b;haptic();draw()})};
+    $('sBody').querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{b=+x.dataset.b;haptic();draw()});
+    $('onbLang').onclick=e=>{const x=e.target.closest('button');if(!x||x.dataset.l===S.lang)return;S.lang=x.dataset.l;save();location.reload()}};
   draw();foot(`<button class="btn primary wide" id="onbGo">Commencer la première leçon</button>`);
   $('onbGo').onclick=()=>{S.goal=g;S.base=b;S.onboarded=true;save();startHsk(b)}}
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)render()});
-load().then(()=>{render();if(!S.onboarded)onboarding();else if(S.rem)schedule()});
+load().then(()=>{applyLang();render();if(!S.onboarded)onboarding();else if(S.rem)schedule()});
 }
 </script>
 </body>
