@@ -277,7 +277,12 @@
   "Ton compte et toute ta progression seront supprimés. C'est définitif.": "Your account and all your progress will be deleted. This can't be undone.",
   "Supprimer définitivement": "Delete permanently",
   "6 · Fondations · les 214 clés, de 1 à 17 traits": "6 · Foundations · the 214 radicals, from 1 to 17 strokes",
-  "5 · Le fil du temps · pourquoi les caractères ont cette forme": "5 · Through time · why characters look the way they do"
+  "5 · Le fil du temps · pourquoi les caractères ont cette forme": "5 · Through time · why characters look the way they do",
+  "Les essentiels · ce qu'on entend le plus": "The essentials · what you hear the most",
+  "Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Chaque carte revient jusqu'à ce que tu la saches.": "The 1,000 most used words make up about 70% of what people say every day. Each card comes back until you know it.",
+  "Mots les plus utilisés ·": "Most used words ·",
+  "Phrases les plus utiles ·": "Most useful sentences ·",
+  "Séance terminée": "Session complete"
  },
  "regex": [
   [

@@ -359,6 +359,16 @@ select option{color:#111}
       <p id="dueP"></p>
       <button class="btn primary wide" id="reviewBtn">{{i:rotate-ccw}} Commencer la révision</button>
     </div>
+    <div class="sec">Les essentiels · ce qu'on entend le plus</div>
+    <div class="glass list" style="padding:16px">
+      <div style="display:flex;align-items:baseline;gap:10px"><b id="covN" style="font-size:40px;line-height:1;color:var(--gold);white-space:nowrap">0 %</b><span class="note" style="margin:0" id="covP"></span></div>
+      <div class="lvrow" style="grid-template-columns:1fr"><div class="bar"><i id="covBar" style="width:0"></i></div></div>
+      <p class="note" style="margin:4px 0 12px">Les 1 000 mots les plus utilisés font environ 70 % de ce qu'on dit au quotidien. Chaque carte revient jusqu'à ce que tu la saches.</p>
+      <div style="display:grid;gap:10px">
+        <button class="btn primary wide" id="topW">{{i:sparkles}} Mots les plus utilisés · <span id="topWN">0 / 1000</span></button>
+        <button class="btn wide" id="topS">{{i:message-circle}} Phrases les plus utiles · <span id="topSN">0 / 500</span></button>
+      </div>
+    </div>
     <div class="sec">Tri rapide : je connais / je ne connais pas</div>
     <div class="glass list" style="padding:14px 16px">
       <p class="note" style="margin:0 0 10px">Choisis un niveau : les mots défilent, tu dis si tu les connais. Ceux que tu ne connais pas reviennent jusqu'à ce que tu les saches.</p>
@@ -558,7 +568,7 @@ function renderLearn(){renderHsk().then(renderV3);renderFil();
 $('units').onclick=e=>{const b=e.target.closest('.node');if(b&&!b.disabled)startLesson(+b.dataset.l)};
 $('nextBtn').onclick=()=>{const g=$('nextBtn').dataset.go;g==='sons'?startSons('tons'):g==='ess'?startEss(Math.min(S.ess||0,essLessons()-1)):startHsk(curLv())};
 
-function renderReview(){renderLists();
+function renderReview(){renderLists();renderTop();
   const d=due(),ks=Object.keys(S.learned);
   const dw=dueW().length+dueP().length;$('dueN').textContent=d.length+dw;
   $('dueP').textContent=!ks.length&&!Object.keys(S.vocab).length?'Fais ta première leçon pour débloquer les révisions.':d.length+dw?`à revoir aujourd'hui : ${pl(dw,'mot')}, ${pl(d.length,'clé')}`:'Rien à revoir pour l\'instant. Reviens demain.';
@@ -952,6 +962,36 @@ function sayT(x){if(x.file)playSrc(x.file);else sayW(x.w)}
 function triKnown(x){delete S.todo[x.k];const box=x.miss?1:2;if(x.kind==='g'){S.gift[x.w]={box,due:addDays(dkey(),INT[box])}}
   if(WL&&WL[x.w]&&!S.vocab[x.w])S.vocab[x.w]={box,due:addDays(dkey(),INT[box])};if(!x.miss)firstOk++;save()}
 
+/* ---------- les essentiels : mots et phrases les plus utilisés ---------- */
+let TOP=null,SEB={};
+async function topData(){await hskData();if(!TOP){TOP=await (await fetch('top.json')).json();SE.forEach(s=>SEB[s.id]=s)}return TOP}
+const knowsW=w=>isKnown(w)||(S.vocab[w]&&S.vocab[w].box>=2);
+async function renderTop(){const T=await topData().catch(()=>null);if(!T)return;
+  const cov=T.w.reduce((a,[w,f])=>a+(knowsW(w)?f:0),0),pc=Math.round(cov*100);
+  $('covN').textContent=pc+' %';$('covP').textContent=tx('des mots d\'une conversation courante, tu les connais','of the words in everyday conversation, you know them');
+  $('covBar').style.width=Math.min(100,cov/.7*100)+'%';
+  $('topWN').textContent=T.w.filter(([w])=>S.vocab[w]||isKnown(w)).length+' / '+T.w.length;
+  $('topSN').textContent=T.s.filter(id=>S.phr[id]).length+' / '+T.s.length}
+async function startTop(kind){const T=await topData(),t=dkey();let items;
+  if(kind==='w'){const due=T.w.filter(([w])=>S.vocab[w]&&S.vocab[w].due<=t).map(([w])=>w),nw=T.w.filter(([w])=>!S.vocab[w]&&!isKnown(w)).map(([w])=>w);
+    items=[...due.slice(0,5),...nw].slice(0,10).map(w=>({t:'card',x:WL[w],k:'w'})).filter(q=>q.x)}
+  else{const due=T.s.filter(id=>S.phr[id]&&S.phr[id].due<=t),nw=T.s.filter(id=>!S.phr[id]);
+    items=[...due.slice(0,4),...nw].slice(0,8).map(id=>({t:'card',s:SEB[id],x:{c:id},k:'p'})).filter(q=>q.s)}
+  if(!items.length)return;mode='top';Q=items;begin()}
+$('topW').onclick=()=>startTop('w');$('topS').onclick=()=>startTop('s');
+MSTEP.card=(q,B)=>{let shown=false;const isW=q.k==='w',x=q.x,s=q.s;
+  const ex=isW?(TIDX[x.w]||[]).map(i=>SE[i]).filter(e=>e.fr&&e.zh.length<=14)[0]:null;
+  const draw=()=>{if(isW){B.innerHTML=kind(IC.sparkles,tx('Mot très utilisé','Very common word'))+`<div class="glass stage tricard">${picSlot(x.w,84)}<div class="hero-han" style="font-size:${x.w.length>2?54:76}px;margin:6px 0 0">${colorHz(x.w)}</div><div class="py">${colorPy(pyOf(x.w))}</div>
+      ${shown?`<div class="mean">${esc(meanW(x))}</div>${ex?`<p class="meta" style="margin-top:8px">${colorHz(ex.zh)}<br>${esc(S.lang==='en'?ex.en:ex.fr)}</p>`:''}`:`<p class="meta">${tx('Tu sais ce que ça veut dire ?','Do you know what it means?')}</p>`}
+      <div class="tools"><button class="btn" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</button></div></div>`;$('wSay').onclick=()=>sayW(x.w)}
+    else{B.innerHTML=kind(IC.message,tx('Phrase utile','Useful sentence'))+`<h2 class="prompt">${shown?tx('Tu l\'avais comprise ?','Did you understand it?'):tx('Écoute, puis répète à voix haute.','Listen, then repeat it out loud.')}</h2>`+ctxBox(s,null);bindCtx(s);if(shown)$('trans').classList.remove('hidden')}};
+  const grade=ok=>{if(isW)gradeW(x.w,ok);else gradeP(s.id,ok);save();
+    if(ok){if(!q.retry)firstOk++;sfx.ok();haptic('ok')}else{haptic();if(!q.retry)Q.splice(Math.min(qi+4,Q.length),0,Object.assign({},q,{retry:true}))}qi++;step()};
+  draw();setTimeout(()=>isW?sayW(x.w):sayS(s),250);
+  foot(`<button class="btn primary wide" id="cShow">${IC.eye} ${tx('Voir le sens','Show the meaning')}</button>`);
+  $('cShow').onclick=()=>{shown=true;draw();foot(`<div class="pair"><button class="btn wide" id="cNo">${tx('À revoir','Again')}</button><button class="btn primary wide" id="cYes">${tx('Je sais','I know it')}</button></div>`);
+    $('cNo').onclick=()=>grade(false);$('cYes').onclick=()=>grade(true)}};
+
 /* données des nouvelles parties */
 let ESS=null,ESSC=null,GIFT=null;
 async function extraData(){await hskData();if(ESS)return;const[a,b]=await Promise.all([fetch('essentiels.json').then(r=>r.json()),fetch('cadeaux.json').then(r=>r.json())]);
@@ -1011,7 +1051,7 @@ function startLesson(i){mode='lesson';lessonIdx=i;const its=LESSONS[i].items;Q=[
 async function startReview(){await hskData();mode='review';const wt=['wmean','wfr','wlisten'];if(canSpeak())wt.push('wspeak');
   Q=shuffle([...due().slice(0,6).map(c=>({t:['char','mean','listen','write'][Math.random()*4|0],x:BY[c],outline:false})),
     ...dueW().slice(0,14).map(w=>({t:wt[Math.random()*wt.length|0],x:WL[w],k:'w'})).filter(q=>q.x),
-    ...(await extraData(),dueP().slice(0,6).map(id=>ESS.find(s=>s.id===id)).filter(Boolean).map(s=>({t:Math.random()<.5?'pmean':'build',x:{c:s.id},s,k:'p'})))]);begin()}
+    ...(await extraData(),dueP().slice(0,6).map(id=>ESS.find(s=>s.id===id)||SEB[id]).filter(Boolean).map(s=>({t:Math.random()<.5?'pmean':'build',x:{c:s.id},s,k:'p'})))]);begin()}
 function begin(){qi=0;n0=Q.filter(q=>!['intro','story','disc','read','chant','pdisc'].includes(q.t)).length;firstOk=0;missed=new Set();$('sClose').classList.remove('hidden');$('session').classList.remove('hidden');step()}
 $('sClose').onclick=()=>{if(qi>=Q.length)return closeSession();
   modal(`<h3>Quitter ${mode==='review'?'la révision':mode==='listen'?'l\'écoute':'la leçon'} ?</h3><p>Ta progression dans cette séance sera perdue.</p><div class="pair"><button class="btn wide" data-close>Continuer</button><button class="btn wide danger" id="quitBtn">Quitter</button></div>`,
@@ -1080,7 +1120,7 @@ function finish(){bar();if(mode==='practice')return closeSession();
   sfx.win();haptic('ok');
   const msg=r.used?'Une protection a sauvé ta série.':r.milestone?'7 jours de suite : tu gagnes une protection de série.':goalHit?'Objectif du jour atteint.':r.changed?'Ta série continue. Reviens demain.':'Continue comme ça.';
   $('sBody').innerHTML=`<div class="end"><img class="mascot pop" src="img/panda.svg" alt=""><div class="bubble">${pick(CHEER)}</div><div class="badge${r.changed?' fire':''}" style="width:56px;height:56px;border-radius:18px;margin-top:-6px">${r.changed?IC.flame:IC.trophy}</div>
-    <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'||mode==='hsk'||mode==='ess'||mode==='sons'?'Leçon terminée':mode==='listen'?'Écoute terminée':mode==='tri'?'Tri terminé':'Révision terminée'}</h2><p>${msg}</p>
+    <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'||mode==='hsk'||mode==='ess'||mode==='sons'?'Leçon terminée':mode==='listen'?'Écoute terminée':mode==='tri'?'Tri terminé':mode==='top'?'Séance terminée':'Révision terminée'}</h2><p>${msg}</p>
     <div class="kpis"><div class="glass"><b>+10</b><small>points</small></div><div class="glass"><b>${acc}%</b><small>${mode==='listen'?'compris':'du premier coup'}</small></div><div class="glass"><b>${mode==='lesson'?Object.keys(S.learned).length:Object.keys(S.vocab).length}</b><small>${mode==='lesson'?'clés apprises':'mots appris'}</small></div></div></div>`;
   foot(`<button class="btn primary wide" id="sDone">Terminer</button>`);$('sDone').onclick=closeSession}
 
