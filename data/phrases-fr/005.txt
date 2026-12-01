@@ -1,0 +1,346 @@
+1200|Chacun a ses qualités et ses défauts.
+1201|Notre avantage est évident.
+1202|Tout le monde a ses points forts et ses points faibles.
+1203|Je suis membre de cette association.
+1204|Une bonne nouvelle est arrivée.
+1205|La culture se transmet dans le peuple.
+1206|C'est une légende ancienne.
+1207|Passe-lui ce livre, s'il te plaît.
+1208|L'œuvre reflète la pensée de l'auteur.
+1209|J'ai découvert la vie à la campagne.
+1210|Cette histoire m'a beaucoup ému.
+1211|Je promets de finir la mission.
+1212|Garde bien tes papiers.
+1213|Garde ton avis pour plus tard, s'il te plaît.
+1214|L'agent de sécurité travaille à l'entrée.
+1215|J'ai entièrement confiance en lui.
+1216|Il sait réparer toutes sortes de machines.
+1217|Corrige cet article, s'il te plaît.
+1218|Ce livre vaut vraiment la peine d'être lu.
+1219|Cette montre vaut dix mille yuans.
+1220|Ce week-end, on est invités chez un ami.
+1221|La pluie s'est arrêtée.
+1222|Il n'y a pas la moindre lumière dans la pièce.
+1223|Toute la salle a accueilli chaleureusement les concurrents.
+1224|Avant de partir, il faut tout vérifier.
+1225|Dans les lieux publics, il ne faut pas faire de bruit.
+1226|Tous les médias suivent ce sujet.
+1227|Sois plus précis, s'il te plaît.
+1228|Il a beaucoup d'expérience.
+1229|Il faut finir en moins d'une semaine.
+1230|Le contenu de l'article est très riche.
+1231|Au fond, il est très stressé.
+1232|Sa montre est précise.
+1233|Après le sport, ne bois pas d'eau froide tout de suite.
+1234|Au moment de se quitter, tout le monde a pleuré.
+1235|Le professeur nous a mis en groupes pour discuter.
+1236|Les tâches sont déjà réparties.
+1237|L'écrivain est en train d'écrire un nouveau roman.
+1238|On construit une belle vie de ses propres mains.
+1239|Je dois me présenter en début de mois.
+1240|Il est en première année de collège, sa sœur est à l'école primaire.
+1241|Nous avons un premier plan.
+1242|J'apprends le chinois en cours débutant.
+1243|Il faut bien utiliser son temps.
+1244|La chaîne a produit une nouvelle émission.
+1245|Nous avons établi un nouveau plan.
+1246|Les règles de l'entreprise sont bien établies.
+1247|Cette usine fabrique des machines.
+1248|Ça a pris trois jours en tout.
+1249|Le groupe continue d'avancer.
+1250|Il a poussé la porte de toutes ses forces.
+1251|Son kung-fu est excellent.
+1252|Ces temps-ci, je n'ai pas le temps de m'amuser.
+1253|Ce téléphone a beaucoup de fonctions.
+1254|Il faut de l'hygiène dans la transformation des aliments.
+1255|Nous devons renforcer l'entraînement.
+1256|Accélère, s'il te plaît.
+1257|L'idéal est ce qui nous fait avancer.
+1258|Il fait plus doux, la neige a fondu.
+1259|Quelle est la différence entre ces deux mots ?
+1260|Le soleil s'est levé.
+1261|J'habite bâtiment 3, entrée 2.
+1262|Attention, n'écrase rien.
+1263|Il est arrivé sur place à temps.
+1264|Les deux parties ont accepté de coopérer.
+1265|Les nouveaux mots, il faut les pratiquer encore et encore.
+1266|Il réagit très vite.
+1267|La machine fait un bruit bizarre.
+1268|Il a motivé tout le monde à participer à l'action écologique.
+1269|Il a inventé un nouvel outil.
+1270|Il a publié un article dans le magazine.
+1271|À la réunion, il a pris la parole le premier.
+1272|Envoie-moi le fichier, s'il te plaît.
+1273|Le petit village est devenu une grande ville.
+1274|C'est un pont ancien.
+1275|On peut compter sur lui.
+1276|Chacun a ses idées.
+1277|Les deux entreprises ont décidé de développer le projet ensemble.
+1278|Fermez vos livres, s'il vous plaît.
+1279|C'est une transaction légale.
+1280|Si on néglige la sécurité, les conséquences sont graves.
+1281|Les auditeurs sont très enthousiastes.
+1282|Arrêtez de faire du bruit, l'enfant dort.
+1283|Ils se sont disputés.
+1284|Nous avons dit adieu à notre pays natal.
+1285|Il a changé son destin.
+1286|Tout le monde aime la paix.
+1287|Nous formons un groupe uni.
+1288|J'ai sommeil, j'ai envie de dormir.
+1289|Tout le monde est assis autour du professeur.
+1290|Il est fermement contre.
+1291|Il y a une rivière à l'est de cette ville.
+1292|Le nombre d'élèves a augmenté.
+1293|L'économie croît rapidement.
+1294|Il travaille dans la diplomatie.
+1295|Il connaît trois langues étrangères.
+1296|Il a l'esprit très clair.
+1297|Comment résoudre ce problème difficile ?
+1298|Mets cet argent de côté.
+1299|Le problème existe toujours.
+1300|Le système s'améliore sans cesse.
+1301|Sa réponse est complète.
+1302|Personne au monde n'est parfait.
+1303|La nouvelle mesure entrera en vigueur l'an prochain.
+1304|Nous devons juger de façon objective.
+1305|Les bénévoles font connaître les gestes pour l'environnement.
+1306|Il a annoncé le début du match.
+1307|La réunion a lieu dans la salle 3.
+1308|La famille du patient attend dehors.
+1309|Cette question est facile.
+1310|Sa famille est riche.
+1311|Il faut prendre son travail au sérieux.
+1312|L'adversaire est fort, mais nous n'avons pas peur.
+1313|L'autre partie a déjà accepté.
+1314|C'est justement notre entraîneur.
+1315|La discussion s'est peu à peu engagée.
+1316|Je suis né l'année du Cheval, et toi ?
+1317|La victoire est à nous !
+1318|Il a entraîné tout le monde à courir avec lui.
+1319|Tu vas faire quoi ?
+1320|En fait, je n'étais pas au courant.
+1321|J'ai de la chance de vous avoir rencontrés.
+1322|Beaucoup de lecteurs aiment ce magazine.
+1323|Nous devons économiser l'eau.
+1324|Appliquer la technologie à la vie de tous les jours.
+1325|On va construire un grand pont ici.
+1326|L'immeuble est enfin terminé.
+1327|Les deux écoles ont établi des liens.
+1328|Le nouveau restaurant ouvre demain.
+1329|L'école a lancé une activité de lecture.
+1330|Le parc est ouvert gratuitement à tous.
+1331|Le soleil de midi est très fort.
+1332|Le professeur a insisté sur ce point clé.
+1333|Enregistre ce passage, s'il te plaît.
+1334|Nous avons écouté un enregistrement.
+1335|L'activité prend des formes très variées.
+1336|Il a pris la bonne habitude de se lever tôt.
+1337|Le nuage a la forme d'un cheval.
+1338|L'enfant a fait un dessin en couleurs.
+1339|Il travaille dans le cinéma et la télévision.
+1340|Il a très bon cœur.
+1341|Le succès n'est jamais garanti.
+1342|Pas besoin d'avoir peur.
+1343|Mon souhait, c'est de devenir médecin.
+1344|Lisez ce passage à voix haute, s'il vous plaît.
+1345|Ce problème est très répandu.
+1346|Sur le formulaire, il faut indiquer son sexe.
+1347|Le nombre total dépasse cent.
+1348|Il a tiré les leçons de cette épreuve.
+1349|La musique peut exprimer les émotions.
+1350|Il fait partie de notre classe.
+1351|Il a obtenu de grands succès.
+1352|Il est beaucoup plus mûr qu'avant.
+1353|Les enfants grandissent heureux.
+1354|Les maisons ici sont toutes vieilles.
+1355|Je vais me renseigner.
+1356|Il a battu le record national.
+1357|Je suis sûr de réussir l'examen.
+1358|Il faut saisir cette belle occasion.
+1359|La police a arrêté le malfaiteur.
+1360|Grand-père lit le journal tous les jours.
+1361|Nous avons pris des photos sur la montagne.
+1362|La pluie a duré trois jours.
+1363|Il m'a montré la carte du doigt.
+1364|Le professeur a relevé mes erreurs.
+1365|L'entraîneur nous guide pendant l'entraînement.
+1366|Il paraît qu'il va rentrer dans son pays.
+1367|Notre équipe est classée première.
+1368|L'examen approche, il faut bien se préparer.
+1369|La technologie fait avancer la société.
+1370|Nous devons promouvoir le mandarin.
+1371|Le travail avance sans cesse.
+1372|Les deux dirigeants se sont serré la main en se voyant.
+1373|Passe cette musique, s'il te plaît.
+1374|Beaucoup de gens regardent cette émission.
+1375|Ce parking est payant à l'heure.
+1376|La méthode doit être améliorée.
+1377|La vieille maison a été rénovée.
+1378|Range les livres sur l'étagère.
+1379|Le médecin lui a sauvé la vie.
+1380|Ça fait deux ans pile qu'il n'est pas rentré chez lui.
+1381|Dans l'ensemble, le résultat est bon.
+1382|Sa chambre est toujours bien rangée.
+1383|L'écriture chinoise est très belle.
+1384|Le fil est cassé, je vais le raccorder.
+1385|Il faut changer son mode de vie.
+1386|Dans la vie de tous les jours, il faut faire des économies.
+1387|Ce vêtement est trop vieux.
+1388|Ne parle pas pendant le cours.
+1389|Il a l'air jeune.
+1390|De toute évidence, il avait tort.
+1391|Les résultats montrent que tout est normal.
+1392|Internet est maintenant partout.
+1393|Faire du sport, c'est bon pour la santé.
+1394|Cette méthode est très efficace.
+1395|Pas de souci, j'ai tout mon temps.
+1396|Sa prononciation est standard.
+1397|C'est une notion importante.
+1398|Elle a une très belle voix.
+1399|La réunion commence officiellement.
+1400|Les armes sont dangereuses.
+1401|Ce poisson-là est mort, celui-ci est encore vivant.
+1402|Cette machine a un problème.
+1403|Tous les peuples doivent être unis.
+1404|Avoir peur ne sert à rien.
+1405|Ne gaspille pas ton temps et ton argent.
+1406|Il a disparu dans la foule.
+1407|L'eau du lac est profonde.
+1408|Nous sommes allés à la campagne pour enquêter en profondeur.
+1409|Les poissons nagent dans tous les sens.
+1410|Je suis satisfait de ma vie actuelle.
+1411|Il a déjà joué un policier.
+1412|Elle a chanté à la soirée.
+1413|Le soleil entre dans la pièce.
+1414|Son état de santé est normal.
+1415|Il est en grande forme aujourd'hui.
+1416|L'agriculture s'est modernisée.
+1417|La réalité est souvent différente de l'idéal.
+1418|C'est un phénomène courant.
+1419|Notre classe est très unie.
+1420|Je vais chez le coiffeur cet après-midi.
+1421|Jette bien la peau de banane.
+1422|Mon objectif est clair.
+1423|Cette route est droite et plate.
+1424|Il ne s'est couché qu'à minuit.
+1425|C'est lié aux changements de temps.
+1426|Par rapport à l'an dernier, il y a eu de grands progrès.
+1427|Il a l'air gentil.
+1428|On dirait qu'il va pleuvoir.
+1429|Cette histoire est vraie.
+1430|C'est difficile à finir à court terme.
+1431|Le pétrole est essentiel pour l'industrie.
+1432|Le pantalon est déchiré, il faut le raccommoder.
+1433|Il ne faut pas abîmer l'environnement.
+1434|Il faut garantir la sécurité de tous.
+1435|L'heure n'est pas encore fixée.
+1436|Il est vraiment venu ici.
+1437|Joyeux anniversaire !
+1438|Au Nouvel An, il y a le caractère 福 sur la porte.
+1439|Tout le monde est très motivé.
+1440|Les gens appellent cet endroit la ville-jardin.
+1441|Son niveau de chinois est très bon.
+1442|La pièce est vide.
+1443|Quand tu as un moment, viens chez moi.
+1444|Ses résultats sont remarquables.
+1445|Je m'occupe de cette affaire.
+1446|Il dirige une entreprise.
+1447|Je ne suis pas libre la journée, mais le soir ça va.
+1448|Il étudie au département de langues étrangères.
+1449|On a peu de temps, dépêche-toi.
+1450|En cas d'urgence, appelle.
+1451|Nous commémorons ce jour important.
+1452|C'est une nouvelle combinaison.
+1453|Il a vécu beaucoup de choses.
+1454|Il tient un restaurant.
+1455|La réunion se termine à 17 heures.
+1456|L'entreprise manque de personnel et d'argent.
+1457|Le paysage ici est vraiment beau.
+1458|Ce vieux monsieur est très optimiste.
+1459|C'est une grande épreuve.
+1460|Médecin, c'est un métier.
+1461|Les employés sont au travail.
+1462|Les deux radios font un direct commun.
+1463|Contactez-nous, s'il vous plaît.
+1464|Il a grossi ces temps-ci.
+1465|Notre équipe a battu l'adversaire 3 à 1.
+1466|Il faut apprendre par soi-même et développer ses capacités.
+1467|Le problème est très vaste.
+1468|Nous ne devons pas prendre de retard.
+1469|Maman raccommode mes vêtements.
+1470|J'ajoute une petite remarque.
+1471|Il a clairement exprimé sa position.
+1472|Les enfants ont présenté un spectacle.
+1473|Il s'est très bien débrouillé cette fois.
+1474|En apparence il est calme, mais au fond il est stressé.
+1475|Cette chemise va très bien avec ce pantalon.
+1476|Nous avons observé ce phénomène.
+1477|Les mentalités ont changé.
+1478|Il a résolu cette énigme.
+1479|Calcule la facture d'eau de ce mois, s'il te plaît.
+1480|J'ai réservé un hôtel.
+1481|Je l'ai reconnu au premier coup d'œil.
+1482|Je connais le chemin de la gare.
+1483|Prends note de ce qui se dit à la réunion, s'il te plaît.
+1484|L'entreprise a créé un nouveau service.
+1485|C'est lui qui a conçu cette maison.
+1486|Les faits ont prouvé qu'il avait raison.
+1487|Nous avons fait un essai.
+1488|J'ai demandé conseil au professeur sur une question.
+1489|Il a été muté dans un autre service.
+1490|Le plan doit être ajusté.
+1491|Nous avons parlé longtemps.
+1492|Les deux parties sont en train de négocier.
+1493|Le professeur m'a fait venir pour discuter.
+1494|L'entreprise n'a plus beaucoup d'argent.
+1495|Je dois aller prendre le train.
+1496|Il y a un supermarché à côté de chez moi.
+1497|On a assez de temps, pas de panique.
+1498|Il a sauté de joie.
+1499|Au carrefour, tourne à gauche.
+1500|Son attitude a changé.
+1501|Cette année, il y a plus d'inscrits.
+1502|Saisis ton nom, s'il te plaît.
+1503|Nous avons atteint notre objectif.
+1504|Apprendre, c'est un long processus.
+1505|Tout le monde accueille la nouvelle année.
+1506|Les trains transportent beaucoup de marchandises.
+1507|Le travail a fait de nouveaux progrès.
+1508|Il pleut depuis trois jours d'affilée.
+1509|Il est devenu fan d'opéra de Pékin.
+1510|Le chien court après le chat.
+1511|Je veux me faire rembourser ce billet.
+1512|Il s'est retiré de la compétition.
+1513|Ce vêtement te va très bien.
+1514|Je me suis peu à peu habitué au climat d'ici.
+1515|Cette méthode est très pratique.
+1516|Autrefois, les gens communiquaient par lettre.
+1517|On a construit un nouveau bateau ici.
+1518|La forte pluie a provoqué un accident de la route.
+1519|Tout le monde a bien coopéré.
+1520|Nous devons agir.
+1521|L'usine a adopté une nouvelle technologie.
+1522|Ce lac est artificiel.
+1523|Il faut faire du sport sur le long terme.
+1524|En hiver, attention aux incendies.
+1525|Lave-toi souvent les mains pour éviter les rhumes.
+1526|Cet examen est très difficile.
+1527|En cours, il faut se concentrer.
+1528|La demande du marché ne cesse de grandir.
+1529|Arrivée prévue demain.
+1530|Je suis allé toucher mon salaire.
+1531|Notre équipe mène de deux points.
+1532|Faire des affaires comporte des risques.
+1533|L'avion vole à haute altitude.
+1534|Le repas est prêt, ça sent bon !
+1535|L'économie croît à grande vitesse.
+1536|Désolé de te déranger, tu peux m'aider ?
+1537|L'école a besoin de toutes sortes de talents.
+1538|En voiture, la sécurité d'abord.
+1539|Il y a une petite boutique derrière la gare.
+1540|Notre groupe compte vingt personnes.
+1541|Quelle coïncidence, on se revoit !
+1542|Il y a une planche en bois par terre.
+1543|Les animaux ont besoin d'eau pour survivre.
+1544|L'or et l'argent coûtent cher.
+1545|J'ai assuré la voiture.

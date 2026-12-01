@@ -1,0 +1,340 @@
+860|Notre vie est de plus en plus heureuse.
+861|Ma famille me donne de la chaleur et de la force.
+862|J'ai acheté deux places de cinéma.
+863|Elle a une jolie paire de chaussures.
+864|Ce fruit-là est très sucré.
+865|Chacun a environ deux mille yuans.
+866|Notre classe compte quarante élèves en tout.
+867|Ce genre de problème est très répandu.
+868|Une bande d'enfants joue sur le pont.
+869|Il m'a offert un bouquet de fleurs.
+870|Un ordinateur coûte autour de dix mille yuans.
+871|Donne-moi un stylo et une feuille, s'il te plaît.
+872|Environ dix millions de personnes ont regardé le direct.
+873|L'entrée coûte environ cent dollars.
+874|Le billet pour ce film n'est pas cher.
+875|Nous avons fait un excellent repas.
+876|Il a couru quelques pas, puis il s'est arrêté.
+877|Ce numéro du magazine est passionnant.
+878|Un avion a traversé le ciel.
+879|Il a écrit toute la matinée.
+880|La quantité et les prix des marchandises sont raisonnables.
+881|Cette pièce n'est pas très grande.
+882|Il y a à peu près autant d'hommes que de femmes.
+883|La situation actuelle est à peu près normale.
+884|Autrefois c'était la campagne ici, maintenant c'est la ville.
+885|Plus tard, je veux travailler dans les arts.
+886|Du début à la fin de l'année, il a été très occupé.
+887|Pendant la fête nationale, il y a énormément de monde sur la place.
+888|La culture ancienne et la culture moderne sont très différentes.
+889|Dans deux ans, je compte partir étudier à l'étranger.
+890|Ces derniers temps, la météo change beaucoup.
+891|Au début je ne le comprenais pas, maintenant je comprends.
+892|Depuis que j'ai déménagé, je le vois rarement.
+893|Je me souviens encore de ce moment.
+894|Il a été membre de l'équipe.
+895|Le XXIe siècle est l'ère de la technologie.
+896|À cette époque-là, la vie était dure.
+897|Il est âgé, mais il est solide.
+898|Nous avons des réunions régulières.
+899|Il a été occupé pendant douze heures pleines.
+900|Je suis en première année de collège, j'ai pas mal de devoirs.
+901|Le manuel de ce cours est un peu difficile.
+902|Les questions de l'examen ne sont pas difficiles.
+903|Ma compréhension orale a progressé.
+904|Le professeur pose des questions, nous répondons.
+905|Préparez d'abord la leçon cinq, s'il vous plaît.
+906|Les frais de scolarité sont de vingt mille yuans par an.
+907|Il est spécialisé en littérature.
+908|Il y a une réunion importante demain.
+909|Remets le rapport au directeur, s'il te plaît.
+910|Notre service est chargé de cette mission.
+911|Il prend des initiatives et travaille de lui-même.
+912|Tout le monde a accompli la mission ensemble.
+913|Le directeur m'a chargé d'accueillir les invités.
+914|Il s'est occupé de cette affaire en personne.
+915|Nous avons discuté de cette proposition et l'avons adoptée.
+916|Le responsable a accepté ma proposition.
+917|Écris clairement ton nom sur le formulaire, s'il te plaît.
+918|Le titre du document doit être clair.
+919|Fais trois photocopies du document, s'il te plaît.
+920|Envoie le courriel à ma boîte mail.
+921|Il y a un timbre sur l'enveloppe.
+922|Pour faire les démarches, il faut une carte d'identité.
+923|Il a les diplômes pour être médecin.
+924|Ce poste demande de l'expérience.
+925|L'emploi est un sujet de société important.
+926|Il étudie à l'étranger pour apprendre des techniques de pointe.
+927|On fait une expérience au laboratoire.
+928|Nous devons bien poser les bases.
+929|La théorie doit aller avec la pratique.
+930|Il a de très vastes connaissances.
+931|Les ouvriers fabriquent des produits à l'usine.
+932|Les paysans travaillent dans l'agriculture à la campagne.
+933|L'industrie et le commerce se développent vite.
+934|Les affaires de l'entreprise marchent de mieux en mieux.
+935|Il a réussi à créer sa propre entreprise.
+936|Nous devons innover sans cesse.
+937|Il y a une image sur le dessus du livre.
+938|Sous la table, c'est très propre.
+939|Il fait bon à l'intérieur de la maison, et froid dehors.
+940|Il y a un pont devant l'école.
+941|Il était derrière moi.
+942|Il y a beaucoup de magasins autour du parc.
+943|Dans la foule, il y a une personne âgée.
+944|Il y a beaucoup de montagnes dans l'ouest de la Chine.
+945|L'est et le sud ont une économie développée.
+946|Le nord et le centre ont des climats différents.
+947|Devant mes yeux, un paysage magnifique.
+948|Les spécialités locales sont très connues.
+949|Il travaille en Chine, il n'est pas parti à l'étranger.
+950|Le métro de la capitale est très pratique.
+951|L'ambassade est dans ce quartier.
+952|Cette région est très vaste.
+953|La Grande Muraille est une grande réalisation.
+954|Notre train est passé près de l'autoroute et sur un pont ferroviaire.
+955|Mets les bagages là-haut, s'il te plaît.
+956|À la douane, il faut ouvrir ses bagages.
+957|Nous avons logé dans un petit hôtel.
+958|L'agence de voyages a organisé l'itinéraire.
+959|Nous sommes allés à la capitale en suivant l'itinéraire.
+960|L'avion est vite arrivé.
+961|Il est parti en direction de la gare.
+962|Fais attention sur la route.
+963|Il conduit trop vite.
+964|Il y a eu un accident devant.
+965|La police s'occupe de l'accident.
+966|Partons une heure plus tôt.
+967|Quand il est arrivé en courant à l'aéroport, l'avion avait déjà décollé.
+968|Allons faire du bateau.
+969|Le prix de cette chemise est raisonnable.
+970|Elle a acheté une jupe et un short.
+971|Ce haut est d'une marque connue.
+972|Je peux payer en espèces, en yuans.
+973|Ce sac en cuir est beaucoup trop cher.
+974|Il y a un grand choix de produits au marché.
+975|Quand on prend une assurance, il faut bien regarder les frais.
+976|Il met son argent à la banque.
+977|Cette transaction a une grande valeur.
+978|Avant de dépenser, évalue d'abord ce que vaut le produit.
+979|Les vêtements et les boutiques de mode sont au deuxième étage.
+980|Je bois du café le matin et du thé vert le soir.
+981|Un thé au lait et un jus de fruits, s'il vous plaît.
+982|Les pommes et les bananes sont très nourrissantes.
+983|Cette soupe est un peu sucrée.
+984|Manger moins de sucre, c'est bon pour la santé.
+985|Il a bu une bière et un verre de vin rouge.
+986|Le chou chinois est un légume courant.
+987|Thé noir ou coca, tu prends quoi ?
+988|Tous les aliments ici sont conformes aux normes.
+989|La cuisine locale est très typique.
+990|Il fait doux aujourd'hui, il y a un beau soleil.
+991|Le ciel est tout lumineux.
+992|Le climat ici est plutôt doux.
+993|Il s'est mis à pleuvoir à verse d'un coup.
+994|La météo dit qu'il fera beau demain.
+995|Dehors, c'est calme, pas un bruit.
+996|J'ai attrapé un rhume, j'ai très mal à la tête.
+997|Il s'est blessé, mais pas gravement.
+998|La blessure à son doigt a guéri.
+999|Faire du sport aide à ne pas tomber malade.
+1000|Il saigne du doigt, heureusement ce n'est pas grave.
+1001|Trop de stress, c'est mauvais pour la santé.
+1002|Le tabac fait beaucoup de mal au corps.
+1003|Il faut garder les toilettes propres.
+1004|Il court tous les jours, il est en pleine forme.
+1005|Le médecin a examiné le patient, tout est normal.
+1006|Il y a un match de foot ce soir.
+1007|Notre équipe est en finale.
+1008|Il a gagné l'or, elle l'argent.
+1009|Notre équipe a gagné, la leur a perdu.
+1010|C'est lui qui a marqué le plus de points à la Coupe du monde.
+1011|L'entraîneur fait s'entraîner les joueurs.
+1012|Il est bon au saut en hauteur et au saut en longueur.
+1013|Je vais nager ce week-end, tu vas danser ?
+1014|Au concert, le chanteur a chanté beaucoup de chansons.
+1015|Le concert du groupe était génial.
+1016|Ce feuilleton télé est une série.
+1017|La chaîne de télé diffuse les infos le soir.
+1018|La radio passe de la musique.
+1019|J'écoute la radio sur mon poste.
+1020|Le public regarde une pièce de théâtre.
+1021|L'opéra de Pékin est un art chinois.
+1022|Ce jeu est très populaire.
+1023|Les enfants adorent les jouets.
+1024|Ses œuvres sont pleines d'idées.
+1025|Cet article est écrit de façon très vivante.
+1026|Le magazine a de plus en plus de lecteurs.
+1027|Les arts martiaux sont très populaires chez les gens.
+1028|Il y a beaucoup de tableaux au musée des beaux-arts.
+1029|J'espère que tu réussiras.
+1030|Perdre un ami l'a fait beaucoup souffrir.
+1031|Elle était si triste qu'elle a pleuré.
+1032|Cette nouvelle est vraiment inattendue.
+1033|Il est très curieux, il veut tout savoir.
+1034|Quand tu te sens inquiet, va te promener.
+1035|Il est optimiste, il n'est jamais triste.
+1036|Dans la vie, il y a de la joie et de la peine.
+1037|J'ai ressenti ses émotions.
+1038|Cette histoire est émouvante.
+1039|Ses paroles réchauffent le cœur.
+1040|Je soutiens sa décision.
+1041|Il a pris une ferme résolution.
+1042|Nous devons tenir à nos idéaux.
+1043|C'est quelqu'un de fort.
+1044|Face aux difficultés, n'aie pas peur.
+1045|Il ose dire et ose agir.
+1046|Je crois que ce qu'il dit est vrai.
+1047|Cette affaire m'a beaucoup marqué.
+1048|Il est plein d'espoir pour l'avenir.
+1049|Tout le monde se comprend et se soutient.
+1050|Je suis tout à fait d'accord avec toi.
+1051|Il est contre ce projet.
+1052|Explique tes raisons, s'il te plaît.
+1053|Mon avis ressemble au sien.
+1054|Ils pensent de façon très semblable.
+1055|Il a nié cette affaire.
+1056|Tu ne peux pas nier ses résultats.
+1057|Il m'a critiqué, mais je ne suis pas fâché.
+1058|Le responsable a approuvé ma demande.
+1059|Tout le monde l'estime beaucoup.
+1060|J'estime qu'il ne viendra pas.
+1061|Quand on parle, il faut tenir compte de la situation.
+1062|Son comportement est bizarre.
+1063|Il faut avoir bon cœur.
+1064|Le vieil homme est décédé, tout le monde est triste.
+1065|Pour son idéal, il fait sans cesse des efforts.
+1066|Nous avons fêté cette victoire.
+1067|Il a surmonté beaucoup de difficultés.
+1068|C'est le souhait de tous.
+1069|Le paysan élève des chevaux, des vaches, des moutons et des cochons.
+1070|Le dragon est une image de la culture chinoise.
+1071|Il y a beaucoup de pierres et de sable au bord de la rivière.
+1072|Cette table est en bois.
+1073|Le fer est plus lourd que le bois.
+1074|Les graines poussent dans la terre.
+1075|Sous le soleil, le ciel est particulièrement bleu.
+1076|La nature a tout donné à l'humanité.
+1077|Protéger l'environnement est la responsabilité de chacun.
+1078|L'écologie, c'est très important pour la Terre.
+1079|Le feu est dangereux, fais très attention.
+1080|Les bananiers poussent vite dans le sud.
+1081|Il a accroché les vêtements sur le cintre.
+1082|Il y a toutes sortes de livres sur l'étagère.
+1083|Les machines et l'équipement sont tout neufs.
+1084|Cet outil est très utile.
+1085|Le couteau coupe bien, fais attention en l'utilisant.
+1086|L'horloge s'est arrêtée, quelle heure est-il ?
+1087|J'ai reçu un courriel important.
+1088|Il y a un morceau de tissu sur la table.
+1089|Il y a des papiers et de l'argent liquide dans les bagages.
+1090|Sans laissez-passer, on ne peut pas entrer.
+1091|C'est une preuve importante.
+1092|Le communiqué a déjà été publié.
+1093|Le service concerné a rendu le document public.
+1094|Internet a changé le monde.
+1095|Les médias ont parlé de cet événement.
+1096|C'est une émission spéciale.
+1097|Les règles du jeu sont simples.
+1098|Tout se passe bien.
+1099|Tout le monde peut participer.
+1100|Par ailleurs, il y a encore une question.
+1101|Votre attention, s'il vous plaît !
+1102|Un élève a posé une question.
+1103|Chacun est rentré chez soi.
+1104|Les invités viennent de partout.
+1105|Un tableau est accroché au mur.
+1106|Au départ il ne voulait pas y aller, mais il y est allé.
+1107|Compare ces deux méthodes.
+1108|Tu n'as pas besoin d'avoir peur.
+1109|Je n'ai pas eu d'autre choix que d'accepter.
+1110|Je ne l'ai jamais vu.
+1111|Bien sûr !
+1112|Mais qu'est-ce qui s'est passé ?
+1113|De toute façon, je n'y vais pas.
+1114|Dépêchons-nous, il ne reste plus beaucoup de temps.
+1115|Monte vite !
+1116|Je ne le connais pas du tout.
+1117|La situation est devenue encore plus compliquée.
+1118|C'était bien lui !
+1119|Repose-toi bien.
+1120|La mission est presque terminée.
+1121|C'est vraiment incroyable !
+1122|Près de la moitié des gens sont venus.
+1123|Je demandais juste.
+1124|Viens le plus tôt possible.
+1125|Approfondissons ce problème.
+1126|Absolument pas !
+1127|J'ai bien peur qu'il pleuve.
+1128|Partez immédiatement, s'il vous plaît.
+1129|Il s'est levé en vitesse.
+1130|La pièce est en désordre.
+1131|Ne me dis pas que tu ne le sais pas ?
+1132|En fait, je le savais depuis longtemps.
+1133|Il n'est toujours pas revenu.
+1134|En réalité, le problème est simple.
+1135|Il a tenu bon du début à la fin.
+1136|D'abord présente-toi, ensuite parle de ton projet.
+1137|D'habitude, je me lève à sept heures.
+1138|Il travaille souvent jusqu'à minuit.
+1139|Les deux pays se comprennent et ont des relations très amicales.
+1140|Il est déjà arrivé à l'aéroport.
+1141|Une centaine de personnes ont participé à la réunion.
+1142|J'ai oublié cette histoire depuis longtemps.
+1143|Il était tard, je n'ai pas eu d'autre choix que de rentrer.
+1144|Je plaisantais seulement.
+1145|Il faut au moins une semaine.
+1146|Il a fini par réussir.
+1147|C'est fait spécialement pour toi.
+1148|La porte s'ouvre automatiquement.
+1149|Il est toujours le premier arrivé.
+1150|La ville se développe rapidement.
+1151|Fais ce qui est demandé, s'il te plaît.
+1152|Nous avançons comme prévu.
+1153|Ses résultats ont été reconnus par tous.
+1154|Tout le monde est venu, sauf lui.
+1155|Il m'a fait un sourire.
+1156|Comme tu veux, moi ça me va.
+1157|C'est toi qui t'occupes de cette affaire.
+1158|À cause de la pluie, le match a été annulé.
+1159|C'est pourquoi nous devons nous préparer tôt.
+1160|Il sait non seulement chanter, mais aussi danser.
+1161|Pas seulement moi, tout le monde est d'accord.
+1162|Quoi qu'il arrive, je te soutiens.
+1163|Si tu viens, préviens-moi.
+1164|C'est seulement avec des efforts qu'on peut réussir.
+1165|D'un côté il faut travailler, de l'autre il faut se reposer.
+1166|Même les enfants comprennent ça.
+1167|Tout ce qu'il a dit est vrai.
+1168|Il fait un temps magnifique !
+1169|Haha, c'est trop drôle !
+1170|Tu peux aller un peu plus vite ?
+1171|La température monte doucement.
+1172|Monte d'abord, j'arrive tout de suite.
+1173|Il est descendu, il redescendra tout à l'heure.
+1174|La nation chinoise a des millénaires de civilisation.
+1175|C'est une bonne idée.
+1176|Il a présidé la réunion d'aujourd'hui.
+1177|L'école a organisé un spectacle.
+1178|Nous avons attendu longtemps.
+1179|En voyant son vieil ami, il a souri de joie.
+1180|Tout le monde voulait prendre la parole.
+1181|Nous devons tout faire pour gagner.
+1182|Il a très bien réussi sa carrière.
+1183|En fait, il le savait depuis longtemps.
+1184|Les peuples des deux pays ont beaucoup d'échanges.
+1185|Nous échangeons souvent nos expériences.
+1186|Allez payer devant, s'il vous plaît.
+1187|La nouvelle méthode a donné de bons résultats.
+1188|Maman a embrassé l'enfant.
+1189|Le professeur est très chaleureux avec nous.
+1190|Tout le personnel est arrivé.
+1191|La vie des gens est de plus en plus belle.
+1192|C'est ça, le sens de la vie.
+1193|Il a fini la mission en un seul jour.
+1194|Il attend toujours cette nouvelle.
+1195|Cette fois, c'est moi qui paie.
+1196|Je te salue de sa part.
+1197|La délégation a visité les Nations unies.
+1198|Depuis la rentrée, j'ai beaucoup progressé.
+1199|Il dirige l'institut depuis dix ans.

@@ -37,7 +37,7 @@ svg.i{width:20px;height:20px;flex:none}
 .chip.star{color:var(--gold2)}.chip.star svg{fill:var(--gold);stroke:var(--gold)}
 main{max-width:640px;margin:0 auto;padding:6px 16px calc(var(--sb) + 104px)}
 .sec{font-size:13px;font-weight:600;color:var(--mute);margin:22px 4px 10px}
-.tabs{position:fixed;left:12px;right:12px;bottom:calc(var(--sb) + 10px);z-index:6;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:24px;max-width:520px;margin:0 auto}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(var(--sb) + 10px);z-index:6;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:24px;max-width:560px;margin:0 auto}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border:0;background:none;border-radius:18px;font-size:11px;font-weight:600;color:var(--mute);cursor:pointer;position:relative}
 .tab.on{color:var(--ink);background:var(--glass2)}
 .tab .dot{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px}
@@ -195,6 +195,39 @@ select option{color:#111}
 .contour{display:block;width:100%;max-width:260px;height:110px;margin:6px auto 0}
 .legend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--mute)}
 .legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+/* mandarin */
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lvc{padding:14px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.lvc .h{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.lvc .h b{font-size:20px;letter-spacing:-.01em}.lvc .h small{color:var(--mute);font-size:12px}
+.lvc .s{font-size:13px;color:var(--mute);margin-top:2px}
+.lvc.cur{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.22)}
+.ctx{padding:16px;text-align:left}
+.sent{display:flex;flex-wrap:wrap;gap:4px 2px;align-items:flex-end;justify-content:center}
+.tok{display:inline-flex;flex-direction:column;align-items:center;padding:4px 4px 2px;border-radius:10px;border:0;background:none;cursor:pointer;font:500 28px/1.25 var(--han),serif;color:var(--ink)}
+.tok small{font:500 12px/1.2 Inter,system-ui,sans-serif;color:var(--mute);min-height:14px}
+.nopy .tok small{visibility:hidden}
+.tok.hl{background:rgba(245,185,66,.18);color:var(--gold2)}
+.tok.nw{text-decoration:underline dotted rgba(103,232,249,.7);text-underline-offset:6px}
+.tok.on{background:var(--glass2)}
+.tokinfo{min-height:0;margin-top:8px;font-size:15px;text-align:center}
+.tokinfo:not(:empty){padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.2)}
+.tokinfo b{font:500 22px var(--han),serif}.tokinfo .py2{color:var(--gold2);margin:0 6px}
+.trans{margin:12px 0 0;font-size:17px;text-align:center;color:var(--ink)}
+.trans small{color:var(--mute)}
+.blurred .sent{filter:blur(9px);pointer-events:none}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:62px}
+.tile{padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);font:500 24px var(--han),serif;color:var(--ink);cursor:pointer}
+.tile.used{opacity:.25;pointer-events:none}
+.answer{min-height:74px;padding:10px;border-radius:18px;border:1px dashed rgba(255,255,255,.25);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.answer.ok{border:1px solid var(--ok);background:rgba(74,222,128,.1)}.answer.no{border:1px solid var(--red);background:rgba(255,90,110,.08)}
+.chars{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font:500 30px var(--han),serif;margin:8px 0}
+.chars span.y{color:var(--ok)}.chars span.n{color:var(--red);text-decoration:underline}
+.sylls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.syl{padding:8px 12px;border-radius:14px;border:1px solid var(--line);text-align:center;min-width:72px}
+.syl b{display:block;font-size:18px}.syl small{font-size:12px;color:var(--mute)}
+.syl.y{border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.12)}.syl.n{border-color:rgba(255,90,110,.5);background:rgba(255,90,110,.1)}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -204,7 +237,7 @@ select option{color:#111}
 <div class="top">
   <h1 id="title">Apprendre</h1>
   <button class="chip fire" id="chipStreak" aria-label="Série">{{i:flame}}<span id="streakN">0</span></button>
-  <span class="chip star" aria-label="Clés apprises">{{i:star}}<span id="starsN">0</span></span>
+  <span class="chip star" aria-label="Mots et clés appris">{{i:star}}<span id="starsN">0</span></span>
 </div>
 
 <main>
@@ -214,8 +247,25 @@ select option{color:#111}
       <div><h2 id="todayT">Objectif du jour</h2><p id="todayP"></p></div>
     </div>
     <button class="glass next" id="nextBtn"><div class="han" id="nextHan">一</div><div><div class="t" id="nextT"></div><div class="s" id="nextS"></div></div><span class="go">{{i:play}}</span></button>
-    <div class="sec">Parcours · 18 unités, de 1 à 17 traits</div>
+    <div class="sec">Mandarin · HSK 1 à 6</div>
+    <div class="lvgrid" id="hskLevels"></div>
+    <div class="sec">Fondations · les 214 clés, de 1 à 17 traits</div>
     <div id="units"></div>
+  </section>
+
+  <section id="v-listen" class="hidden">
+    <div class="glass big-card">
+      <div class="flame" style="color:var(--ice);filter:none;width:72px;height:72px">{{i:headphones}}</div>
+      <h2 style="margin:0 0 4px;font-size:22px">Écouter et lire</h2>
+      <p id="lsP">Des phrases choisies pour toi : tu connais déjà presque tous les mots.</p>
+      <div class="seg" id="lsMode" style="justify-content:center;margin:0 auto 14px;width:max-content"><button data-m="text">Texte visible</button><button data-m="audio">Écoute d'abord</button></div>
+      <button class="btn primary wide" id="lsBtn">{{i:play}} Commencer une écoute (10 phrases)</button>
+    </div>
+    <div class="stats">
+      <div class="glass stat"><b>{{i:audio-lines}}<span id="lsDone">0</span></b><small>Phrases écoutées</small></div>
+      <div class="glass stat"><b>{{i:languages}}<span id="lsWords">0</span></b><small>Mots connus</small></div>
+    </div>
+    <p class="note">La méthode : on apprend surtout en comprenant beaucoup de chinois un peu au-dessus de son niveau (entrée compréhensible), puis en s'obligeant à produire des phrases (sortie). Ici, chaque phrase contient au moins 90 % de mots que tu connais déjà. Touche un mot inconnu pour voir son sens et l'ajouter à tes révisions.</p>
   </section>
 
   <section id="v-review" class="hidden">
@@ -261,10 +311,11 @@ select option{color:#111}
     </div>
     <div class="sec">À propos</div>
     <div class="glass credits">
-      <b>Les 214 clés du chinois</b> · version 1.0<br>
+      <b>214 clés · Mandarin</b> · version 2.0<br>
       Ordre des traits : Hanzi Writer (MIT), données Make Me a Hanzi (Arphic Public License).<br>
       Liste des clés et traductions : chinese-radicals, Nicolas Jaussaud.<br>
       Enregistrements audio : mp3-chinese-pinyin-sound (domaine public).<br>
+      Vocabulaire HSK : complete-hsk-vocabulary (MIT). Dictionnaire français : CFDICT, Chine-Informations.com (CC BY-SA 3.0). Phrases graduées : hsk-sentences-audio (CC BY-SA 4.0), traductions françaises HSK 1-3 réalisées pour l'app (CC BY-SA 4.0).<br>
       Formes anciennes : hanzi-glyphs-svg (CC0 ; os oraculaires : Li & Bian, CC BY 4.0). Origines : Make Me a Hanzi. Pinyin : pinyin-pro (MIT).<br>
       Polices : Inter et Noto Serif SC (SIL Open Font License). Icônes : Lucide (ISC).
     </div>
@@ -273,6 +324,7 @@ select option{color:#111}
 
 <nav class="glass tabs" id="tabs">
   <button class="tab on" data-v="learn">{{i:map}}Apprendre</button>
+  <button class="tab" data-v="listen">{{i:headphones}}Écouter</button>
   <button class="tab" data-v="review">{{i:rotate-ccw}}Réviser<span class="dot hidden" id="dueDot"></span></button>
   <button class="tab" data-v="streak">{{i:flame}}Série</button>
   <button class="tab" data-v="settings">{{i:settings}}Réglages</button>
@@ -291,7 +343,7 @@ select option{color:#111}
 {
 const ITEMS=/*ITEMS*/;
 const STROKES=/*STROKES*/;
-const IC={check:`{{i:check}}`,x:`{{i:x}}`,vol:`{{i:volume-2}}`,eye:`{{i:eye}}`,lock:`{{i:lock}}`,flame:`{{i:flame}}`,trophy:`{{i:trophy}}`,frz:`{{i:snowflake}}`,pen:`{{i:pen-line}}`,ear:`{{i:ear}}`,sparkles:`{{i:sparkles}}`,book:`{{i:book-open}}`,mic:`{{i:mic}}`,history:`{{i:history}}`};
+const IC={check:`{{i:check}}`,x:`{{i:x}}`,vol:`{{i:volume-2}}`,eye:`{{i:eye}}`,lock:`{{i:lock}}`,flame:`{{i:flame}}`,trophy:`{{i:trophy}}`,frz:`{{i:snowflake}}`,pen:`{{i:pen-line}}`,ear:`{{i:ear}}`,sparkles:`{{i:sparkles}}`,book:`{{i:book-open}}`,mic:`{{i:mic}}`,history:`{{i:history}}`,headphones:`{{i:headphones}}`,snail:`{{i:snail}}`,puzzle:`{{i:puzzle}}`,languages:`{{i:languages}}`,plus:`{{i:plus}}`,repeat:`{{i:repeat-2}}`};
 const $=id=>document.getElementById(id);
 const BY={};ITEMS.forEach(x=>BY[x.c]=x);
 const UNIT=12,LES=4,UNITS=[];for(let i=0;i<ITEMS.length;i+=UNIT)UNITS.push(ITEMS.slice(i,i+UNIT));
@@ -306,7 +358,7 @@ const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacit
 const P=n=>CAP?window.Capacitor.Plugins[n]:null;
 const KEY='cles214.v1';
 let S;
-const fresh=()=>({goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
+const fresh=()=>({base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
 async function load(){let raw=null;try{raw=P('Preferences')?(await P('Preferences').get({key:KEY})).value:localStorage.getItem(KEY)}catch(e){}
   try{S=Object.assign(fresh(),raw?JSON.parse(raw):{})}catch(e){S=fresh()}}
 function save(){const v=JSON.stringify(S);try{P('Preferences')?P('Preferences').set({key:KEY,value:v}):localStorage.setItem(KEY,v)}catch(e){}}
@@ -349,8 +401,8 @@ function tts(c){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtteranc
 
 /* navigation */
 let view='learn';
-const TITLES={learn:'Apprendre',review:'Réviser',streak:'Ma série',settings:'Réglages'};
-function go(v){view=v;['learn','review','streak','settings'].forEach(k=>$('v-'+k).classList.toggle('hidden',k!==v));
+const TITLES={learn:'Apprendre',listen:'Écouter et lire',review:'Réviser',streak:'Ma série',settings:'Réglages'};
+function go(v){view=v;['learn','listen','review','streak','settings'].forEach(k=>$('v-'+k).classList.toggle('hidden',k!==v));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$('title').textContent=TITLES[v];window.scrollTo(0,0);render()}
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){haptic();go(t.dataset.v)}};
 $('chipStreak').onclick=()=>go('streak');
@@ -358,10 +410,10 @@ $('chipStreak').onclick=()=>go('streak');
 function render(){
   $('streakN').textContent=liveStreak();$('chipStreak').classList.toggle('off',!doneToday());
   $('starsN').textContent=Object.keys(S.learned).length;
-  const d=due().length;$('dueDot').textContent=d;$('dueDot').classList.toggle('hidden',!d);
-  ({learn:renderLearn,review:renderReview,streak:renderStreak,settings:renderSettings})[view]()}
+  const d=due().length+dueW().length;$('dueDot').textContent=d;$('dueDot').classList.toggle('hidden',!d);
+  ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings})[view]()}
 
-function renderLearn(){
+function renderLearn(){renderHsk();
   const xp=xpToday(),g=S.goal,p=Math.min(1,xp/g);
   $('ringArc').style.strokeDashoffset=97.4*(1-p);$('ringTxt').textContent=Math.min(xp,g)+'/'+g;
   $('todayT').textContent=p>=1?'Objectif atteint':doneToday()?'Série gardée aujourd\'hui':'Objectif du jour';
@@ -377,16 +429,16 @@ function renderLearn(){
       <div class="nodes">${ls.map(([l,i])=>{const st=i<S.lessonsDone?'done':i===S.lessonsDone?'cur':'locked';
         return `<button class="node ${st}" data-l="${i}"${st==='locked'?' disabled':''}><b>${l.items.map(x=>x.c).join('')}</b>${st==='done'?'Terminée':st==='cur'?'À faire':'Verrouillée'}</button>`}).join('')}</div></div>`}).join('')}
 $('units').onclick=e=>{const b=e.target.closest('.node');if(b&&!b.disabled)startLesson(+b.dataset.l)};
-$('nextBtn').onclick=()=>S.lessonsDone>=LESSONS.length?go('review'):startLesson(S.lessonsDone);
+$('nextBtn').onclick=()=>startHsk(curLv());
 
 function renderReview(){
   const d=due(),ks=Object.keys(S.learned);
-  $('dueN').textContent=d.length;
-  $('dueP').textContent=!ks.length?'Fais ta première leçon pour débloquer les révisions.':d.length?(d.length>1?'clés à revoir aujourd\'hui':'clé à revoir aujourd\'hui'):'Rien à revoir pour l\'instant. Reviens demain.';
-  $('reviewBtn').disabled=!d.length;
+  const dw=dueW().length;$('dueN').textContent=d.length+dw;
+  $('dueP').textContent=!ks.length&&!Object.keys(S.vocab).length?'Fais ta première leçon pour débloquer les révisions.':d.length+dw?`à revoir aujourd'hui : ${pl(dw,'mot')}, ${pl(d.length,'clé')}`:'Rien à revoir pour l\'instant. Reviens demain.';
+  $('reviewBtn').disabled=!(d.length+dw);
   $('knownT').textContent=`Clés apprises · ${ks.length} sur 214`;$('knownEmpty').classList.toggle('hidden',ks.length>0);
   $('known').innerHTML=ITEMS.filter(x=>S.learned[x.c]).map(x=>`<button class="k" data-c="${x.c}" style="--p:${S.learned[x.c].box/(INT.length-1)*100}%">${x.c}<i></i></button>`).join('')}
-$('reviewBtn').onclick=()=>{if(due().length)startReview()};
+$('reviewBtn').onclick=()=>{if(due().length+dueW().length)startReview()};
 const fmtDue=k=>{const d=ddiff(dkey(),k);return d<=0?'aujourd\'hui':d===1?'demain':'dans '+d+' jours'};
 $('known').onclick=e=>{const b=e.target.closest('.k');if(!b)return;const x=BY[b.dataset.c];speak(x.c);
   modal(`<div class="hero-han" style="font-size:96px;margin:0">${x.c}</div><h3 style="text-align:center">${esc(x.p)} · ${esc(x.f)}</h3><p style="text-align:center">${pl(x.n,'trait')} · clé n° ${x.k}. Prochaine révision ${fmtDue(S.learned[x.c].due)}.</p>
@@ -508,6 +560,146 @@ function speakStep(x,B,q){let tries=0;
     $('sNext').onclick=()=>{qi++;step()}};
   idle();foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>speak(x.c),250)}
 
+/* ---------- mandarin : HSK 1-6 (mots, phrases, écoute, production) ---------- */
+let W=null,SE=null;const WL={},TIDX={},HL={};
+async function hskData(){if(W)return;const[a,b]=await Promise.all([fetch('hsk-words.json').then(r=>r.json()),fetch('hsk-sentences.json').then(r=>r.json())]);
+  W=a;SE=b;W.forEach(x=>{x.c=x.w;WL[x.w]=x;(HL[x.lv]=HL[x.lv]||[]).push(x)});
+  SE.forEach((s,i)=>s.tk.forEach(t=>{(TIDX[t[0]]=TIDX[t[0]]||[]).push(i)}))}
+const WPL=5;
+const lessonsOf=lv=>Math.ceil(((HL[lv]||[]).length)/WPL);
+const PUNCT=/^[\s，。！？、；：“”‘’（）《》…—,.!?;:'"()]+$/;
+function isKnown(w){if(PUNCT.test(w))return true;const x=WL[w];if(!x)return true;return !!S.vocab[w]||x.lv<S.base}
+function coverage(s){let k=0,n=0;for(const t of s.tk){if(PUNCT.test(t[0]))continue;n++;if(isKnown(t[0]))k++}return n?k/n:1}
+function ctxFor(w,n){return (TIDX[w]||[]).map(i=>SE[i]).map(s=>({s,u:s.tk.filter(t=>t[0]!==w&&!isKnown(t[0])).length,l:s.tk.length})).sort((a,b)=>a.u-b.u||a.l-b.l).slice(0,n).map(o=>o.s)}
+function curLv(){let lv=Math.max(1,S.base);for(let l=1;l<=6;l++)if((S.hl[l]||0)>0&&l>lv)lv=l;while(lv<6&&HL[lv]&&(S.hl[lv]||0)>=lessonsOf(lv))lv++;return lv}
+const knownCount=()=>W?W.filter(x=>isKnown(x.w)).length:Object.keys(S.vocab).length;
+const tr=s=>s.fr?esc(s.fr):`${esc(s.en)} <small>(traduction anglaise)</small>`;
+const meanW=w=>w.fr||w.en||'';
+const firstW=w=>meanW(w).split(/[,;]/)[0].trim();
+function dueW(){const t=dkey();return Object.keys(S.vocab).filter(w=>S.vocab[w].due<=t)}
+function gradeW(w,ok){const L=S.vocab[w]||(S.vocab[w]={box:0,due:dkey()});L.box=ok?Math.min(L.box+1,INT.length-1):1;L.due=addDays(dkey(),INT[L.box])}
+function say(text,rate){if(!S.sound)return;try{curAudio&&curAudio.pause()}catch(e){}const T=P('TextToSpeech');
+  if(T){T.stop().catch(()=>{}).finally(()=>T.speak({text,lang:'zh-CN',rate:rate||1}).catch(()=>{}));return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=(rate||1)*.85;speechSynthesis.speak(u)}catch(e){}}
+function sentHTML(s,hl){return `<div class="sent">${s.tk.map((t,i)=>PUNCT.test(t[0])?'':`<button class="tok${t[0]===hl?' hl':''}${t[0]!==hl&&!isKnown(t[0])?' nw':''}" data-i="${i}"><small>${esc(t[1])}</small>${esc(t[0])}</button>`).join('')}</div>`}
+function bindTokens(box,s){box.querySelector('.sent').onclick=e=>{const b=e.target.closest('.tok');if(!b)return;const t=s.tk[+b.dataset.i],w=WL[t[0]];
+  box.querySelectorAll('.tok').forEach(o=>o.classList.remove('on'));b.classList.add('on');say(t[0]);
+  const add=w&&!S.vocab[w.w]&&!isKnown(w.w);
+  box.querySelector('.tokinfo').innerHTML=`<b>${esc(t[0])}</b><span class="py2">${esc(t[1])}</span>${esc(w?meanW(w):t[2])}${w?` <small style="color:var(--mute)">· HSK ${w.lv}</small>`:''}${add?`<div style="margin-top:8px"><button class="btn" id="addW" style="min-height:40px">${IC.plus} Ajouter à mes révisions</button></div>`:''}`;
+  const a=box.querySelector('#addW');if(a)a.onclick=()=>{S.vocab[w.w]={box:1,due:addDays(dkey(),1)};save();a.outerHTML='<small style="color:var(--ok)">Ajouté aux révisions</small>';b.classList.remove('nw')}}}
+function ctxBox(s,hl,opt={}){return `<div class="glass ctx${opt.blur?' blurred':''}" id="ctx">${sentHTML(s,hl)}<div class="tokinfo"></div>
+  <div class="tools" style="flex-wrap:wrap"><button class="btn" id="sSay">${IC.vol} Phrase</button><button class="btn" id="sSlow">${IC.snail} Lent</button>${opt.blur?`<button class="btn" id="sShow">${IC.eye} Texte</button>`:''}<button class="btn" id="sTr">${IC.languages} Sens</button></div>
+  <p class="trans hidden" id="trans">${tr(s)}</p></div>`}
+function bindCtx(s){const c=$('ctx');bindTokens(c,s);$('sSay').onclick=()=>say(s.zh);$('sSlow').onclick=()=>say(s.zh,.6);$('sTr').onclick=()=>$('trans').classList.toggle('hidden');
+  if($('sShow'))$('sShow').onclick=()=>{c.classList.remove('blurred');$('sShow').remove()}}
+function wdis(w,n){const pool=(HL[w.lv]||W).filter(y=>y.w!==w.w&&firstW(y)!==firstW(w)&&y.w.length===w.w.length);return shuffle(pool.length>=n?pool:W.filter(y=>y.w!==w.w)).slice(0,n)}
+function syls(t){return pinyinPro.pinyin(t.replace(/[^㐀-鿿]/g,''),{type:'array',toneType:'num',v:true}).map(splitSyl).filter(Boolean)}
+
+const MSTEP={
+  disc(q,B){const w=q.x,s=q.s;
+    B.innerHTML=kind(IC.sparkles,`Nouveau mot · HSK ${w.lv}`)+`<div class="glass stage"><div class="hero-han" style="font-size:${w.w.length>2?56:76}px;margin:0">${esc(w.w)}</div><div class="py">${esc(w.p)}</div><div class="mean">${esc(meanW(w))}</div>
+      <div class="tools"><button class="btn" id="wSay">${IC.vol} Écouter</button></div></div>${s?`<div class="sec">En contexte</div>${ctxBox(s,w.w)}`:''}`;
+    $('wSay').onclick=()=>say(w.w);if(s)bindCtx(s);setTimeout(()=>say(w.w),250);
+    foot(`<button class="btn primary wide" id="sNext">Continuer</button>`);$('sNext').onclick=()=>{qi++;step()}},
+  wmean(q,B){const w=q.x;chooseW(B,q,kind(IC.book,'Comprendre')+`<h2 class="prompt">Que veut dire ce mot ?</h2><div class="hero-han" style="font-size:72px">${esc(w.w)}</div>`,o=>esc(firstW(o)),false)},
+  wfr(q,B){const w=q.x;chooseW(B,q,kind(IC.book,'Reconnaître')+`<h2 class="prompt">Comment dit-on « ${esc(firstW(w))} » ?</h2>`,o=>esc(o.w),true)},
+  wlisten(q,B){const w=q.x;chooseW(B,q,kind(IC.ear,'Écouter')+`<h2 class="prompt">Quel mot entends-tu ?</h2><button class="listen" id="lBtn" aria-label="Écouter">${IC.vol}</button>`,o=>esc(o.w),true);$('lBtn').onclick=()=>say(w.w);setTimeout(()=>say(w.w),250)},
+  build(q,B){const s=q.s,words=s.tk.map(t=>t[0]).filter(t=>!PUNCT.test(t)),tiles=shuffle(words.map((t,i)=>({t,i})));let ans=[];
+    B.innerHTML=kind(IC.puzzle,'Construire la phrase')+`<h2 class="prompt">Dis en chinois : « ${s.fr?esc(s.fr):esc(s.en)} »</h2><div class="answer" id="ans"></div><div class="tiles" id="tiles">${tiles.map((o,k)=>`<button class="tile" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>`;
+    const draw=()=>{$('ans').innerHTML=ans.map((k,j)=>`<button class="tile" data-j="${j}">${esc(tiles[k].t)}</button>`).join('');
+      $('tiles').querySelectorAll('.tile').forEach(b=>b.classList.toggle('used',ans.includes(+b.dataset.k)));$('chk').disabled=ans.length!==tiles.length};
+    foot(`<button class="btn primary wide" id="chk" disabled>Vérifier</button>`);
+    $('tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.classList.contains('used'))return;haptic();ans.push(+b.dataset.k);say(tiles[+b.dataset.k].t);draw()};
+    $('ans').onclick=e=>{const b=e.target.closest('.tile');if(!b||$('chk').dataset.done)return;ans.splice(+b.dataset.j,1);draw()};
+    $('chk').onclick=()=>{$('chk').dataset.done=1;const ok=ans.map(k=>tiles[k].t).join('')===words.join('');$('ans').classList.add(ok?'ok':'no');say(s.zh);
+      answer(ok,q.x,ok?`${s.zh}`:`La bonne phrase : ${s.zh}`)}},
+  shadow(q,B){const s=q.s,target=s.zh.replace(/[^㐀-鿿]/g,'');let tries=0;
+    const head=kind(IC.repeat,'Répéter (shadowing)')+`<h2 class="prompt">Écoute, puis répète la phrase</h2>${ctxBox(s,null)}`;
+    const idle=m=>{B.innerHTML=head+`<button class="mic" id="micBtn" aria-label="Parler">${IC.mic}</button><div class="mic-l" id="micL">${m||'Touche le micro, puis dis toute la phrase'}</div>`;bindCtx(s);$('micBtn').onclick=go_};
+    const go_=async()=>{const m=$('micBtn');if(m.classList.contains('on'))return;m.classList.add('on');$('micL').textContent='Je t\'écoute…';let res;
+      try{res=await listen()}catch(e){idle(e==='refus'?'Autorise le micro dans les réglages du téléphone.':'Le micro n\'est pas disponible ici.');return}
+      if(!res.length){idle('Je n\'ai rien entendu. Parle plus fort, près du micro.');return}tries++;
+      let best=null;for(const r of res){const h=r.replace(/[^㐀-鿿]/g,''),m2=lcsMask(target,h),sc=m2.filter(Boolean).length/target.length;if(!best||sc>best.sc)best={sc,m:m2,h}}
+      const ok=best.sc>=.8;if(ok&&tries===1)firstOk++;ok?(sfx.ok(),haptic('ok')):(sfx.no(),haptic('no'));
+      const miss=[...target].filter((c,i)=>!best.m[i]);
+      B.innerHTML=head+`<div class="glass tips"><h4 style="color:${ok?'var(--ok)':'var(--red)'}">${Math.round(best.sc*100)} % de la phrase reconnue</h4>
+        <div class="chars">${[...target].map((c,i)=>`<span class="${best.m[i]?'y':'n'}">${c}</span>`).join('')}</div>
+        <p>${ok?'Très bien. Répète-la encore une fois en suivant le rythme du modèle.':`À retravailler : ${miss.slice(0,6).map(c=>`${c} (${pinyinPro.pinyin(c)})`).join(', ')}. Écoute la version lente, puis réessaie.`}</p><p style="color:var(--mute)">On a entendu : « ${esc(best.h||'—')} »</p></div>`;
+      bindCtx(s);foot(`<div class="pair"><button class="btn wide" id="spAgain">${IC.mic} Réessayer</button><button class="btn primary wide" id="sNext">Continuer</button></div>`);
+      $('spAgain').onclick=()=>{foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};idle()};$('sNext').onclick=()=>{qi++;step()}};
+    idle();foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>say(s.zh),300)},
+  wspeak(q,B){const w=q.x,T=syls(w.w);let tries=0;
+    const head=kind(IC.mic,'Prononciation')+`<h2 class="prompt">Dis ce mot à voix haute</h2><div class="say-target"><div class="hz" style="font-size:${w.w.length>2?48:72}px">${esc(w.w)}</div><div><div class="py">${esc(w.p)}</div><button class="btn" id="spModel" style="min-height:40px;margin-top:6px">${IC.vol} Modèle</button></div></div>`;
+    const idle=m=>{B.innerHTML=head+`<button class="mic" id="micBtn" aria-label="Parler">${IC.mic}</button><div class="mic-l" id="micL">${m||'Touche le micro, puis parle'}</div>`;$('spModel').onclick=()=>say(w.w);$('micBtn').onclick=go_};
+    const go_=async()=>{const m=$('micBtn');if(m.classList.contains('on'))return;m.classList.add('on');$('micL').textContent='Je t\'écoute…';let res;
+      try{res=await listen()}catch(e){idle(e==='refus'?'Autorise le micro dans les réglages du téléphone.':'Le micro n\'est pas disponible ici.');return}
+      let best=null;for(const r of res){const H=syls(r);if(!H.length)continue;
+        for(let o=0;o<=Math.max(0,H.length-T.length);o++){const cmp=T.map((t,i)=>{const h=H[o+i];return{t,h,ok:h?{ini:h.ini===t.ini,fin:h.fin===t.fin,tone:h.tone===t.tone}:{ini:false,fin:false,tone:false}}});
+          const sc=cmp.reduce((a,c)=>a+c.ok.ini+c.ok.fin+c.ok.tone*1.1,0);if(!best||sc>best.sc)best={sc,cmp,raw:r}}}
+      if(!best){idle('Je n\'ai rien entendu. Parle plus fort, près du micro.');return}tries++;
+      const all=best.cmp.every(c=>c.ok.ini&&c.ok.fin&&c.ok.tone);if(all&&tries===1)firstOk++;all?(sfx.ok(),haptic('ok')):(sfx.no(),haptic('no'));
+      if(mode==='review'&&tries===1)gradeW(w.w,all);
+      const bad=best.cmp.find(c=>!(c.ok.ini&&c.ok.fin&&c.ok.tone));let tip='';
+      if(bad){const t=bad.t,h=bad.h||{ini:'',fin:'',tone:5};
+        if(!bad.ok.ini)tip+=`<p><b>Début de « ${fmtSyl(t)} »</b> : tu as dit « ${h.ini||'—'} ». ${esc(INI_TIP[t.ini]||'')}</p>`;
+        if(!bad.ok.fin)tip+=`<p><b>Fin de « ${fmtSyl(t)} »</b> : tu as dit « ${(h.fin||'—').replace(/v/g,'ü')} ». ${esc(finTip(t))}</p>`;
+        if(!bad.ok.tone)tip+=`<p><b>Ton de « ${fmtSyl(t)} »</b> : tu as fait le ${TONE[h.tone][0]}, il faut le ${TONE[t.tone][0]} (${TONE[t.tone][1]}). ${esc(TONE[t.tone][2])}</p>${contour(t.tone,h.tone)}`}
+      B.innerHTML=head+`<div class="sylls">${best.cmp.map(c=>{const g=c.ok.ini&&c.ok.fin&&c.ok.tone;return `<div class="syl ${g?'y':'n'}"><b>${fmtSyl(c.t)}${c.t.tone}</b><small>${c.h?'entendu : '+fmtSyl(c.h)+c.h.tone:'non entendu'}</small></div>`}).join('')}</div>
+        <div class="glass tips">${all?`<h4 style="color:var(--ok)">Parfait, on a bien entendu « ${esc(w.p)} »</h4>`:`<h4>Presque. Voici quoi corriger :</h4>${tip}`}</div>`;
+      $('spModel').onclick=()=>say(w.w);
+      foot(`<div class="pair"><button class="btn wide" id="spAgain">${IC.mic} Réessayer</button><button class="btn primary wide" id="sNext">Continuer</button></div>`);
+      $('spAgain').onclick=()=>{foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};idle()};$('sNext').onclick=()=>{qi++;step()}};
+    idle();foot(`<button class="btn wide" id="sNext">Passer</button>`);$('sNext').onclick=()=>{qi++;step()};setTimeout(()=>say(w.w),250)},
+  read(q,B){const s=q.s,blur=S.lmode==='audio';
+    B.innerHTML=kind(IC.headphones,`Écoute · HSK ${s.lv} · ${Math.round(coverage(s)*100)} % de mots connus`)+`<h2 class="prompt">${blur?'Écoute d\'abord. Tu comprends ?':'Lis et écoute. Tu comprends ?'}</h2>`+ctxBox(s,null,{blur});
+    bindCtx(s);setTimeout(()=>say(s.zh),300);
+    foot(`<div class="pair"><button class="btn wide" id="rNo">Pas compris</button><button class="btn primary wide" id="rYes">Compris</button></div>`);
+    const done=ok=>{S.seen.push(s.id);if(S.seen.length>800)S.seen=S.seen.slice(-800);S.heard=(S.heard||0)+1;if(ok)firstOk++;if(!ok)$('trans').classList.remove('hidden');
+      if(!ok){foot(`<button class="btn primary wide" id="sNext">Continuer</button>`);$('sNext').onclick=()=>{qi++;step()};$('ctx').classList.remove('blurred')}else{qi++;step()}};
+    $('rNo').onclick=()=>done(false);$('rYes').onclick=()=>done(true)}
+};
+function chooseW(B,q,head,label,han){const w=q.x,opts=shuffle([w,...wdis(w,3)]);
+  B.innerHTML=head+`<div class="opts">${opts.map(o=>`<button class="glass opt${han?' han':''}" data-v="${esc(o.w)}" style="${han&&o.w.length>2?'font-size:36px':''}">${label(o)}</button>`).join('')}</div>`;
+  let sel=null,locked=false;foot(`<button class="btn primary wide" id="chk" disabled>Vérifier</button>`);
+  B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;haptic();B.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;$('chk').disabled=false};
+  $('chk').onclick=()=>{if(!sel||locked)return;locked=true;const ok=sel===w.w;
+    B.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');if(o.dataset.v===w.w)o.classList.add('ok');else if(o.dataset.v===sel)o.classList.add('no')});
+    say(w.w);answer(ok,w,`${w.w} · ${w.p} · ${firstW(w)}`)}}
+function lcsMask(a,b){const A=[...a],Bc=[...b],n=A.length,m=Bc.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=A[i]===Bc[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const mask=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(A[i]===Bc[j]){mask[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return mask}
+
+let curHsk=null;
+async function startHsk(lv){await hskData();const i=S.hl[lv]||0,ws=HL[lv].slice(i*WPL,i*WPL+WPL);if(!ws.length)return go('review');
+  mode='hsk';curHsk={lv,i,ws};Q=[];const ctx={};
+  ws.forEach(w=>{const c=ctxFor(w.w,2);ctx[w.w]=c;Q.push({t:'disc',x:w,s:c[0]})});
+  const pr=[];ws.forEach(w=>{pr.push({t:Math.random()<.5?'wmean':'wlisten',x:w});pr.push({t:'wfr',x:w})});Q.push(...shuffle(pr));
+  const bs=[...new Set(ws.map(w=>ctx[w.w][1]||ctx[w.w][0]).filter(s=>s&&s.tk.length>=2&&s.tk.length<=8))];
+  shuffle(bs).slice(0,2).forEach(s=>Q.push({t:'build',x:{c:'b'+s.id},s}));
+  if(canSpeak()){shuffle(ws).slice(0,2).forEach(w=>Q.push({t:'wspeak',x:w}));const sh=ws.map(w=>ctx[w.w][0]).find(s=>s&&s.tk.length<=10);if(sh)Q.push({t:'shadow',x:{c:'h'+sh.id},s:sh})}
+  begin()}
+async function startListen(){await hskData();const lv=curLv(),seen=new Set(S.seen);
+  let pool=SE.filter(s=>s.lv<=lv&&!seen.has(s.id)).map(s=>({s,c:coverage(s)}));
+  let good=pool.filter(o=>o.c>=.9);if(good.length<10)good=pool.filter(o=>o.c>=.8);
+  if(good.length<5)return modal(`<h3>Encore quelques leçons</h3><p>Pour que l'écoute soit utile, tu dois comprendre presque tous les mots d'une phrase. Fais encore quelques leçons du HSK ${lv} : les phrases se débloquent au fur et à mesure.</p><div class="pair"><button class="btn wide" data-close>Fermer</button><button class="btn primary wide" id="goLes">Faire une leçon</button></div>`,()=>{$('goLes').onclick=()=>{closeModal();startHsk(lv)}});
+  const pick=shuffle(good).sort((a,b)=>b.c-a.c).slice(0,40);
+  mode='listen';Q=shuffle(pick).slice(0,10).map(o=>({t:'read',s:o.s,x:{c:'r'+o.s.id}}));if(!Q.length)return;begin()}
+async function renderHsk(){await hskData();const cl=curLv();
+  $('hskLevels').innerHTML=[1,2,3,4,5,6].map(lv=>{const n=lessonsOf(lv),d=Math.min(S.hl[lv]||0,n),known=lv<S.base;
+    return `<button class="glass lvc${lv===cl?' cur':''}" data-lv="${lv}"><div class="h"><b>HSK ${lv}</b><small>${HL[lv].length} mots</small></div>
+      <div class="s">${known?'Déjà acquis':d>=n?'Terminé':`Leçon ${d+1} sur ${n}`}</div><div class="prog"><i style="width:${known?100:d/n*100}%"></i></div></button>`}).join('');
+  const ws=HL[cl].slice((S.hl[cl]||0)*WPL,(S.hl[cl]||0)*WPL+WPL);
+  if(ws.length){$('nextHan').textContent=ws[0].w.length>2?ws[0].w[0]:ws[0].w;$('nextHan').style.fontSize=ws[0].w.length>1?'26px':'';
+    $('nextT').textContent=`HSK ${cl} · Leçon ${(S.hl[cl]||0)+1} sur ${lessonsOf(cl)}`;$('nextS').textContent=ws.map(w=>w.w).join(' · ')}
+  $('starsN').textContent=Object.keys(S.learned).length+Object.keys(S.vocab).length}
+$('hskLevels').onclick=e=>{const b=e.target.closest('.lvc');if(b)startHsk(+b.dataset.lv)};
+async function renderListen(){await hskData();document.querySelectorAll('#lsMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.lmode));
+  $('lsDone').textContent=S.heard||0;$('lsWords').textContent=knownCount();
+  const lv=curLv(),seen=new Set(S.seen),n=SE.filter(s=>s.lv<=lv&&!seen.has(s.id)&&coverage(s)>=.8).length;
+  $('lsP').textContent=n>=5?`${n} phrases sont prêtes pour toi : tu y connais au moins 80 % des mots.`:`Fais encore quelques leçons : les phrases se débloquent quand tu connais au moins 80 % de leurs mots.`}
+$('lsMode').onclick=e=>{const b=e.target.closest('button');if(b){S.lmode=b.dataset.m;save();renderListen()}};
+$('lsBtn').onclick=()=>startListen();
+
 /* séances : leçon ou révision */
 let Q=[],qi=0,n0=0,mode='',lessonIdx=0,firstOk=0,writer=null,missed=new Set();
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -515,17 +707,20 @@ function distractors(x,n){const pool=ITEMS.filter(y=>y.c!==x.c&&Math.abs(y.n-x.n
 function startLesson(i){mode='lesson';lessonIdx=i;const its=LESSONS[i].items;Q=[];
   its.forEach(x=>{Q.push({t:'intro',x});if(x.e||x.g)Q.push({t:'story',x});Q.push({t:'write',x,outline:true});if(canSpeak())Q.push({t:'speak',x})});
   ['char','listen','mean'].forEach(t=>shuffle(its).forEach(x=>Q.push({t,x})));begin()}
-function startReview(){mode='review';Q=shuffle(due().slice(0,10).map(c=>({t:['char','mean','listen','write'][Math.random()*4|0],x:BY[c],outline:false})));begin()}
-function begin(){qi=0;n0=Q.filter(q=>q.t!=='intro'&&q.t!=='story').length;firstOk=0;missed=new Set();$('sClose').classList.remove('hidden');$('session').classList.remove('hidden');step()}
+async function startReview(){await hskData();mode='review';const wt=['wmean','wfr','wlisten'];if(canSpeak())wt.push('wspeak');
+  Q=shuffle([...due().slice(0,6).map(c=>({t:['char','mean','listen','write'][Math.random()*4|0],x:BY[c],outline:false})),
+    ...dueW().slice(0,14).map(w=>({t:wt[Math.random()*wt.length|0],x:WL[w],k:'w'})).filter(q=>q.x)]);begin()}
+function begin(){qi=0;n0=Q.filter(q=>!['intro','story','disc','read'].includes(q.t)).length;firstOk=0;missed=new Set();$('sClose').classList.remove('hidden');$('session').classList.remove('hidden');step()}
 $('sClose').onclick=()=>{if(qi>=Q.length)return closeSession();
-  modal(`<h3>Quitter ${mode==='lesson'?'la leçon':'la révision'} ?</h3><p>Ta progression dans cette séance sera perdue.</p><div class="pair"><button class="btn wide" data-close>Continuer</button><button class="btn wide danger" id="quitBtn">Quitter</button></div>`,
+  modal(`<h3>Quitter ${mode==='review'?'la révision':mode==='listen'?'l\'écoute':'la leçon'} ?</h3><p>Ta progression dans cette séance sera perdue.</p><div class="pair"><button class="btn wide" data-close>Continuer</button><button class="btn wide danger" id="quitBtn">Quitter</button></div>`,
     ()=>{$('quitBtn').onclick=()=>{closeModal();closeSession()}})};
 function closeSession(){try{writer&&writer.cancelQuiz()}catch(e){}$('session').classList.add('hidden');render()}
 const bar=()=>{$('sBar').style.width=(Math.min(qi,Q.length)/Q.length*100)+'%'};
 const foot=h=>{$('sFoot').innerHTML=h};
 const kind=(ic,t)=>`<div class="kind">${ic}${t}</div>`;
 
-function step(){bar();if(qi>=Q.length)return finish();const q=Q[qi],x=q.x,B=$('sBody');
+function step(){bar();if(qi>=Q.length)return finish();const q=Q[qi],x=q.x,B=$('sBody');B.scrollTop=0;
+  if(MSTEP[q.t])return MSTEP[q.t](q,B);
   if(q.t==='intro'){
     B.innerHTML=kind(IC.sparkles,'Nouvelle clé')+`<div class="glass stage"><div id="target"></div><div class="py">${esc(x.p)}</div><div class="mean">${esc(x.f)}</div><div class="meta">${pl(x.n,'trait')} · clé n° ${x.k} sur 214</div>
       <div class="tools"><button class="btn" id="tSay">${IC.vol} Écouter</button><button class="btn" id="tAnim">${IC.eye} Revoir</button></div></div>`;
@@ -567,31 +762,35 @@ function mkWriter(x,outline){const size=$('target').clientWidth||240;
     strokeAnimationSpeed:.9,delayBetweenStrokes:300,charDataLoader:(c,ok)=>ok(STROKES[c])})}
 
 function answer(ok,x,detail){const q=Q[qi],id=x.c+q.t;
-  if(!q.retry){if(ok)firstOk++;if(mode==='review')grade(x.c,ok&&!missed.has(x.c))}
+  if(!q.retry){if(ok)firstOk++;if(mode==='review')(q.k==='w'?gradeW:grade)(x.c,ok&&!missed.has(x.c))}
   if(!ok){missed.add(x.c);if(!q.retry)Q.push(Object.assign({},q,{retry:true,outline:q.t==='write'?true:q.outline}))}
   ok?(sfx.ok(),haptic('ok')):(sfx.no(),haptic('no'));
   foot(`<div class="fb ${ok?'good':'bad'}"><span class="ic">${ok?IC.check:IC.x}</span><div><b>${ok?'Bien joué':'Pas encore'}</b><small>${esc(detail)}</small></div></div><button class="btn primary wide" id="sNext">Continuer</button>`);
   $('sNext').onclick=()=>{qi++;step()}}
 
 function finish(){bar();if(mode==='practice')return closeSession();
+  if(mode==='hsk'){curHsk.ws.forEach(w=>{if(!S.vocab[w.w])S.vocab[w.w]={box:1,due:addDays(dkey(),1)}});if((S.hl[curHsk.lv]||0)===curHsk.i)S.hl[curHsk.lv]=curHsk.i+1}
   if(mode==='lesson'){LESSONS[lessonIdx].items.forEach(x=>{if(!S.learned[x.c])S.learned[x.c]={box:1,due:addDays(dkey(),1)}});if(lessonIdx===S.lessonsDone)S.lessonsDone++}
   const before=xpToday();addXP(10);const r=extendStreak();save();
-  const goalHit=before<S.goal&&xpToday()>=S.goal,acc=Math.round(firstOk/Math.max(1,n0)*100);
+  const goalHit=before<S.goal&&xpToday()>=S.goal,acc=Math.round(firstOk/Math.max(1,mode==='listen'?Q.length:n0)*100);
   sfx.win();haptic('ok');
   const msg=r.used?'Une protection a sauvé ta série.':r.milestone?'7 jours de suite : tu gagnes une protection de série.':goalHit?'Objectif du jour atteint.':r.changed?'Ta série continue. Reviens demain.':'Continue comme ça.';
   $('sBody').innerHTML=`<div class="end"><div class="badge${r.changed?' fire':''} pop">${r.changed?IC.flame:IC.trophy}</div>
-    <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'?'Leçon terminée':'Révision terminée'}</h2><p>${msg}</p>
-    <div class="kpis"><div class="glass"><b>+10</b><small>points</small></div><div class="glass"><b>${acc}%</b><small>du premier coup</small></div><div class="glass"><b>${Object.keys(S.learned).length}</b><small>clés apprises</small></div></div></div>`;
+    <h2>${r.changed?pl(S.streak.n,'jour')+' de série':mode==='lesson'||mode==='hsk'?'Leçon terminée':mode==='listen'?'Écoute terminée':'Révision terminée'}</h2><p>${msg}</p>
+    <div class="kpis"><div class="glass"><b>+10</b><small>points</small></div><div class="glass"><b>${acc}%</b><small>${mode==='listen'?'compris':'du premier coup'}</small></div><div class="glass"><b>${mode==='lesson'?Object.keys(S.learned).length:Object.keys(S.vocab).length}</b><small>${mode==='lesson'?'clés apprises':'mots appris'}</small></div></div></div>`;
   foot(`<button class="btn primary wide" id="sDone">Terminer</button>`);$('sDone').onclick=closeSession}
 
 /* premier lancement */
-function onboarding(){$('session').classList.remove('hidden');$('sBar').style.width='0';$('sClose').classList.add('hidden');let g=S.goal;
-  const draw=()=>{$('sBody').innerHTML=`<div class="onb"><div class="seal">字</div><h2>Apprends les 214 clés du chinois</h2><p>Chaque caractère chinois est construit avec des clés. On commence par les plus simples, un trait à la fois.</p>
+function onboarding(){$('session').classList.remove('hidden');$('sBar').style.width='0';$('sClose').classList.add('hidden');let g=S.goal,b=S.base;
+  const draw=()=>{$('sBody').innerHTML=`<div class="onb"><div class="seal">中</div><h2>Apprends le mandarin</h2><p>Du HSK 1 au HSK 6 : écouter beaucoup, comprendre, puis parler et écrire. Avec en bonus les 214 clés des caractères.</p>
+    <div class="sec" style="text-align:left">Ton niveau</div>
+    ${[[1,'Je débute','On commence au HSK 1'],[2,'J\'ai le niveau HSK 1','On commence au HSK 2'],[3,'J\'ai le niveau HSK 2','On commence au HSK 3'],[4,'J\'ai le niveau HSK 3','On commence au HSK 4'],[5,'J\'ai le niveau HSK 4 ou plus','On commence au HSK 5']].map(([v,l,t])=>`<button class="glass goal${b===v?' on':''}" data-b="${v}"><b>${l}</b><small>${t}</small></button>`).join('')}
     <div class="sec" style="text-align:left">Combien de temps par jour ?</div>
-    ${[[10,'Tranquille','1 leçon · 3 min'],[20,'Régulier','2 leçons · 6 min'],[30,'Sérieux','3 leçons · 10 min']].map(([v,l,s])=>`<button class="glass goal${g===v?' on':''}" data-g="${v}"><b>${l}</b><small>${s}</small></button>`).join('')}</div>`;
-    $('sBody').querySelectorAll('.goal').forEach(b=>b.onclick=()=>{g=+b.dataset.g;haptic();draw()})};
+    ${[[10,'Tranquille','1 séance · 5 min'],[20,'Régulier','2 séances · 10 min'],[30,'Sérieux','3 séances · 15 min']].map(([v,l,t])=>`<button class="glass goal${g===v?' on':''}" data-g="${v}"><b>${l}</b><small>${t}</small></button>`).join('')}</div>`;
+    $('sBody').querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{g=+x.dataset.g;haptic();draw()});
+    $('sBody').querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{b=+x.dataset.b;haptic();draw()})};
   draw();foot(`<button class="btn primary wide" id="onbGo">Commencer la première leçon</button>`);
-  $('onbGo').onclick=()=>{S.goal=g;S.onboarded=true;save();startLesson(0)}}
+  $('onbGo').onclick=()=>{S.goal=g;S.base=b;S.onboarded=true;save();startHsk(b)}}
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)render()});
 load().then(()=>{render();if(!S.onboarded)onboarding();else if(S.rem)schedule()});

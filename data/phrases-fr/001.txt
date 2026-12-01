@@ -1,0 +1,280 @@
+0|Bonjour, professeur !
+1|Bonjour, ravi de te connaître.
+2|Merci ! De rien.
+3|Pardon. Ce n'est pas grave.
+4|Excusez-moi, comment t'appelles-tu ?
+5|Entrez, asseyez-vous.
+6|Au revoir, professeur !
+7|Je vais te présenter mon ami.
+8|Qui est-ce ?
+9|C'est mon professeur.
+10|Vous êtes tous étudiants ?
+11|Nous sommes camarades de classe.
+12|Elle aussi est médecin.
+13|Ils sont ouvriers.
+14|Je suis chinois, et toi ?
+15|Ce garçon est mon ami.
+16|Cette fille est très sérieuse.
+17|Monsieur, qui cherchez-vous ?
+18|Tout le monde est venu, sauf lui.
+19|Nous sommes cinq dans ma famille.
+20|Voici mon papa et ma maman.
+21|J'ai un grand frère et une petite sœur.
+22|C'est mon petit frère, et elle, c'est ma grande sœur.
+23|Grand-père et grand-mère sont tous les deux en bonne santé.
+24|Voici mon fils, et voilà ma fille.
+25|Elle, c'est ma copine ; lui, c'est mon copain.
+26|Ma mère est professeure, mon père est ouvrier.
+27|Nous sommes une famille.
+28|J'ai vingt ans cette année.
+29|Il y a douze mois dans une année.
+30|Il y a sept jours dans une semaine.
+31|Il a deux enfants.
+32|J'ai acheté trois livres.
+33|Il y a quarante élèves dans notre classe.
+34|C'est la deuxième fois.
+35|La moitié est à moi, la moitié est à toi.
+36|Ce livre coûte cent yuans.
+37|Mon petit frère a six ans, ma petite sœur a trois ans.
+38|Il fait plus chaud au sud qu'au nord.
+39|Quelle heure est-il ?
+40|Il est neuf heures et demie du matin.
+41|Quel jour sommes-nous ?
+42|Demain, c'est dimanche.
+43|Hier, c'était dimanche.
+44|J'ai cours le matin, pas l'après-midi.
+45|Nous déjeunons ensemble à midi.
+46|Il étudie souvent le soir.
+47|L'année prochaine, c'est la nouvelle année.
+48|L'année dernière, j'étais à Pékin.
+49|C'est le jour, pas la nuit.
+50|Il a plu avant-hier, aujourd'hui il ne pleut pas.
+51|Il rentre chez lui après-demain.
+52|Le matin, parfois je cours, parfois je marche.
+53|Je me lève à sept heures du matin.
+54|Je suis très fatigué, j'ai envie de dormir.
+55|Tu veux boire de l'eau ?
+56|Je voudrais boire une tasse de thé.
+57|Mangeons ensemble.
+58|Il regarde la télé.
+59|J'apprends à écrire les caractères.
+60|Parle chinois, s'il te plaît.
+61|Tu sais parler chinois ?
+62|Je sais cuisiner.
+63|Il aime lire.
+64|Je t'appelle.
+65|Ouvre la porte, s'il te plaît.
+66|Ferme la porte, s'il te plaît.
+67|Il chante très bien.
+68|Allons jouer dehors.
+69|Les enfants courent dehors.
+70|Il marche vite, moi je suis lent.
+71|Je dois me laver les mains.
+72|Assieds-toi et repose-toi un peu.
+73|Le professeur nous apprend les caractères chinois.
+74|J'ai oublié son nom.
+75|Je me souviens de toi, et j'ai retenu tes paroles.
+76|Tu sais où il habite ?
+77|J'ai compris.
+78|Dis-moi ton numéro de téléphone, s'il te plaît.
+79|On se prépare et on y va.
+80|Il n'est pas encore levé.
+81|Attends un peu, j'arrive tout de suite.
+82|Il m'aide à porter mes affaires.
+83|Merci pour ton aide.
+84|J'étudie à l'université.
+85|Il est étudiant, et moi je suis à l'école primaire.
+86|Je vais en cours, et je rentre dès la fin du cours.
+87|Il va au travail, je vais à l'école.
+88|Après le travail, je vais au magasin.
+89|Demain, c'est congé, pas d'école.
+90|Il y a un examen demain, je dois me préparer.
+91|Cet examen est très difficile.
+92|La bibliothèque est à côté du bâtiment des cours.
+93|Je travaille dans une école.
+94|Il va souvent sur Internet.
+95|J'ai beaucoup d'amis sur Internet.
+96|Il travaille à Pékin.
+97|Le livre est sur la table.
+98|Le livre est sous la table.
+99|Le magasin est à côté de l'hôpital.
+100|La bibliothèque est dans l'école.
+101|Il pleut dehors.
+102|L'hôpital est devant, le restaurant est derrière.
+103|Passe par la gauche, pas par la droite.
+104|J'habite à l'est de l'école.
+105|Le centre commercial est à l'ouest, l'institut est au nord.
+106|Il est debout à la porte.
+107|L'objet est au milieu de la pièce.
+108|Le livre est sur le lit, pas par terre.
+109|Il est en haut, je suis en bas.
+110|Il y a beaucoup d'arbres sur la montagne.
+111|Je veux aller à la gare.
+112|On prend un taxi pour l'aéroport.
+113|Il part à l'étranger en avion.
+114|Monte, on y va.
+115|On est arrivés, descends.
+116|La voiture est sur la route.
+117|J'achète le billet de train, tu achètes le billet d'avion.
+118|Le train arrive bientôt en gare.
+119|Il y a beaucoup de gens et de voitures au carrefour.
+120|Il lit dans la voiture.
+121|En rentrant à la maison, j'ai acheté du pain.
+122|Je veux acheter des vêtements neufs.
+123|C'est trop cher.
+124|Celui-là n'est pas cher, je le prends.
+125|Combien coûte ce livre ?
+126|Celui-ci coûte huit yuans.
+127|Mon portefeuille est dans le sac.
+128|Il y a beaucoup de monde au centre commercial.
+129|La librairie est derrière le magasin.
+130|Les fleurs ne sont pas chères, j'en achète.
+131|Combien coûte l'entrée ?
+132|J'aime manger du riz et des légumes.
+133|Au petit-déjeuner, je mange du pain et je bois du lait.
+134|Ce plat est délicieux.
+135|J'ai envie d'œufs et de viande.
+136|J'ai faim, et j'ai soif aussi.
+137|Les fruits sont bons, j'en achète.
+138|Une tasse de thé, s'il vous plaît.
+139|Ce soir, on mange des nouilles et des brioches farcies.
+140|Il fait très beau aujourd'hui.
+141|Il fait froid aujourd'hui, hier il faisait chaud.
+142|Il va pleuvoir demain.
+143|Il y a beaucoup de vent dehors.
+144|Il est très occupé, moi pas.
+145|Je suis très content, lui est fâché.
+146|La chambre est très propre.
+147|Il est malade, il va voir le médecin à l'hôpital.
+148|Le malade se repose à l'hôpital.
+149|Il fait vraiment froid aujourd'hui, je mets mes vêtements neufs.
+150|Je peux entrer ?
+151|Tu sais conduire ?
+152|Qu'est-ce que c'est ?
+153|À qui est ce livre ?
+154|Qu'est-ce qui t'arrive ?
+155|Lequel tu préfères ?
+156|Est-ce qu'il est étudiant ?
+157|Tu as le temps ?
+158|Comment s'écrit ce caractère ?
+159|Quelle est la date aujourd'hui ?
+160|Qu'est-ce que tu veux manger ? Ou plutôt boire un thé ?
+161|Parmi ces livres, lesquels sont à toi ?
+162|C'est mon téléphone.
+163|Mon ordinateur est tout neuf.
+164|Il y a un livre et un cahier sur la table.
+165|J'aime ce manuel et ce texte.
+166|Donne-moi la carte, s'il te plaît.
+167|Il y a beaucoup de tables dans la pièce.
+168|J'ai posé mon livre sur la table.
+169|Où sont les toilettes ?
+170|Nous aimons tous notre pays.
+171|Il fait très chaud dehors aujourd'hui.
+172|Ce livre est célèbre, et très utile aussi.
+173|L'école est loin, j'y vais en bus.
+174|Ce truc est trop lourd.
+175|Cette affaire est très importante.
+176|Ses passe-temps, c'est chanter et jouer au ballon.
+177|Ce film est célèbre et vraiment bien.
+178|Le cinéma est à côté du centre commercial.
+179|Je trouve ce livre très bien.
+180|La personne âgée chante à la maison.
+181|À la porte, il me regarde en souriant.
+182|Il va au cinéma avec des amis.
+183|Je l'ai vu, et il m'a vu aussi.
+184|J'ai entendu, j'ai bien entendu ce que tu as dit.
+185|Le professeur pose les questions, les élèves répondent.
+186|Je dois prendre un congé pour aller chez le médecin.
+187|Il y a beaucoup de caractères sur la dernière page.
+188|Ce sont les meilleurs fruits.
+189|Aujourd'hui, c'est mon anniversaire.
+190|J'ai vu cette personne revenir.
+191|Il est sorti, entrons.
+192|Il me raccompagne chez moi.
+193|Oui, ça c'est juste, et ça c'est faux.
+194|Viens ici, ne va pas là-bas.
+195|Ici, c'est une librairie ; là-bas, un restaurant.
+196|Il fait froid ici, chaud là-bas.
+197|À gauche, il y a la porte ; à droite, la route.
+198|En haut, il y a des chambres ; en bas, des magasins.
+199|Il y a des montagnes au nord et des arbres à l'ouest.
+200|Ma grande sœur est au collège.
+201|Cette femme est professeure, cet homme est médecin.
+202|La petite fille et le petit garçon jouent ensemble.
+203|Écoute-moi, s'il te plaît.
+204|Le professeur parle, les élèves font la dictée.
+205|Je veux apprendre une langue étrangère et de nouvelles choses.
+206|L'avion vole dans le ciel.
+207|J'ai oublié, tu t'en souviens ?
+208|J'ai un examen demain, je veux le réussir.
+209|Essaie celui-ci, s'il te plaît.
+210|Il habite à l'école.
+211|Je ne sais pas quoi faire.
+212|De retour à la maison, je suis très content.
+213|Il est rentré, je rentre aussi.
+214|Je suis très fatigué, je vais dormir.
+215|On est le combien aujourd'hui ?
+216|Il est encore tôt, pas tard.
+217|J'ai attendu longtemps.
+218|Ce ballon est le plus gros.
+219|Ne pars pas, attends encore un peu.
+220|Pars devant, nous venons ensemble.
+221|Celui-ci et celui-là sont pareils.
+222|Je viens de chez moi, et je suis déjà allé à Pékin.
+223|Il manque encore une personne.
+224|Certains boivent du thé, d'autres de l'eau.
+225|Donne-moi un peu d'eau, s'il te plaît.
+226|Je ne veux pas les autres choses.
+227|Sa maison est grande.
+228|L'arrêt est en bas.
+229|Donne-moi un verre, s'il te plaît.
+230|La télé a besoin d'électricité.
+231|Il y a un manuel dans mon cartable.
+232|C'est quel endroit ? On se retrouve à cet endroit.
+233|Il étudie à l'étranger.
+234|Mon ordinateur est cassé.
+235|Ce n'est pas juste.
+236|Il n'est pas très grand.
+237|Cette tasse est blanche.
+238|Un yuan vaut dix maos.
+239|J'ai retrouvé mon cartable.
+240|Il a eu un ballon.
+241|Le professeur est arrivé à l'école.
+242|C'est vraiment amusant.
+243|Ce n'est rien, pas de souci.
+244|À demain !
+245|Lis ce caractère, s'il te plaît.
+246|Il est entré dans la pièce.
+247|Le professeur est en réunion.
+248|Il aime plaisanter.
+249|Ferme la porte, s'il te plaît.
+250|Je suis au collège, mon petit frère est à l'école primaire.
+251|J'ai attendu une heure.
+252|Quand est-ce que tu viens ?
+253|On est quel jour aujourd'hui ?
+254|Il est malade, il doit aller voir le médecin.
+255|Donnez-moi le billet, s'il vous plaît.
+256|Grand-père est très vieux.
+257|D'accord, allons-y.
+258|Il est minuit.
+259|Ce repas est délicieux.
+260|Il y a peu de monde ici.
+261|Ne bouge pas !
+262|Ce mouvement est difficile.
+263|J'ai étudié le chinois pendant six mois.
+264|Tu n'es pas venu la dernière fois, viens la prochaine fois.
+265|Il chante en marchant.
+266|Maman est à la maison, papa n'y est pas.
+267|Elles sont toutes étudiantes.
+268|Mademoiselle, quelle heure est-il, s'il vous plaît ?
+269|L'enfant joue devant la porte.
+270|C'est la première fois que je viens.
+271|L'école est finie, rentrons.
+272|Je n'ai pas d'argent sur moi.
+273|Ces livres-là sont à moi.
+274|Cette maison est grande.
+275|Cette chanson est belle.
+276|Il y a des montagnes à l'est, au sud, à l'ouest et au nord.
+277|Il est neuf heures dix.
+278|Celle-ci est une fille, celui-là est un garçon.
+279|Je vais souvent dans ce magasin.

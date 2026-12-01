@@ -1,0 +1,280 @@
+280|C'est presque fini.
+281|Bienvenue à tous dans notre école !
+282|Bonne nuit, à demain.
+283|Désolé, je suis en retard.
+284|Merci pour ton aide.
+285|Bon voyage, reviens vite !
+286|Fais bon voyage, appelle-moi quand tu arrives.
+287|Bonjour à tous, je vais me présenter.
+288|Silence tout le monde, écoutez-moi d'abord.
+289|Allô, bonjour, qui est à l'appareil ?
+290|Ça fait longtemps ! Où étais-tu ?
+291|Le délégué de notre classe est très sympathique.
+292|C'est notre chef d'équipe, et un vieil ami à moi.
+293|C'est une jeune enseignante.
+294|Ce monsieur est un commerçant connu.
+295|Mon conjoint est médecin, il travaille à l'hôpital.
+296|Sa femme est peintre.
+297|Cet écrivain a écrit beaucoup de romans.
+298|Ce chauffeur conduit très prudemment.
+299|On est tous collègues, ne fais pas de manières.
+300|C'est notre chat, et ce sont nos chiens.
+301|La plupart des candidats ont eu de bons résultats.
+302|J'ai grandi dans le nord depuis tout petit.
+303|Il est né dans le sud.
+304|Ce jeune a de grandes ambitions.
+305|C'est le capitaine de notre équipe.
+306|Les adultes comme les enfants adorent cette émission.
+307|Les personnes âgées aiment les endroits calmes.
+308|Ce site est pour les ados.
+309|Toute ma famille adore les raviolis.
+310|Au Nouvel An, toute la famille mange ensemble.
+311|Chez moi, il y a une petite cour.
+312|Maman était très belle quand elle était jeune.
+313|Papa gagne plus qu'avant.
+314|L'enfant a grandi, il doit s'occuper de lui-même.
+315|D'habitude, grand-père aime lire le journal.
+316|Maman m'a dit de rentrer tôt.
+317|La famille a une grande influence sur les enfants.
+318|Le professeur a appelé les parents.
+319|Le chien est tout content de voir son maître.
+320|On a des invités à la maison.
+321|J'ai acheté deux jin de poisson et un kilo de viande.
+322|Cette route fait cinq kilomètres.
+323|Mille grammes, c'est un kilo.
+324|Notre école compte dix mille élèves.
+325|La Chine compte 1,4 milliard d'habitants.
+326|La plupart des élèves ont participé à l'activité.
+327|Beaucoup de touristes prennent des photos sur la place.
+328|J'ai lu ce livre deux fois.
+329|Cet immeuble a vingt étages.
+330|J'ai écrit une rédaction.
+331|Il m'a envoyé un SMS.
+332|J'ai reçu une lettre.
+333|Un lot de manuels coûte cent yuans en tout.
+334|Quelques personnes ne veulent pas y aller.
+335|Beaucoup de gens font la queue.
+336|Il y a plus de cent personnes.
+337|Compte combien de personnes il y a, s'il te plaît.
+338|Il a lu énormément de livres.
+339|J'ai dix livres, dont trois romans.
+340|Cet œuf pèse cinquante grammes.
+341|Ce livre coûte 5,40 yuans.
+342|Le mois prochain, l'école fête ses vingt ans.
+343|Le printemps est là, toutes les fleurs sont écloses.
+344|L'été il fait chaud, l'hiver il fait froid.
+345|L'automne est un bon moment pour la randonnée en montagne.
+346|La fête du Printemps est la fête la plus importante en Chine.
+347|Tu es libre ce week-end ?
+348|La semaine dernière, je suis allé au bord de la mer.
+349|La rentrée, c'est la semaine prochaine : je dois réviser le vocabulaire.
+350|Je me suis levé dès six heures du matin.
+351|Il a neigé hier au milieu de la nuit.
+352|La nuit, c'est très calme.
+353|Quelqu'un t'a appelé tout à l'heure.
+354|Ces temps-ci, je suis particulièrement occupé.
+355|Plus tard, il est parti travailler dans une autre ville.
+356|À l'époque, j'étais encore à l'école primaire.
+357|Pendant les vacances, je compte voyager.
+358|Octobre est mon mois préféré.
+359|Il y a deux ans, j'étais encore au lycée.
+360|Petit, j'avais peur du noir.
+361|Revoyons-nous au printemps prochain.
+362|J'étais petit à l'époque, je ne comprenais pas beaucoup de choses.
+363|À cette heure-ci, il y a peu de passants.
+364|Désormais, je viendrai souvent te voir.
+365|Cette semaine je suis débordé, la semaine prochaine ça ira mieux.
+366|C'est justement le moment de manger des raviolis.
+367|Il est trois heures et quart.
+368|Je prends une douche d'abord, puis je vais dormir.
+369|J'ai l'habitude de faire la sieste à midi.
+370|Avant de sortir, n'oublie pas d'éteindre la lumière.
+371|Il travaille en écoutant de la musique.
+372|Pose ton téléphone et mange d'abord.
+373|Il sort son carnet pour noter les nouveaux mots.
+374|Manger des nouilles avec des baguettes, c'est pratique.
+375|Il m'a appelé pour que je vienne l'aider.
+376|Parle plus bas, ne parle pas fort.
+377|J'ai poussé la porte et je suis entré dans la classe.
+378|Il me tient la main pour traverser la rue.
+379|Ne t'appuie pas contre le mur.
+380|Je sens l'odeur du repas.
+381|Le téléphone sonne, réponds s'il te plaît.
+382|Je suis tombé sur un vieil ami.
+383|Hier, j'ai croisé un camarade dans la rue.
+384|Il a hoché la tête pour dire oui.
+385|Lève la main pour répondre.
+386|Attention, la tasse va tomber !
+387|Ne pleure plus, raconte doucement.
+388|Je te sers un verre d'eau.
+389|Mettez-vous en rang et entrez par l'entrée.
+390|Les vêtements sont sales, je vais les laver.
+391|On a deux poissons à la maison.
+392|Il sort un journal de son sac.
+393|Ne salis pas tes vêtements neufs.
+394|On a fini de manger, je fais la vaisselle.
+395|Ne t'en va pas, attends-moi.
+396|On se sépare, à tout à l'heure.
+397|Il crie mon nom très fort.
+398|Parlons-en ensemble.
+399|Laisse-moi ton numéro, s'il te plaît.
+400|Il est resté à la maison pour garder les enfants.
+401|J'adore me faire des amis.
+402|Comment on utilise cette carte ?
+403|Calcule le total, s'il te plaît.
+404|Je m'occupe de cette affaire.
+405|Le nouveau semestre arrive.
+406|Je suis en deuxième année de lycée.
+407|Le professeur écrit les nouveaux mots au tableau.
+408|La prononciation de ce mot est difficile.
+409|Les mots que tu ne comprends pas, tu peux les chercher dans le dictionnaire.
+410|Il parle le mandarin couramment.
+411|Je parle un peu anglais.
+412|Mes notes sont meilleures que la dernière fois.
+413|Pendant l'examen, il faut bien vérifier.
+414|Le professeur nous demande de nous exercer encore et encore.
+415|Quand tu as fini tes devoirs, rends-les au professeur.
+416|Il a obtenu une très bonne note.
+417|Je me suis inscrit dans l'équipe de l'école.
+418|Le directeur a fait un discours à la soirée.
+419|Le délégué a prévenu tout le monde de la réunion de demain.
+420|Notre groupe a discuté de ce problème difficile.
+421|Explique ton point de vue, s'il te plaît.
+422|Tout le monde a proposé beaucoup de bonnes idées.
+423|Son avis est différent du mien.
+424|Les étudiants étrangers apprennent le mandarin.
+425|Le campus est très calme.
+426|Il n'y a pas assez de places dans notre classe.
+427|En cours, il faut bien écouter.
+428|Je connais ce texte par cœur.
+429|Le directeur t'attend dans son bureau.
+430|Les collègues de l'entreprise sont très chaleureux.
+431|Je travaille à temps partiel dans un restaurant.
+432|Il est parti faire un stage dans une entreprise.
+433|Les conditions de travail sont bonnes.
+434|Nous devons finir le projet avant le week-end.
+435|Mon lieu de travail est tout près de chez moi.
+436|Il travaille avec beaucoup de sérieux.
+437|Je compte partir à l'étranger l'année prochaine.
+438|L'école a organisé une soirée.
+439|Nous formons un groupe de cinq.
+440|Papa est en congé la semaine prochaine.
+441|C'est le maire de cette ville.
+442|Grand-père a enseigné toute sa vie.
+443|En face de la banque, il y a une pharmacie.
+444|L'entrée du supermarché est à gauche du portail.
+445|La sortie est par là, continuez tout droit.
+446|Il y a une grande place au centre-ville.
+447|Il y a beaucoup de boutiques dans cette rue.
+448|Devant l'école, il y a une route.
+449|Je t'attends au bord de la route.
+450|Je viens du nord-est de la Chine.
+451|Le climat du sud-ouest est très différent de celui du nord.
+452|Il fait frais à l'intérieur de la pièce.
+453|Si tu as quelque chose sur le cœur, dis-le.
+454|Il est à côté de moi.
+455|En Orient et en Occident, on ne fait pas pareil.
+456|Le train est entré en gare.
+457|Le portail de leur maison donne au sud-est.
+458|Nous sommes arrivés au milieu du carrefour.
+459|Je vais au travail en métro.
+460|Il y a beaucoup de monde dans la station de métro.
+461|Tu peux y aller en bus.
+462|Le bus arrive, monte vite !
+463|Le taxi est plus cher que le métro.
+464|Je sais faire du vélo.
+465|Il va à l'école à vélo.
+466|Nous traversons la rivière en bateau.
+467|L'avion va bientôt décoller.
+468|Pour partir à l'étranger, il faut son passeport.
+469|Il rentre dans son pays le mois prochain.
+470|Ce voyage s'est très bien passé.
+471|Les voyageurs font la queue pour monter.
+472|Il y a beaucoup de véhicules sur la route, fais attention.
+473|Les transports sont pratiques ici : dix minutes en bus.
+474|Le parking est derrière l'hôtel.
+475|Interdit de se garer ici.
+476|Nous partons de l'école.
+477|Il m'a demandé son chemin.
+478|Passe devant le parc, et tu arrives chez moi.
+479|Traverse cette rue, et le supermarché est là.
+480|La voiture roule trop vite, ça fait peur.
+481|Au supermarché, c'est moins cher qu'en boutique.
+482|Ce manteau est un peu cher.
+483|Je veux acheter des baskets, et toi ?
+484|Ce vêtement est exactement à ma taille.
+485|Je peux payer par carte de crédit ?
+486|Ma carte bancaire est dans mon portefeuille.
+487|Tu peux changer de l'argent à la banque.
+488|Ce magasin vend des choses très ordinaires.
+489|Il y a beaucoup de clients dans le magasin.
+490|La pub dit que c'est très pratique.
+491|Je suis satisfait du service de ce magasin.
+492|J'ai loué une petite maison pour y habiter.
+493|Cette chambre est à louer.
+494|Le bus est plein, attendons le prochain.
+495|Pesez ce poisson, s'il vous plaît.
+496|Ajoute un nom sur la liste, s'il te plaît.
+497|Au petit-déjeuner, j'ai mangé un œuf.
+498|À midi, je mange un plat rapide au bureau.
+499|Ce soir, tu veux manger chinois ou occidental ?
+500|Le poisson doit être bien cuit avant de le manger.
+501|C'est moi qui invite aujourd'hui, servez-vous.
+502|Montrez-moi la carte, s'il vous plaît.
+503|À notre amitié !
+504|Il a bu une bouteille d'alcool.
+505|Les nouilles étaient bonnes, j'ai bien mangé.
+506|Ce plat a bon goût.
+507|Il ne faut pas manger trop souvent des nouilles instantanées.
+508|J'ai commandé à emporter.
+509|Les raviolis sont le plat préféré des gens du nord.
+510|Le lait a refroidi, je vais le réchauffer.
+511|Manger du poisson, c'est bon pour la santé.
+512|Ajoute un peu d'huile dans les nouilles.
+513|Il fait beau aujourd'hui, pas un nuage dans le ciel.
+514|Demain nuageux, après-demain couvert.
+515|Le ciel se couvre, il va peut-être pleuvoir.
+516|Il fait froid, couvre-toi bien pour sortir.
+517|Aujourd'hui, il fait moins trois degrés.
+518|Il neige dehors, tout est blanc.
+519|Le vent souffle très fort.
+520|L'air est bon, allons nous promener.
+521|Le temps s'est éclairci, le soleil est sorti.
+522|J'ai mal à la tête, je veux aller voir le médecin.
+523|Il a mal aux jambes et aux pieds.
+524|J'ai un peu mal aux yeux.
+525|Elle a les cheveux noirs et longs.
+526|Il est grand.
+527|Pourquoi ton visage est-il si rouge ?
+528|Le médecin a regardé ma bouche.
+529|Le médecin m'a examiné.
+530|Prends le médicament et va te reposer.
+531|Prends les comprimés trois fois par jour.
+532|Il y a un sirop dans la bouteille.
+533|Il est tombé malade et a été hospitalisé.
+534|Grand-père est sorti de l'hôpital aujourd'hui, toute la famille est contente.
+535|Faire du sport, c'est bon pour la santé.
+536|J'ai bien dormi, je me sens bien.
+537|Ne t'inquiète pas, le médecin arrive tout de suite.
+538|Je ne me sens pas bien du tout, je suis peut-être malade.
+539|Bois beaucoup d'eau, couche-toi tôt, et tu iras vite mieux.
+540|J'aime jouer au basket et au tennis.
+541|L'équipe de volley s'entraîne au gymnase.
+542|Beaucoup de gens font du sport au stade.
+543|Notre équipe est de plus en plus forte.
+544|Le week-end, je vais souvent marcher en montagne.
+545|Allons nous asseoir sur la pelouse du parc.
+546|Il connaît beaucoup de chansons à la mode.
+547|Il y a un concert ce soir.
+548|Cette émission est intéressante.
+549|Tu as vu les infos d'hier ?
+550|J'ai vu tous les films de cette star.
+551|Il a raconté une blague, tout le monde a ri.
+552|Je prends des photos avec mon appareil, elles sont toutes belles.
+553|Ces images sont vraiment belles.
+554|J'apprends à peindre.
+555|La musique me met de bonne humeur.
+556|Il aime les sciences et veut devenir scientifique.
+557|C'est une école internationale.
+558|Tout le pays fête le Nouvel An.
+559|Revoir de vieux amis me rend heureux.

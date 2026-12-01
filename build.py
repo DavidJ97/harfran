@@ -73,8 +73,9 @@ def icon(m):
     return re.sub(r"\s+", " ", svg)
 
 
-shutil.rmtree(OUT, ignore_errors=True)
-os.makedirs(f"{OUT}/audio"); os.makedirs(f"{OUT}/fonts")
+for d in ("audio", "fonts"):
+    shutil.rmtree(f"{OUT}/{d}", ignore_errors=True)
+    os.makedirs(f"{OUT}/{d}")
 
 rad = json.load(open(RAD))
 items, strokes, missing_audio = [], {}, []

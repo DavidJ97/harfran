@@ -4,7 +4,8 @@
 
 ```bash
 npm install
-python3 build.py <chinese-radicals.json> <hanzi-writer-data/data> <NotoSerifSC-Medium.otf>
+python3 build.py <chinese-radicals.json> <hanzi-writer-data/data> <NotoSerifSC-Medium.otf> <hanzi-glyphs-svg> <makemeahanzi/dictionary.txt>
+python3 build_hsk.py <complete-hsk-vocabulary> <cfdict.u8> <hsk-sentences-audio/data/sentences.json>
 npx cap sync          # Node 24 minimum
 npx cap open ios      # Xcode (Mac obligatoire) → Product > Archive → TestFlight
 npx cap open android  # Android Studio → Build > Generate Signed App Bundle (.aab)
@@ -14,8 +15,8 @@ Identifiant : `com.spiralia.cles214` · Nom affiché : **214 clés** · Version 
 
 ## 2. Comptes
 
-- Apple Developer Program : 99 $ US/an. Enfants → catégorie **Kids**, tranche **6-8 ans** (ou 9-11).
-- Google Play Console : 25 $ US une fois. Programme **Teacher Approved / Familles**, public cible 6-12 ans.
+- Apple Developer Program : 99 $ US/an. Catégorie **Éducation**, classification 4+ (l'app vise maintenant ados et adultes : plus besoin de la catégorie Kids).
+- Google Play Console : 25 $ US une fois. Public cible : 13 ans et plus.
 
 ## 3. Conformité « apps pour enfants » (déjà en place dans le code)
 
@@ -37,12 +38,18 @@ Réponses aux questionnaires :
 
 ## 4. Fiche du store (FR)
 
-**Nom** : 214 clés – Caractères chinois
-**Sous-titre** (30 car.) : Écrire le chinois, trait à trait
+**Nom** : 214 clés – Apprendre le mandarin
+**Sous-titre** (30 car.) : Du HSK 1 au HSK 6
 **Description courte** (Google, 80 car.) : Apprends les 214 clés du chinois : écriture, prononciation, révisions.
 
 **Description** :
-Chaque caractère chinois est construit avec des clés. « 214 clés » les fait découvrir une à une, de la plus simple (un seul trait) à la plus difficile.
+Apprends le mandarin du HSK 1 au HSK 6 avec une méthode fondée sur la recherche : beaucoup d'écoute compréhensible, de la production orale et écrite, et des révisions au bon moment.
+
+• 5 363 mots du HSK 3.0 (niveaux 1 à 6), en leçons courtes de 5 mots
+• Chaque mot découvert dans une vraie phrase, avec le sens de chaque mot au toucher
+• Plus de 4 000 phrases graduées à écouter : l'app choisit celles dont tu connais au moins 80 % des mots
+• Construire des phrases, répéter après le modèle (shadowing), prononcer au micro avec correction du ton
+• Les 214 clés des caractères : écriture au doigt et histoire de chaque clé
 
 • Un parcours de 18 unités et 54 leçons courtes
 • L'animation de chaque trait, dans le bon ordre
@@ -54,7 +61,7 @@ Chaque caractère chinois est construit avec des clés. « 214 clés » les fait
 • Une série quotidienne, des objectifs et des protections de série pour garder l'habitude
 • Sans publicité, sans compte, sans collecte de données, utilisable hors ligne
 
-**Mots-clés (Apple, 100 car.)** : chinois,mandarin,caractères,hanzi,écriture,radicaux,pinyin,calligraphie,enfant,langue
+**Mots-clés (Apple, 100 car.)** : chinois,mandarin,HSK,caractères,hanzi,pinyin,vocabulaire,prononciation,écoute,langue
 
 ## 5. Captures d'écran à fournir
 

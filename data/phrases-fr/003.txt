@@ -1,0 +1,300 @@
+560|Elle était ravie de recevoir ce cadeau.
+561|Merci à tous de vous soucier de moi.
+562|Ce qu'il promet, il le fait toujours.
+563|Je crois que tu peux y arriver.
+564|Je croyais que tu ne viendrais pas.
+565|Je pense qu'il a raison.
+566|Il prend son travail très au sérieux.
+567|Avec des efforts, on peut réaliser ses rêves.
+568|J'ai confiance en moi.
+569|C'est difficile, mais je veux bien essayer.
+570|Si tu as le temps, passe chez moi.
+571|À cause de la pluie, l'activité a été arrêtée.
+572|Non seulement il parle anglais, mais il le parle couramment.
+573|Tu peux prendre le métro, ou le bus.
+574|On mange d'abord, puis on en discute.
+575|Il s'est arrêté net, comme s'il se rappelait quelque chose.
+576|Ah, c'est toi !
+577|Cette histoire est triste.
+578|Il ne répond pas à mes appels exprès.
+579|C'est du passé, n'y pense plus.
+580|Je n'oublierai jamais ton aide.
+581|Ça m'a beaucoup touché.
+582|Ne sois pas triste, ce n'est pas une mauvaise chose.
+583|C'est quelqu'un de bien, pas un méchant.
+584|Faire comme ça a beaucoup d'inconvénients.
+585|Les beaux jours arrivent.
+586|C'est une bonne occasion.
+587|Il était tellement en colère qu'il ne pouvait plus parler.
+588|Quel enfant adorable !
+589|C'est une histoire d'amour.
+590|Ce soir, la lune est grande et brillante.
+591|Il y a beaucoup d'étoiles dans le ciel.
+592|La mer est bleue.
+593|Nous avons passé la journée au bord de la mer.
+594|L'herbe au bord du lac a reverdi.
+595|Ce fleuve est long et coule vers l'est.
+596|Les oiseaux chantent dans les arbres.
+597|Il y a beaucoup d'animaux au zoo.
+598|J'aime la nature.
+599|La Terre est notre maison.
+600|Toutes les fleurs du jardin sont écloses.
+601|Mon chat est adorable.
+602|La poule a pondu un œuf.
+603|Il y a une carte de la Chine au mur de la classe.
+604|La lumière s'allume, la pièce est bien éclairée.
+605|Mon stylo et mon papier sont sur le bureau.
+606|Imprime-moi cette liste, s'il te plaît.
+607|Quand tu as fini avec l'ordinateur, n'oublie pas de l'éteindre.
+608|Après l'avoir allumé, attends encore un peu.
+609|Le téléphone n'a plus de réseau.
+610|J'ai vu cette information sur le site.
+611|Internet ne marche plus à la maison.
+612|La machine à laver est en panne, on doit laver à la main.
+613|Ce dictionnaire est très utile.
+614|Écris ton nom et prénom, s'il te plaît.
+615|Cet exercice est trop dur, je n'y arrive pas.
+616|Que veut dire cette phrase ?
+617|Donne un exemple, s'il te plaît.
+618|Par exemple, ce mot a deux prononciations.
+619|Le chiffre huit se prononce comme « fa ».
+620|Où est apparu le problème ?
+621|Nous avons trouvé la cause.
+622|Avec cette méthode, le résultat sera meilleur.
+623|Quel est le but de faire ça ?
+624|Ce qu'il dit est plein de bon sens.
+625|Ne t'inquiète pas, on va trouver une solution.
+626|C'est la partie la plus importante.
+627|Vu sous cet angle, il a raison.
+628|Ces deux mots veulent dire à peu près la même chose.
+629|Les choses sont en cours.
+630|Il vient de sortir, appelle-le sur son portable.
+631|Je viens de voir cet avis.
+632|Il ne se couche qu'à dix heures.
+633|Ce film est plutôt bien.
+634|Je suis vraiment épuisé.
+635|Si tu as une question, demande-moi quand tu veux.
+636|Il est encore en retard.
+637|Aujourd'hui, il fait encore plus froid qu'hier.
+638|Il t'attend depuis le début.
+639|Les touristes représentent plus de la moitié.
+640|Il a été bien accueilli par tout le monde.
+641|Il comprend beaucoup de choses sur la vie.
+642|Tous les élèves sont arrivés.
+643|J'ai emprunté un roman.
+644|Il a demandé au professeur de réexpliquer.
+645|Il se fait tard, je dois y aller.
+646|Il commence à faire froid.
+647|Le petit arbre est devenu un grand arbre.
+648|Cette phrase doit être corrigée.
+649|Il a changé d'avis.
+650|Tout le monde nous encourage.
+651|J'ai choisi le cours de niveau intermédiaire.
+652|C'est un hôtel haut de gamme.
+653|Tout le monde est égal.
+654|Ce n'est pas juste.
+655|Je veux une vie libre.
+656|Être sain et sauf, c'est le plus important.
+657|Cette phrase est fausse, ne la crois pas.
+658|Ce sac est léger.
+659|Cette route est plate, on y marche facilement.
+660|D'habitude, je me lève à sept heures.
+661|Ta réponse est correcte.
+662|Sa prononciation est précise.
+663|Nous sommes tout à fait du même avis.
+664|C'est un problème courant.
+665|Ce sont tous des mots courants.
+666|Mon niveau est moyen.
+667|Ce vêtement est un peu moche.
+668|Cette chanson est vraiment désagréable à écouter.
+669|Si tu as quelque chose à dire, dis-le franchement.
+670|Cette route est bloquée.
+671|En étudiant, j'ai compris beaucoup de choses.
+672|J'accepte ta suggestion.
+673|Ensuite, voici une émission musicale.
+674|J'ai reçu l'avis de l'entreprise.
+675|Nous avons obtenu un résultat.
+676|J'ai découvert un problème.
+677|J'ai déjà vu cette personne.
+678|Je ne pensais pas que tu viendrais aussi.
+679|Certains animaux adorent dormir, comme les chats.
+680|J'aime le sport, par exemple le ballon et la montagne.
+681|Le bus est moins rapide que le vélo.
+682|Il n'a pas l'air très content.
+683|Il est toujours en retard.
+684|Je prends souvent le métro.
+685|Il va bientôt faire nuit.
+686|Le train arrive bientôt.
+687|J'ai entendu parler de toi depuis longtemps.
+688|Réécris-le, s'il te plaît.
+689|Je veux juste me reposer.
+690|Il pleut, qu'est-ce qu'on fait ?
+691|Tu as trouvé comment ce film ?
+692|C'est quel genre de personne ?
+693|Ne marche pas si vite.
+694|Tous les autres sont partis.
+695|J'en ai mangé juste un tout petit peu.
+696|Il fait un peu froid aujourd'hui.
+697|Il ne viendra peut-être pas.
+698|Peu de temps après, il est rentré dans son pays.
+699|Depuis combien de temps tu apprends le chinois ?
+700|Lis ce paragraphe, s'il te plaît.
+701|Il a une classe d'avance sur moi.
+702|Prends deux comprimés et ça ira mieux.
+703|Ma montre retarde de cinq minutes.
+704|Cette montre, c'est un cadeau de mon père.
+705|Ce mot a deux syllabes.
+706|Une langue, il faut beaucoup la pratiquer.
+707|Ce médicament est très efficace.
+708|Je ne comprends pas ta façon de faire.
+709|Son comportement est difficile à comprendre.
+710|Nous agissons tout de suite.
+711|Grand-père a confiance en la médecine chinoise, papa va chez le médecin occidental.
+712|C'est le point clé d'aujourd'hui.
+713|Ce qui caractérise cet endroit, c'est le calme.
+714|Nous ne sommes pas dans la bonne direction.
+715|Ce qu'il dit ne correspond pas à la réalité.
+716|Le nom de cette rue est intéressant.
+717|Ma carte ne marche plus.
+718|Écoute ce dialogue, s'il te plaît.
+719|Pour ce qui est de la nourriture, il n'y attache pas trop d'importance.
+720|Devenir professeur, c'est mon rêve.
+721|Rouge, jaune, noir : quelle couleur tu préfères ?
+722|Le printemps est arrivé, les collines sont devenues vertes.
+723|Ses chaussures sont jaunes.
+724|Il a neigé, la neige est blanche.
+725|La mer est immense, et très bleue.
+726|Les tables et les chaises de la classe sont neuves.
+727|Je prends des notes en cours.
+728|Le riz cuit est fait avec du riz.
+729|J'ai un peu mal aux yeux.
+730|Mes cheveux sont trop longs, je veux les couper un peu.
+731|Ne touche pas à cette bouteille !
+732|Il a quitté la maison pour une autre ville.
+733|Le chat est monté dans l'arbre.
+734|Les affaires seront livrées demain.
+735|Viens vite !
+736|Il a apporté beaucoup de choses à manger de chez lui.
+737|J'ai eu mon billet d'avion.
+738|Je ne peux pas accepter cet argent.
+739|En grandissant, il est devenu médecin.
+740|Son rêve s'est réalisé, il est devenu écrivain.
+741|Beaucoup d'étoiles sont apparues dans le ciel.
+742|Quel est votre nom de famille, s'il vous plaît ?
+743|Cinq plus cinq égale dix.
+744|Il parle souvent de toi.
+745|On en reparlera plus tard.
+746|Je t'en prie, ne sois plus fâché.
+747|Maman fait à manger à la maison.
+748|Allons rendre nos devoirs.
+749|Prenez bien vos affaires avant de descendre.
+750|Comment s'appelle cette chose ?
+751|Nous avons visité leur école.
+752|Ta voix est vraiment agréable.
+753|Il a l'air un peu fatigué.
+754|Parle plus clairement, s'il te plaît.
+755|Comment tu vas ces temps-ci ?
+756|Pourquoi tu ne l'as pas dit plus tôt ?
+757|Ne t'inquiète pas, je ferai attention.
+758|J'ai l'impression qu'il va pleuvoir aujourd'hui.
+759|Fais attention en traversant, la sécurité avant tout.
+760|Il a beaucoup de choses à dire dans son cœur.
+761|Le logement est un problème important.
+762|En cours d'EPS, on joue au ballon.
+763|L'éducation est une affaire importante pour un pays.
+764|Il enseigne depuis vingt ans.
+765|J'aime voyager, et aussi prendre des photos.
+766|Le quotidien du matin sort le matin, le journal du soir sort l'après-midi.
+767|Il adore raconter des blagues.
+768|C'est l'université la plus célèbre de notre province.
+769|Il travaille à l'institut, c'en est le directeur.
+770|Notre groupe compte cinq personnes.
+771|Cet hôpital a beaucoup de services.
+772|La fête du Printemps est la plus grande fête de l'année.
+773|Il y a deux équipes sur le terrain.
+774|Ce livre est en anglais.
+775|Mille yuans, ce n'est pas rien.
+776|J'ai fini tous mes devoirs.
+777|Tout le monde est venu.
+778|Une partie des gens part d'abord, les autres restent.
+779|La plupart des gens aiment le beau temps.
+780|Allons manger.
+781|Faire comme ça, ce n'est pas bien ; comme ça, c'est mieux.
+782|À l'époque, on ne se connaissait pas encore.
+783|À ce moment-là, je dormais.
+784|À ce moment, on a entendu la porte.
+785|Plus le ciel est sombre, plus les étoiles brillent.
+786|Les nuits d'hiver sont longues.
+787|À l'âge mûr, on a beaucoup de choses à gérer.
+788|Les jeunes jouent au basket sur le terrain.
+789|Tout le monde adore le Nouvel An.
+790|Le soleil se lève à l'est.
+791|Il habite dans le nord-ouest.
+792|Cette route est longue et plate.
+793|Des grands yeux, c'est trop mignon.
+794|C'est très bien, on laisse comme ça.
+795|Les écoliers et les collégiens sont en vacances.
+796|Le mois le plus chaud de l'année, c'est juillet.
+797|Il y aura une grosse pluie cet après-midi.
+798|Peu de temps après, il est revenu.
+799|Il n'est pas du tout satisfait du résultat.
+800|Ce vêtement lui va très bien.
+801|Il n'est pas comme d'habitude aujourd'hui, il parle très peu.
+802|Tu ne peux pas faire comme ça.
+803|Ne joue pas sur la route !
+804|Mais je veux quand même essayer.
+805|Mais il n'a pas écouté.
+806|Mais il n'est pas venu.
+807|Nous sommes arrivés en même temps.
+808|Nous avons acheté les mêmes chaussures.
+809|Le problème principal, c'est le manque de temps.
+810|C'est vraiment quelqu'un de bien.
+811|Tôt ou tard, il le saura.
+812|Ensuite, nous passons à la deuxième question.
+813|Les moins de dix-huit ans n'ont pas le droit de conduire.
+814|En dehors des études, il aime aussi le sport.
+815|Tout ce que tu as dit est juste.
+816|On a encore assez de temps ?
+817|Il est plutôt grand.
+818|Il y a beaucoup d'arbres dans notre cour.
+819|Mon père est ingénieur, ma mère est fonctionnaire.
+820|Cette jeune femme est une chanteuse célèbre.
+821|Cette vieille dame fait partie de ma famille.
+822|C'est le responsable de notre service.
+823|Le directeur Li est un expert.
+824|Le journaliste fait un reportage en direct.
+825|Les policiers et les agents de la circulation travaillent au carrefour.
+826|Le médecin m'a dit de me reposer davantage.
+827|Le serveur nous a apporté la carte.
+828|Les bénévoles aident les gens à régler leurs difficultés.
+829|C'est le patron de cette usine.
+830|Les employés sont satisfaits de leur salaire.
+831|Mon grand-père a pris sa retraite l'année dernière.
+832|C'est un talent, elle est très compétente.
+833|Le ministre a envoyé des représentants dans trois pays.
+834|Le metteur en scène et les acteurs sont tous sur scène.
+835|Les supporters et les fans de musique sont très enthousiastes.
+836|C'est l'auteur de ce livre.
+837|Le public s'est levé.
+838|Les concurrents sont tous très forts.
+839|Chaque citoyen a ses propres responsabilités.
+840|Il a un caractère positif et une forte personnalité.
+841|C'est une mère formidable.
+842|Cet enfant est très doué.
+843|Il a du savoir-faire, et du talent aussi.
+844|C'est une connaissance à moi.
+845|L'équipe masculine et l'équipe féminine ont gagné.
+846|Les Chinois vivent partout dans le monde.
+847|Mes parents vivent tous les deux à la campagne.
+848|Ils se sont mariés l'année dernière.
+849|Il paraît qu'ils ont divorcé.
+850|Elle n'a pas encore trouvé avec qui se marier.
+851|Les enfants doivent prendre soin de leurs parents.
+852|Nous avons acheté de nouveaux meubles et un canapé.
+853|On a installé la clim dans la pièce.
+854|J'ai mis la couette sur le lit.
+855|Le propriétaire a augmenté le loyer.
+856|Ma ville natale est un petit village.
+857|Les paysages de ma région natale sont magnifiques.
+858|Toute la famille a rangé la maison ensemble.
+859|Quand on déménage, il faut emporter tous les meubles.
