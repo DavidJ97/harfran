@@ -263,7 +263,7 @@ select option{color:#111}
 .syl{padding:8px 12px;border-radius:12px;background:var(--surface);text-align:center;min-width:72px}
 .syl b{display:block;font-size:18px}.syl small{font-size:12px;color:var(--mute)}
 .syl.y{background:rgba(47,158,68,.12)}.syl.n{background:rgba(var(--ion-color-danger-rgb),.1)}
-.run-top{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 12px}.run-top b{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.run-top small{color:var(--mute);font-size:17px}.run-meta{color:var(--mute);font-size:14px}
+.run-top{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 12px}.run-top b{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.run-top small{color:var(--mute);font-size:17px}.run-meta{color:var(--mute);font-size:14px}.rank{position:absolute;top:10px;left:14px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.toast600{margin:-4px 4px 10px;padding:8px 12px;border-radius:10px;background:rgba(47,158,68,.14);color:var(--ok);font-weight:600;font-size:14px;text-align:center}
 .pair2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .auth{position:fixed;inset:0;z-index:40;overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 20px 28px;background:var(--ion-background-color)}
 .auth .box{width:100%;max-width:400px;padding:26px 22px}
@@ -1354,23 +1354,23 @@ MSTEP.run=(q,B)=>{const T=TOP,H=T.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=
   const ask=()=>{if(D.cur>=H.length){won();return}const x=H[D.cur],right=sense(x);
     const seen=new Set([right]),pool=[];for(const y of shuffle(H.slice())){if(y[0]!==x[0]&&!seen.has(sense(y))){seen.add(sense(y));pool.push(y)}if(pool.length===9)break}const opts=shuffle([x,...pool]);
     const next=PALIERS.find(p=>p>D.cur)||H.length;$('sBar').style.width=(D.cur/H.length*100)+'%';
-    B.innerHTML=`<div class="run-top"><div><b>${D.cur}</b><small> / ${H.length}</small></div><div class="run-meta">${tx('Palier','Next')} ${next} · ${tx('record','best')} ${D.best}</div></div>
-      <div class="glass stage" style="padding:12px 18px 10px"><div class="hero-han" style="font-size:80px;margin:0">${colorHz(x[0])}</div><div class="py" id="rPy" style="visibility:hidden;margin-top:0;font-size:20px">${colorPy(pyOf(x[0]))}</div></div>
+    B.innerHTML=`<div class="run-top"><div><b>${D.cur}</b><small> / ${H.length}</small></div><div class="run-meta">${tx('Palier','Next')} ${next} · ${tx('record','best')} ${D.best}</div></div><div id="toast600" class="toast600${flash?'':' hidden'}">${flash?`${tx('Palier','Milestone')} ${flash}${tx(' atteint',' reached')} ✓`:''}</div>
+      <div class="glass stage" style="padding:12px 18px 10px;position:relative"><span class="rank">${tx('n°','#')} ${D.cur+1}</span><div class="hero-han" style="font-size:80px;margin:0">${colorHz(x[0])}</div><div class="py" id="rPy" style="visibility:hidden;margin-top:0;font-size:20px">${colorPy(pyOf(x[0]))}</div></div>
       <p class="meta" style="margin:10px 4px 6px">${tx('Ça veut dire…','It means…')}</p>
       <div class="opts" style="grid-template-columns:1fr 1fr;gap:8px">${opts.map(o=>`<button class="glass opt" data-c="${esc(o[0])}" style="min-height:52px;font-size:15px;padding:6px 8px;line-height:1.25">${esc(sense(o))}</button>`).join('')}</div>`;
+    if(flash){flash=null;setTimeout(()=>{const t=$('toast600');if(t)t.classList.add('hidden')},1600)}
     foot(`<ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button>`);$('rStop').onclick=()=>{endRun();closeSession()};
     let locked=false;B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;locked=true;const ok=b.dataset.c===x[0];
       B.querySelectorAll('.opt').forEach(o=>{if(o.dataset.c===x[0])o.classList.add('ok');else if(o===b)o.classList.add('no')});$('rPy').style.visibility='visible';sayW(x[0]);
       if(ok){sfx.ok();haptic('ok');gradeH(x[0],true);D.cur++;if(D.cur>D.best)D.best=D.cur;dayScore();save();const hit=PALIERS.includes(D.cur);
-        setTimeout(()=>hit?palier():ask(),hit?600:650)}
+        if(hit){addXP(10);extendStreak();save();toast600(D.cur)}setTimeout(ask,650)}
       else{sfx.no&&sfx.no();haptic('no');gradeH(x[0],false);const lost=D.cur;endRun();
         B.insertAdjacentHTML('beforeend',`<div class="glass" style="padding:16px;margin-top:12px;text-align:center"><b style="font-size:18px">${tx('Retour à 0','Back to 0')}</b><p class="meta" style="margin:4px 0 0">${colorHz(x[0])} = ${esc(sense(x))} · ${tx('tu étais à','you were at')} ${lost} · ${tx('record','best')} ${D.best}</p></div>`);
         foot(`<div class="pair"><ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button><ion-button expand="block" id="rAgain">${tx('Recommencer','Start again')}</ion-button></div>`);
         $('rStop').onclick=()=>closeSession();$('rAgain').onclick=ask}}};
+  let flash=null;const toast600=n=>{flash=n};
   const dayScore=()=>{D.today=D.today||{};const k=dkey();D.today={[k]:Math.max(D.today[k]||0,D.cur)}};
   const endRun=()=>{dayScore();if(D.cur>0)D.runs++;D.cur=0;save()};
-  const palier=()=>{B.innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><h2>${tx('Palier','Milestone')} ${D.cur}</h2><p>${tx('Sans une seule erreur.','Without a single mistake.')}</p></div>`;
-    addXP(10);extendStreak();save();foot(`<ion-button expand="block" id="rGo">${tx('Continuer','Keep going')}</ion-button>`);$('rGo').onclick=ask};
   const won=()=>{B.innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><h2>600 / 600</h2><p>${tx('Tu connais les 600 caractères de base.','You know all 600 core characters.')}</p></div>`;
     D.cur=0;save();foot(`<ion-button expand="block" id="rGo">${tx('Terminer','Finish')}</ion-button>`);$('rGo').onclick=()=>closeSession()};
   ask()};
