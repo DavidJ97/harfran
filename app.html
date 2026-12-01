@@ -289,7 +289,7 @@ select option{color:#111}
 .ex{padding:14px 16px;margin-top:10px}.ex .who{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
 .ln{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:6px 0;cursor:pointer;border-radius:12px}
 .ln.me{margin-top:2px}.ln.on{background:rgba(var(--ion-color-primary-rgb),.12);box-shadow:0 0 0 6px rgba(var(--ion-color-primary-rgb),.12)}
-.ln .zh{font-family:'Noto Serif SC',serif;font-size:24px;line-height:1.35}.ln .pyl{font-size:15px;margin-bottom:2px}.ln .fdl{color:var(--ion-color-primary);font-size:15px;margin-top:4px}.ln .frl{color:var(--mute);font-size:15px;margin-top:2px}
+.ln .zh{font-family:'Noto Serif SC',serif;font-size:24px;line-height:1.35}.ln .pyl{font-size:15px;margin-bottom:2px}.ln .fdl{color:var(--ion-color-primary);font-size:15px;margin-top:4px}.ln .frl{color:var(--mute);font-size:15px;margin-top:2px;font-style:italic}
 .m1 .pyl{display:none}.m2 .pyl,.m2 .zh{display:none}.m3 .pyl,.m3 .zh,.m3 .fdl{display:none}.m3 .frl{color:inherit;font-size:17px}
 .rd-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.rd-top .sp{flex:1;color:var(--mute);font-size:14px;text-align:center}
 .rd-era{color:var(--ion-color-primary);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
@@ -336,6 +336,8 @@ select option{color:#111}
     <button class="glass next" id="nextBtn"><div class="han" id="nextHan">一</div><div><div class="t" id="nextT"></div><div class="s" id="nextS"></div></div><span class="go">{{i:play}}</span></button>
     <div class="sec">Mon histoire</div>
     <button class="glass essc" id="storyBtn"><img class="mascot" src="img/bao.png" alt="" style="width:52px;height:52px"><div style="flex:1"><div class="t">Ta conversation à réciter</div><div class="s" id="storyP"></div></div><span class="go" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ion-color-primary);color:var(--ion-color-primary-contrast)">{{i:play}}</span></button>
+    <div class="sec">Textes · des 100 aux 1000 mots les plus utilisés</div>
+    <div class="glass list" id="txList" style="padding:0"></div>
     <div class="sec">Sons et tons</div>
     <div class="tiles3" id="sonsGrid">
       <button class="glass tile3" data-s="tons"><div class="big"><span class="t1">ā</span><span class="t2">á</span><span class="t3">ǎ</span><span class="t4">à</span></div><b>Les 4 tons</b><small>Comptine + exercice</small></button>
@@ -509,7 +511,7 @@ const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacit
 const P=n=>CAP?window.Capacitor.Plugins[n]:null;
 const KEY='cles214.v1';
 let S;
-const fresh=()=>({d600:{cur:0,best:0,runs:0},story:[],smask:0,hz:{},fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
+const fresh=()=>({txt:{},d600:{cur:0,best:0,runs:0},story:[],smask:0,hz:{},fil:{},todo:{},gift:{},phr:{},ess:0,sonsDone:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',base:1,hl:{},vocab:{},seen:[],heard:0,lmode:'text',goal:20,onboarded:false,sound:true,rem:false,remHour:18,learned:{},lessonsDone:0,xp:0,xpDay:{},days:[],frozen:[],streak:{n:0,last:null,best:0,frz:0}});
 const store={async get(k){try{return P('Preferences')?(await P('Preferences').get({key:k})).value:localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{P('Preferences')?P('Preferences').set({key:k,value:v}):localStorage.setItem(k,v)}catch(e){}},
   del(k){try{P('Preferences')?P('Preferences').remove({key:k}):localStorage.removeItem(k)}catch(e){}}};
@@ -582,7 +584,7 @@ function render(){
   const d=due().length+dueW().length+dueP().length;$('dueDot').textContent=d;$('dueDot').classList.toggle('hidden',!d);
   ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings})[view]()}
 
-function renderLearn(){renderHsk().then(renderV3);renderFil();renderStoryCard();
+function renderLearn(){renderHsk().then(renderV3);renderFil();renderStoryCard();renderTexts();
   {const D=Object.assign({best:0,today:{}},S.d600||{}),t=D.today&&D.today[dkey()];$('d600P').textContent=t!=null?tx(`Aujourd'hui ${t} · record ${D.best}`,`Today ${t} · best ${D.best}`):tx(`Record ${D.best} · pas encore joué aujourd'hui`,`Best ${D.best} · not played today`)}
   const xp=xpToday(),g=S.goal,p=Math.min(1,xp/g);
   $('ringArc').style.strokeDashoffset=97.4*(1-p);$('ringTxt').textContent=Math.min(xp,g)+'/'+g;
@@ -1394,6 +1396,34 @@ MSTEP.run=(q,B)=>{const T=TOP,H=T.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=
   const won=()=>{B.innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><h2>600 / 600</h2><p>${tx('Tu connais les 600 caractères de base.','You know all 600 core characters.')}</p></div>`;
     D.cur=0;save();foot(`<ion-button expand="block" id="rGo">${tx('Terminer','Finish')}</ion-button>`);$('rGo').onclick=()=>closeSession()};
   ask()};
+/* ---------- textes gradués : texte N = les N×100 mots les plus utilisés ---------- */
+let TXT=null;
+async function txData(){if(!TXT){try{TXT=await (await fetch('textes.json')).json()}catch(e){TXT=[]}}return TXT}
+async function renderTexts(){const T=await txData();S.txt=S.txt||{};
+  $('txList').innerHTML=T.map((t,i)=>`<button class="filrow${S.txt[t.n]?' done':''}" data-t="${i}"><span class="n">${S.txt[t.n]?IC.check:t.n}</span><span class="t"><span style="font-family:var(--han)">${esc(t.zh)}</span> · ${esc(S.lang==='en'?t.en:t.fr)}<small>${tx('Mots','Words')} 1–${t.n*100}</small></span>${IC.next}</button>`).join('');
+  $('txList').onclick=e=>{const b=e.target.closest('[data-t]');if(b){haptic();openText(+b.dataset.t)}}}
+let segEnd=null;PLAYER.addEventListener('timeupdate',()=>{if(segEnd!=null&&PLAYER.currentTime>=segEnd){PLAYER.pause();segEnd=null;PLAYER.dispatchEvent(new Event('segend'))}});
+async function playSeg(file,a){if(!PLAYER.src.endsWith(file)){PLAYER.src=file;await new Promise(ok=>{PLAYER.addEventListener('loadedmetadata',ok,{once:true});setTimeout(ok,3000)})}
+  try{PLAYER.currentTime=a[0]}catch(e){}segEnd=a[1];PLAYER.playbackRate=1;try{await PLAYER.play();return true}catch(e){return false}}
+const segDone=()=>new Promise(ok=>{const f=()=>{PLAYER.removeEventListener('segend',f);ok()};PLAYER.addEventListener('segend',f);setTimeout(f,30000)});
+const txLine=(s,k)=>`<button class="ln" data-k="${k}"><div class="pyl">${colorPy(s.py)}</div><div class="zh">${s.tk.map(t=>t[1]?colorTok(t):esc(t[0])).join('')}</div><div class="fdl">${fdHTML(s)}</div>${S.lang==='en'&&!s.en?'':`<div class="frl">${esc(S.lang==='en'?s.en:s.fr)}</div>`}</button>`;
+let txSong=false;
+async function openText(i){const T=await txData(),t=T[i];if(!t)return;await hskData();const R=$('readerIn');$('reader').classList.remove('hidden');$('reader').scrollTop=0;
+  const M=[tx('Tout','All'),tx('Sans pinyin','No pinyin'),tx('Sans chinois','No Chinese'),tx('Français seul','French only')];
+  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${tx('Fermer','Close')}">${IC.x}</button><span class="sp">${t.n} / ${T.length}</span><span style="width:44px"></span></div>
+    <div class="rd-era">${tx('Mots','Words')} 1–${t.n*100}</div><h2><span style="font-family:var(--han)">${esc(t.zh)}</span> · ${esc(S.lang==='en'?t.en:t.fr)}</h2>
+    <div class="seg" id="smask" style="margin:12px 0">${M.map((m,j)=>`<button data-m="${j}" class="${(S.smask||0)===j?'on':''}">${m}</button>`).join('')}</div>
+    <div class="pair"><ion-button expand="block" id="song">${IC.music} ${tx('Écouter tout','Play all')}</ion-button><ion-button expand="block" color="light" id="txDone">${IC.check} ${S.txt[t.n]?tx('Lu','Read'):tx("J'ai lu","I've read it")}</ion-button></div>
+    <div id="lines" class="m${S.smask||0}"><div class="glass ex">${t.lines.map((s,j)=>txLine(s,j)).join('')}</div></div>
+    ${i+1<T.length?`<div style="margin-top:14px"><ion-button expand="block" color="light" id="rdNext">${tx('Texte suivant','Next text')} ${IC.next}</ion-button></div>`:''}`;
+  const stop=()=>{txSong=false;PLAYER.pause();segEnd=null;const b=$('song');if(b)b.innerHTML=IC.music+' '+tx('Écouter tout','Play all')};
+  $('lines').onclick=e=>{const b=e.target.closest('.ln');if(!b)return;stop();mark(b.dataset.k);playSeg(t.file,t.lines[+b.dataset.k].a)};
+  $('smask').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.smask=+b.dataset.m;save();$('lines').className='m'+S.smask;$('smask').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+  $('song').onclick=async()=>{if(txSong)return stop();txSong=true;$('song').innerHTML=IC.square+' '+tx('Arrêter','Stop');
+    for(let j=0;j<t.lines.length&&txSong;j++){const l=t.lines[j];mark(String(j));if(!(await playSeg(t.file,l.a)))break;await segDone();if(!txSong)break;await wait(Math.max(1200,(l.a[1]-l.a[0])*1000*.9))}stop()};
+  $('txDone').onclick=()=>{if(!S.txt[t.n]){S.txt[t.n]=1;addXP(10);extendStreak();save();haptic('ok')}$('txDone').innerHTML=IC.check+' '+tx('Lu','Read')};
+  if($('rdNext'))$('rdNext').onclick=()=>{stop();openText(i+1)};
+  $('rdClose').onclick=()=>{stop();closeFil()}}
 /* ---------- mon histoire : la conversation à réciter chaque jour ---------- */
 function renderStoryCard(){const n=(S.story||[]).length,today=(S.story||[]).includes(dkey());
   $('storyP').textContent=today?tx(`Récitée aujourd'hui · ${n} jour${n>1?'s':''} en tout`,`Recited today · ${n} day${n>1?'s':''} in total`):n?tx(`Récitée ${n} jour${n>1?'s':''} · à réciter aujourd'hui`,`Recited ${n} day${n>1?'s':''} · recite it today`):tx('10 échanges, en chanson ou en conversation','10 exchanges, as a song or a conversation')}
