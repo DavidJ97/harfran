@@ -126,7 +126,8 @@ subprocess.run(["pyftsubset", HAN_OTF, f"--text={text}", "--flavor=woff2",
 
 os.makedirs(f"{OUT}/lib", exist_ok=True)
 shutil.rmtree(f"{OUT}/lib/ionic", ignore_errors=True)  # Ionic (MIT) : composants d'interface natifs
-shutil.copytree("node_modules/@ionic/core/dist/ionic", f"{OUT}/lib/ionic/dist/ionic", ignore=shutil.ignore_patterns("svg"))  # icônes ionicons inutiles : on garde Lucide
+import subprocess
+subprocess.run(["npx", "esbuild", "tools/ionic-entry.js", "--bundle", "--minify", "--format=iife", f"--outfile={OUT}/lib/ionic/ionic.js", "--log-level=error"], check=True)  # seulement les composants utilisés, en un fichier
 os.makedirs(f"{OUT}/lib/ionic/css/palettes", exist_ok=True)
 shutil.copy("node_modules/@ionic/core/css/ionic.bundle.css", f"{OUT}/lib/ionic/css/ionic.bundle.css")
 shutil.copy("node_modules/@ionic/core/css/palettes/dark.system.css", f"{OUT}/lib/ionic/css/palettes/dark.system.css")
