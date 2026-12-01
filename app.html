@@ -880,10 +880,11 @@ async function fillPics(){const I=await pixIdx();for(const el of [...document.qu
 new MutationObserver(()=>{if(document.querySelector('.pic[data-pw]:not(.done)'))fillPics()}).observe(document.body,{childList:true,subtree:true});
 
 /* franc-darin : le français dans l'ordre chinois, qui devient du chinois mot après mot */
+const GLX={'一下':['un peu','a bit'],'一点':['un peu','a little'],'一个':['un','a'],'这个':['ce','this'],'那个':['ce… là','that']};
 const PART={fr:{'了':'[c\'est fait]','吗':'?','呢':'et… ?','吧':'hein','的':'de','着':'[en train]','过':'[déjà]','得':'→','地':'-ment','个':'pièce','们':'(pluriel)','啊':'ah','是':'être','在':'à'},
   en:{'了':'[done]','吗':'?','呢':'and…?','吧':'right?','的':'\'s','着':'[-ing]','过':'[ever]','得':'→','地':'-ly','个':'item','们':'(plural)','啊':'ah','是':'be','在':'at'}};
-function glossTok(t){const L=S.lang==='en'?'en':'fr';if(PART[L][t[0]])return PART[L][t[0]];const w=WL&&WL[t[0]];let g=w?meanW(w):(L==='en'?t[3]:t[2])||'';
-  g=g.replace(/\([^)]*\)/g,'').split(/[,;]/)[0].replace(/^(to|particule|particle)\s*:?\s*/i,'').trim();return g||t[0]}
+function glossTok(t){const L=S.lang==='en'?'en':'fr',w=WL&&WL[t[0]];if(w&&w[L==='en'?'ge':'g'])return w[L==='en'?'ge':'g'];if(PART[L][t[0]])return PART[L][t[0]];let g=w?meanW(w):(L==='en'?t[3]:t[2])||'';if(!w&&GLX[t[0]])return GLX[t[0]][L==='en'?1:0];
+  g=g.replace(/\([^)]*\)/g,'').split(/[,;]/)[0].replace(/^(to\s+|particule\s*:?\s*|particle\s*:?\s*)/i,'').trim();return g||t[0]}
 function fdHTML(s){const known=s.tk.some(t=>S.vocab[t[0]]);if(s.fd&&S.lang!=='en'&&!known)return esc(s.fd);
   return s.tk.filter(t=>!PUNCT.test(t[0])).map(t=>{const v=S.vocab[t[0]];if(v&&v.box>=3)return `<b class="fdz">${colorTok(t)}</b>`;if(v)return `<b class="fdp">${colorPy(t[1])}</b>`;return esc(glossTok(t))}).join(' ')}
 const fdBox=s=>`<p class="fd"><small>${S.lang==='en'?'Chinese word order':'Franc-darin'}</small>${fdHTML(s)}</p>`;

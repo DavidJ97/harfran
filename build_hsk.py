@@ -51,6 +51,13 @@ def charwise(w):
     return " + ".join(parts)
 
 
+# lecture la plus courante de chaque mot (pinyin-pro), pour choisir la bonne prononciation des mots à plusieurs lectures (说 shuō, pas shuì)
+import subprocess
+ALL = [w["simplified"] for lv in range(1, 7) for w in json.load(open(f"{HSK}/wordlists/exclusive/new/{lv}.json", encoding="utf-8"))]
+_r = subprocess.run(["node", "tools/pinyin.js"], input=json.dumps(ALL), capture_output=True, text=True, check=True)
+COMMON = {w: "".join(x["num"]).lower().replace("ü", "v") for w, x in zip(ALL, json.loads(_r.stdout))}
+norm = lambda n: n.replace(" ", "").lower().replace("ü", "v").replace("u:", "v")
+
 words, seen = [], set()
 for lv in range(1, 7):
     for w in json.load(open(f"{HSK}/wordlists/exclusive/new/{lv}.json", encoding="utf-8")):
@@ -59,17 +66,25 @@ for lv in range(1, 7):
             continue
         seen.add(s)
         BAD = r"(surname|variant of|abbr\.|used in|old variant|see |CL:|Japanese variant)"
-        f0 = next((f for f in w["forms"] if any(not re.match(BAD, m) for m in f["meanings"])), w["forms"][0])
+        good = [f for f in w["forms"] if any(not re.match(BAD, m) for m in f["meanings"])] or w["forms"][:1]
+        f0 = next((f for f in good if norm(f["transcriptions"]["numeric"]) == COMMON.get(s)), good[0])
         mean = fr(s, f0["transcriptions"]["numeric"]) or charwise(s)
         ms = [re.sub(r"\s*\([^)]*\)", "", m).strip() for m in f0["meanings"] if not re.match(BAD, m)]
         en = "; ".join([m for m in ms if m][:2]) or "; ".join(f0["meanings"][:1])
         words.append({"w": s, "p": f0["transcriptions"]["pinyin"], "n": f0["transcriptions"]["numeric"],
                       "lv": lv, "fq": w.get("frequency") or 99999, "fr": mean, "en": en})
+# mots les plus fréquents : sens, prononciation et glose franc-darin revus à la main
+MF = json.load(open("data/mots-frequents.json", encoding="utf-8"))
+for x in words:
+    o = MF.get(x["w"])
+    if o:
+        x.update({k: v for k, v in o.items() if k in ("fr", "en", "p", "n", "g", "ge")})
 # frequent words first inside each level
 words.sort(key=lambda x: (x["lv"], x["fq"]))
 for x in words:
     del x["fq"]
 
+HSKW = {x["w"] for x in words}
 frs = {}
 for idfile, pattern in (("data/phrases-fr/ids.json", "data/phrases-fr/0*.txt"), ("data/phrases-fr/ids-hsk4.json", "data/phrases-fr/hsk4-*.txt")):
     ids = json.load(open(idfile))
@@ -84,6 +99,10 @@ for s in json.load(open(SEN, encoding="utf-8")):
     if s["hsk_level"] > 6:
         continue
     toks = [[t["word"], t["pinyin"], fr(t["word"]) or charwise(t["word"]), t["gloss_en"]] for t in s["tokens"]]
+    for t in toks:  # mots hors HSK (一下, 这个…) : la glose revue à la main sert aussi de sens
+        o = MF.get(t[0])
+        if o and t[0] not in HSKW and "g" in o:
+            t[2], t[3] = o.get("fr", o["g"]), o.get("en", o["ge"])
     e = {"id": s["id"], "lv": s["hsk_level"], "t": s["topic"], "zh": s["chinese"], "py": s["pinyin"], "tk": toks}
     e["en"] = s["translation"]["en"]
     if s["id"] in frs:
