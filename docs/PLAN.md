@@ -29,6 +29,12 @@ Pack `qc` pour francophones : 600 mots, 3 textes, API, Mon histoire, série au m
 | 3+ | Jeux de plateformes pour la grammaire (Lyne court ; erreurs fréquentes → mécaniques : verbe + infinitif, ne…pas, genre, ordre des pronoms, à/au/en), 3D low-poly style PS1 (réf. rythme Crash 3) : three-game-engine (Three.js + Rapier, MIT), réf. crash-bandicoot-godot (MIT), modèles Lyne/Armand + Mixamo ; 1 niveau de 2–3 min d'abord | — |
 | 6 | Persan, portugais, tagalog, gujarati, bengali, tamoul — selon la demande | — |
 
+## Jeux et modes d'apprentissage
+Catalogue des erreurs et des mécaniques : https://claude.ai/artifact/FCuhC2kAcAiufPcJ6enmcF
+- Une règle = un jeu (couloir 3D, plateforme 2D, blocs, alignement, serpent, labyrinthe, tranchage, karts, rythme, tower defense, enquête, aventure, vie simulée, collection, évasion).
+- 4 moteurs seulement : plateforme (three-game-engine, Phaser), blocs et grille (Phaser), rythme (Phaser + Web Audio), dialogue (Ink). Un jeu par moteur d'abord.
+- 10 modes par règle : sentir, comprendre, voir, entendre, dire, écrire, corriger, expliquer, raconter, revoir.
+
 ## Subventions (via OBNL ou organisme partenaire)
 Programme de soutien à la francisation (MIFI) · Programme pour la valorisation et la vitalité de la langue française (ministère de la Langue française) · PASI (MIFI) · Le français, au cœur de nos ambitions (OQLF) · aide aux entreprises de Francisation Québec (jusqu'à 1 200 $/travailleur). Vérifier les programmes en vigueur avant chaque demande.
 
