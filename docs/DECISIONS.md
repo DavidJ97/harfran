@@ -79,3 +79,9 @@ Statuts : **Acceptée** · **Ouverte** (à trancher) · **Remplacée par D-xx**.
 
 ### D-14 — Analyse d'usage · Ouverte
 - **Question** : aucune, ou un outil respectueux de la vie privée hébergé au Canada ? Sans outil, les indicateurs du cahier se mesurent par la table `progress` (agrégée, anonyme).
+
+### D-16 — Dialecte de l'interface (français standard vs québécois) · Ouverte
+- **Contexte** : les textes d'interface sont `T('texte français')` — la clé **est** le français affiché. Ceux hérités du banc d'essai `zh` sont en **français standard**, pas québécois. Comme le moteur est partagé, réécrire ces clés en québécois changerait aussi l'interface du pack `zh`.
+- **Deux séparations à ne pas confondre** : la **langue enseignée** (le contenu : mots, textes, culture, sacres) est le **français du Québec** dans le pack `qc` — ça, c'est acquis. Le **dialecte de l'interface** (les boutons, les menus) est une autre question.
+- **Ma recommandation** : garder l'interface en **français standard clair** (compris par tous les immigrants, dont ceux qui ont appris le français standard à l'étranger ; et le pack `zh` reste intact), et mettre le québécois là où il compte : le **contenu**. Si on veut quand même une interface québécoise, on l'ajoute comme une « langue » de plus : `i18n/fr-ca.json` qui traduit les clés standard → québécois, choisie dans les réglages — sans toucher au moteur.
+- **À trancher avant** : écriture du pack `qc` (étape 9).
