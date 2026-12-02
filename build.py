@@ -25,7 +25,7 @@ ap.add_argument("--protege", action="store_true",
 A = ap.parse_args()
 PACK = json.load(open(f"packs/{A.pack}/pack.json", encoding="utf-8"))
 SRC = {k: os.path.join(A.sources, v) for k, v in PACK["sources"].items()}
-RAD, HWD, HAN_OTF, HG, MMAH = (SRC[k] for k in ("radicaux", "traces", "police", "glyphes", "etymologie"))
+CJK = "radicaux" in PACK.get("sources", {})   # pack chinois (radicaux, tracés) vs pack latin (mots)
 OUT = "www"
 AUDIO = "node_modules/@hanzikite/pinyin-mp3/mp3"
 FIX = {"斗": "louche", "车": "charrette", "彐": "tête de cochon", "龠": "flûte",
@@ -86,52 +86,59 @@ for d in ("audio", "fonts"):
     shutil.rmtree(f"{OUT}/{d}", ignore_errors=True)
     os.makedirs(f"{OUT}/{d}")
 
-rad = json.load(open(RAD))
-items, strokes, missing_audio = [], {}, []
-for i, (c, v) in enumerate(rad.items()):
-    data = json.load(open(f"{HWD}/{c}.json"))
-    strokes[c] = data
-    a = audio_name(v["pinyin"])
-    if a:
-        shutil.copy(f"{AUDIO}/{a}.mp3", f"{OUT}/audio/{a}.mp3")
-    else:
-        missing_audio.append(c)
-    items.append({"c": c, "p": v["pinyin"], "f": FIX.get(c, v["name"]["fr"]).strip(), "fe": v["name"]["en"].strip(),
-                  "n": len(data["strokes"]), "k": i + 1, "a": a})
-# étymologie + formes anciennes
-ETY_FR = json.load(open("packs/zh/zh/etymologie-fr.json"))
-PICK = json.load(open("packs/zh/zh/glyphes-choisis.json"))
-mm = {}
-for line in open(MMAH, encoding="utf-8"):
-    d = json.loads(line); mm[d["character"]] = d
-glyphs = {}
-for it in items:
-    c = it["c"]; t = PICK["trad"].get(c, c)
-    e = (mm.get(c) or mm.get(t) or {}).get("etymology") or {}
-    if c in ETY_FR:
-        it["e"] = ETY_FR[c]; it["et"] = e.get("type", "")
-    if e.get("hint"):
-        it["ee"] = e["hint"].replace("\u00a0", " ")
-    it["ini"], it["fin"], it["tone"] = syllable(it["p"])
-    g = {}
-    for script, r in PICK["map"][c].items():
-        f = r["file"]
-        path = f"{HG}/glyphs/oracle/outline/{f}" if script == "oracle" and os.path.exists(f"{HG}/glyphs/oracle/outline/{f}") else f"{HG}/glyphs/{script}/{f}"
-        if os.path.exists(path):
-            g[script] = {"svg": clean_svg(path), "src": r["src"]}
-    if g:
-        glyphs[c] = g
-        it["g"] = 1
-json.dump(glyphs, open(f"{OUT}/glyphs.json", "w"), ensure_ascii=False, separators=(",", ":"))
-shutil.copy(f"{HG}/THIRD_PARTY_NOTICES.md", f"{OUT}/glyphs-NOTICES.md") if os.path.exists(f"{HG}/THIRD_PARTY_NOTICES.md") else None
+if CJK:
+    RAD, HWD, HAN_OTF, HG, MMAH = (SRC[k] for k in ("radicaux", "traces", "police", "glyphes", "etymologie"))
+    rad = json.load(open(RAD))
+    items, strokes, missing_audio = [], {}, []
+    for i, (c, v) in enumerate(rad.items()):
+        data = json.load(open(f"{HWD}/{c}.json"))
+        strokes[c] = data
+        a = audio_name(v["pinyin"])
+        if a:
+            shutil.copy(f"{AUDIO}/{a}.mp3", f"{OUT}/audio/{a}.mp3")
+        else:
+            missing_audio.append(c)
+        items.append({"c": c, "p": v["pinyin"], "f": FIX.get(c, v["name"]["fr"]).strip(), "fe": v["name"]["en"].strip(),
+                      "n": len(data["strokes"]), "k": i + 1, "a": a})
+    # étymologie + formes anciennes
+    ETY_FR = json.load(open("packs/zh/zh/etymologie-fr.json"))
+    PICK = json.load(open("packs/zh/zh/glyphes-choisis.json"))
+    mm = {}
+    for line in open(MMAH, encoding="utf-8"):
+        d = json.loads(line); mm[d["character"]] = d
+    glyphs = {}
+    for it in items:
+        c = it["c"]; t = PICK["trad"].get(c, c)
+        e = (mm.get(c) or mm.get(t) or {}).get("etymology") or {}
+        if c in ETY_FR:
+            it["e"] = ETY_FR[c]; it["et"] = e.get("type", "")
+        if e.get("hint"):
+            it["ee"] = e["hint"].replace("\u00a0", " ")
+        it["ini"], it["fin"], it["tone"] = syllable(it["p"])
+        g = {}
+        for script, r in PICK["map"][c].items():
+            f = r["file"]
+            path = f"{HG}/glyphs/oracle/outline/{f}" if script == "oracle" and os.path.exists(f"{HG}/glyphs/oracle/outline/{f}") else f"{HG}/glyphs/{script}/{f}"
+            if os.path.exists(path):
+                g[script] = {"svg": clean_svg(path), "src": r["src"]}
+        if g:
+            glyphs[c] = g
+            it["g"] = 1
+    json.dump(glyphs, open(f"{OUT}/glyphs.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    shutil.copy(f"{HG}/THIRD_PARTY_NOTICES.md", f"{OUT}/glyphs-NOTICES.md") if os.path.exists(f"{HG}/THIRD_PARTY_NOTICES.md") else None
 
-items.sort(key=lambda x: (x["n"], x["k"]))   # simple -> difficile
+    items.sort(key=lambda x: (x["n"], x["k"]))   # simple -> difficile
 
-for w in (400, 500, 600, 700):
-    shutil.copy(f"node_modules/@fontsource/inter/files/inter-latin-{w}-normal.woff2", f"{OUT}/fonts/inter-{w}.woff2")
-text = "".join(rad.keys()) + "字"
-subprocess.run(["pyftsubset", HAN_OTF, f"--text={text}", "--flavor=woff2",
-                f"--output-file={OUT}/fonts/han.woff2", "--layout-features=*"], check=True)
+    for w in (400, 500, 600, 700):
+        shutil.copy(f"node_modules/@fontsource/inter/files/inter-latin-{w}-normal.woff2", f"{OUT}/fonts/inter-{w}.woff2")
+    text = "".join(rad.keys()) + "字"
+    subprocess.run(["pyftsubset", HAN_OTF, f"--text={text}", "--flavor=woff2",
+                    f"--output-file={OUT}/fonts/han.woff2", "--layout-features=*"], check=True)
+else:
+    # pack latin (français) : pas de radicaux, tracés, glyphes ni police chinoise
+    items, strokes, glyphs, missing_audio = [], {}, {}, []
+    for w in (400, 500, 600, 700):
+        shutil.copy(f"node_modules/@fontsource/inter/files/inter-latin-{w}-normal.woff2", f"{OUT}/fonts/inter-{w}.woff2")
 
 os.makedirs(f"{OUT}/lib", exist_ok=True)
 shutil.rmtree(f"{OUT}/lib/ionic", ignore_errors=True)  # Ionic (MIT) : composants d'interface natifs
@@ -196,5 +203,8 @@ if A.protege:
         "Code du moteur brouillé (javascript-obfuscator). Le contenu reste lisible : il est protégé par le droit d'auteur et le filigrane ci-dessus.\n")
     print("moteur brouillé · filigrane", sig)
 open(f"{OUT}/index.html", "w").write(out)
-print(len(glyphs), "clés avec formes anciennes ·", sum(1 for i in items if i.get("e")), "étymologies ·", round(os.path.getsize(f"{OUT}/glyphs.json")/1024), "Ko de glyphes")
-print(len(items), "clés · audio manquant (voix de synthèse) :", "".join(missing_audio) or "aucun")
+if CJK:
+    print(len(glyphs), "clés avec formes anciennes ·", sum(1 for i in items if i.get("e")), "étymologies ·", round(os.path.getsize(f"{OUT}/glyphs.json")/1024), "Ko de glyphes")
+    print(len(items), "clés · audio manquant (voix de synthèse) :", "".join(missing_audio) or "aucun")
+else:
+    print(f"pack latin {A.pack} · {len(items)} items · moteur assemblé")
