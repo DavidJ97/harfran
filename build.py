@@ -153,6 +153,12 @@ open(f"{OUT}/i18n.js", "w").write("const EN=" + json.dumps(I18N["exact"], ensure
                                   + json.dumps(I18N["regex"], ensure_ascii=False) + ".map(([a,b])=>[new RegExp('^'+a+'$'),b]);\n")
 out = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", icon, open("app.html").read())
 
+# Modules : code propre à une langue (ex. chinois), chargé seulement si le pack le liste.
+# Le moteur (app.html) ne contient que les repères /*MODULES-CSS*/ et /*MODULES-JS*/.
+mod_css = "".join(open(f"modules/{m}.css", encoding="utf-8").read() for m in PACK.get("modules", []) if os.path.exists(f"modules/{m}.css"))
+mod_js = "".join(open(f"modules/{m}.js", encoding="utf-8").read() for m in PACK.get("modules", []) if os.path.exists(f"modules/{m}.js"))
+out = out.replace("/*MODULES-CSS*/", mod_css).replace("/*MODULES-JS*/", mod_js)
+
 
 def protege(js):
     """Brouille le moteur avec javascript-obfuscator (MIT).

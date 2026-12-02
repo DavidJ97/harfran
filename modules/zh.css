@@ -1,0 +1,7 @@
+/* Propre au chinois : police des caractères Han et couleurs des cinq tons.
+   Chargé seulement par les packs dont pack.json liste "zh" dans "modules". */
+@font-face{font-family:Han;src:url(fonts/han.woff2) format("woff2");font-display:block}
+:root{--t1:#e03131;--t2:#2b8a3e;--t3:#1c7ed6;--t4:#9c36b5;--t5:#868e96}
+html.ion-palette-dark.ion-palette-dark{--t1:#ff8787;--t2:#69db7c;--t3:#74c0fc;--t4:#da77f2;--t5:#adb5bd}
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
+.tonebtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.tonebtn b{font-size:22px}.tonebtn small{font-size:12px;color:var(--mute);font-weight:500}
