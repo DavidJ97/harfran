@@ -579,7 +579,7 @@ async function playSrc(src,rate){PLAYER.pause();PLAYER.src=src;PLAYER.playbackRa
   try{await PLAYER.play();return true}catch(e){return false}}
 async function playRec(kind,key,rate){try{const e=(await aIdx())[kind][key];if(!e)return false;const buf=await packOf(kind+String(e[0]).padStart(2,'0'));
   if(curURL)URL.revokeObjectURL(curURL);curURL=URL.createObjectURL(new Blob([buf.slice(e[1],e[1]+e[2])],{type:'audio/mpeg'}));return await playSrc(curURL,rate)}catch(e){return false}}
-function tts(text,rate){const T=P('TextToSpeech');if(T){T.stop().catch(()=>{}).finally(()=>T.speak({text,lang:'zh-CN',rate:rate||1}).catch(()=>{}));return}
+function tts(text,rate){const TD=P('TextToSpeech');if(TD){TD.stop().catch(()=>{}).finally(()=>TD.speak({text,lang:'zh-CN',rate:rate||1}).catch(()=>{}));return}
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=(rate||1)*.85;speechSynthesis.speak(u)}catch(e){}}
 async function sayW(w,rate){if(!S.sound)return;if(await playRec('w',w,rate))return;const x=BY[w];if(x&&x.a&&await playSrc('audio/'+x.a+'.mp3',rate))return;tts(w,rate)}
 async function sayS(s,rate){if(!S.sound)return;if(s.file&&await playSrc(s.file,rate))return;if(await playRec('s',s.rec||s.id,rate))return;tts(s.zh,rate)}
@@ -746,13 +746,13 @@ function speakStep(x,B,q){let tries=0;
     if(!a){idle('Je n\'ai rien entendu. Parle plus fort, près du micro.');return}
     const all=a.ok.ini&&a.ok.fin&&a.ok.tone;if(all&&tries===1)firstOk++;
     all?(sfx.ok(),haptic('ok')):(sfx.no(),haptic('no'));
-    const T=TONE[x.tone],H=TONE[a.h.tone];
+    const TD=TONE[x.tone],H=TONE[a.h.tone];
     let tips='';
     if(!a.ok.ini)tips+=`<p><b>Début du son</b> : tu as dit « ${a.h.ini||'—'} », il faut « ${x.ini||'—'} ». ${esc(INI_TIP[x.ini]||'')}</p>`;
     if(!a.ok.fin)tips+=`<p><b>Fin du son</b> : tu as dit « ${a.h.fin.replace(/v/g,'ü')} », il faut « ${x.fin.replace(/v/g,'ü')} ». ${esc(finTip(x))}</p>`;
-    if(!a.ok.tone)tips+=`<p><b>Ton</b> : tu as fait le ${H[0]} (${H[1]}), il faut le ${T[0]} (${T[1]}). ${esc(T[2])}</p>`;
+    if(!a.ok.tone)tips+=`<p><b>Ton</b> : tu as fait le ${H[0]} (${H[1]}), il faut le ${TD[0]} (${TD[1]}). ${esc(TD[2])}</p>`;
     B.innerHTML=head+`<div class="checks"><div class="${a.ok.ini?'y':'n'}"><b>${a.ok.ini?IC.check:IC.x}</b><small>Début</small></div><div class="${a.ok.fin?'y':'n'}"><b>${a.ok.fin?IC.check:IC.x}</b><small>Fin</small></div><div class="${a.ok.tone?'y':'n'}"><b>${a.ok.tone?IC.check:IC.x}</b><small>Ton</small></div></div>
-      <div class="glass tips">${all?`<h4 style="color:var(--ok)">Parfait, on a bien entendu « ${esc(x.p)} »</h4><p>${esc(T[0])} : ${esc(T[1])}. Continue comme ça.</p>`:`<h4>On a entendu « ${esc(fmtSyl(a.h))} » au ${H[0]}</h4>${tips}`}${contour(x.tone,a.h.tone)}</div>`;
+      <div class="glass tips">${all?`<h4 style="color:var(--ok)">Parfait, on a bien entendu « ${esc(x.p)} »</h4><p>${esc(TD[0])} : ${esc(TD[1])}. Continue comme ça.</p>`:`<h4>On a entendu « ${esc(fmtSyl(a.h))} » au ${H[0]}</h4>${tips}`}${contour(x.tone,a.h.tone)}</div>`;
     $('spModel').onclick=()=>speak(x.c);
     foot(`<div class="pair"><ion-button expand="block" color="light" id="spAgain">${IC.mic} Réessayer</ion-button><ion-button expand="block" id="sNext">Continuer</ion-button></div>`);
     $('spAgain').onclick=()=>{foot(`<ion-button expand="block" color="light" id="sNext">Passer</ion-button>`);$('sNext').onclick=()=>{qi++;step()};idle()};
@@ -1027,23 +1027,23 @@ function triKnown(x){delete S.todo[x.k];const box=x.miss?1:2;if(x.kind==='g'){S.
 let TOP=null,SEB={};
 async function topData(){await hskData();if(!TOP){TOP=await (await fetch('top.json')).json();SE.forEach(s=>SEB[s.id]=s)}return TOP}
 const knowsW=w=>isKnown(w)||(S.vocab[w]&&S.vocab[w].box>=2);
-async function renderTop(){const T=await topData().catch(()=>null);if(!T)return;
-  const cov=T.w.reduce((a,[w,f])=>a+(knowsW(w)?f:0),0),pc=Math.round(cov*100);
+async function renderTop(){const TD=await topData().catch(()=>null);if(!TD)return;
+  const cov=TD.w.reduce((a,[w,f])=>a+(knowsW(w)?f:0),0),pc=Math.round(cov*100);
   $('covN').textContent=pc+' %';$('covP').textContent=T('des mots d\'une conversation courante, tu les connais');
   $('covBar').style.width=Math.min(100,cov/.7*100)+'%';
-  $('topWN').textContent=T.w.filter(([w])=>S.vocab[w]||isKnown(w)).length+' / '+T.w.length;
-  $('topSN').textContent=T.s.filter(id=>S.phr[id]).length+' / '+T.s.length;
-  const ch=T.h.reduce((a,x)=>a+(knowsH(x[0])?x[1]:0),0),tot=T.h.reduce((a,x)=>a+x[1],0);
+  $('topWN').textContent=TD.w.filter(([w])=>S.vocab[w]||isKnown(w)).length+' / '+TD.w.length;
+  $('topSN').textContent=TD.s.filter(id=>S.phr[id]).length+' / '+TD.s.length;
+  const ch=TD.h.reduce((a,x)=>a+(knowsH(x[0])?x[1]:0),0),tot=TD.h.reduce((a,x)=>a+x[1],0);
   $('covH').textContent=Math.round(ch*100)+' %';$('covHP').textContent=T('des caractères d\'un dialogue, tu les reconnais');
   $('covHBar').style.width=Math.min(100,ch/tot*100)+'%';const D=S.d600||{};$('topHN').textContent=T('record {b}',{b:D.best||0})}
 const knowsH=c=>(S.hz[c]&&S.hz[c].box>=2)||knowsW(c);
 function gradeH(c,ok){const nw=!S.hz[c],L=S.hz[c]||(S.hz[c]={box:0,due:dkey()});L.box=ok?(nw?2:Math.min(L.box+1,INT.length-1)):1;L.due=addDays(dkey(),INT[L.box])}
-async function startTop(kind){const T=await topData(),t=dkey();let items;
-  if(kind==='w'){const due=T.w.filter(([w])=>S.vocab[w]&&S.vocab[w].due<=t).map(([w])=>w),nw=T.w.filter(([w])=>!S.vocab[w]&&!isKnown(w)).map(([w])=>w);
+async function startTop(kind){const TD=await topData(),t=dkey();let items;
+  if(kind==='w'){const due=TD.w.filter(([w])=>S.vocab[w]&&S.vocab[w].due<=t).map(([w])=>w),nw=TD.w.filter(([w])=>!S.vocab[w]&&!isKnown(w)).map(([w])=>w);
     items=[...due.slice(0,5),...nw].slice(0,10).map(w=>({t:'card',x:WL[w],k:'w'})).filter(q=>q.x)}
-  else if(kind==='h'){const due=T.h.filter(x=>S.hz[x[0]]&&S.hz[x[0]].due<=t),nw=T.h.filter(x=>!S.hz[x[0]]);
+  else if(kind==='h'){const due=TD.h.filter(x=>S.hz[x[0]]&&S.hz[x[0]].due<=t),nw=TD.h.filter(x=>!S.hz[x[0]]);
     items=[...due.slice(0,5),...nw].slice(0,10).map(x=>({t:'card',k:'h',x:{c:x[0],fr:x[2],en:x[3],ex:x[4]}}))}
-  else{const due=T.s.filter(id=>S.phr[id]&&S.phr[id].due<=t),nw=T.s.filter(id=>!S.phr[id]);
+  else{const due=TD.s.filter(id=>S.phr[id]&&S.phr[id].due<=t),nw=TD.s.filter(id=>!S.phr[id]);
     items=[...due.slice(0,4),...nw].slice(0,8).map(id=>({t:'card',s:SEB[id],x:{c:id},k:'p'})).filter(q=>q.s)}
   if(!items.length)return;mode='top';Q=items;begin()}
 $('topW').onclick=()=>startTop('w');$('topH').onclick=()=>start600();$('d600Btn').onclick=()=>{haptic();start600()};$('topS').onclick=()=>startTop('s');
@@ -1312,10 +1312,10 @@ function renderAcct(){const A=$('acct');
 let CH={};
 async function renderCharts(){const t=dkey(),C=window.Chart;
   const days=Array.from({length:14},(_,i)=>addDays(t,i-13));
-  const T=TH();if(C){C.defaults.color=T.mute;C.defaults.font.family=cssv('--ion-font-family')||'system-ui';C.defaults.borderColor=T.faint;
+  const TD=TH();if(C){C.defaults.color=TD.mute;C.defaults.font.family=cssv('--ion-font-family')||'system-ui';C.defaults.borderColor=TD.faint;
     CH.xp&&CH.xp.destroy();
     CH.xp=new C($('cXp'),{type:'bar',data:{labels:days.map(k=>{const d=dparse(k);return d.getDate()+'/'+(d.getMonth()+1)}),
-      datasets:[{data:days.map(k=>S.xpDay[k]||0),backgroundColor:days.map(k=>(S.xpDay[k]||0)>=S.goal?T.primary:T.pa(.4)),borderRadius:6,maxBarThickness:22}]},
+      datasets:[{data:days.map(k=>S.xpDay[k]||0),backgroundColor:days.map(k=>(S.xpDay[k]||0)>=S.goal?TD.primary:TD.pa(.4)),borderRadius:6,maxBarThickness:22}]},
       options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' '+T('points')}}},
         scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:7}},y:{beginAtZero:true,ticks:{precision:0}}}}})}
   const dow=(new Date().getDay()+6)%7,start=addDays(t,-dow-17*7);
@@ -1327,8 +1327,8 @@ async function renderCharts(){const t=dkey(),C=window.Chart;
   const boxes=[...Object.values(S.vocab),...Object.values(S.learned)].map(v=>v.box);
   const mem=[boxes.filter(b=>b<=2).length,boxes.filter(b=>b===3||b===4).length,boxes.filter(b=>b>=5).length];
   if(C){CH.mem&&CH.mem.destroy();const L=[T('Nouveaux'),T('En cours'),T('Solides')];
-    CH.mem=new C($('cMem'),{type:'doughnut',data:{labels:L,datasets:[{data:mem.some(Boolean)?mem:[1],backgroundColor:mem.some(Boolean)?[T.t3,T.t4,T.primary]:[T.faint],borderWidth:0}]},
-      options:{maintainAspectRatio:false,animation:false,cutout:'64%',plugins:{tooltip:{enabled:mem.some(Boolean)},legend:{position:'right',labels:{boxWidth:12,generateLabels:ch=>L.map((l,i)=>({text:l+' · '+mem[i],fillStyle:[T.t3,T.t4,T.primary][i],strokeStyle:'transparent',fontColor:T.ink,index:i}))}}}}})}}
+    CH.mem=new C($('cMem'),{type:'doughnut',data:{labels:L,datasets:[{data:mem.some(Boolean)?mem:[1],backgroundColor:mem.some(Boolean)?[TD.t3,TD.t4,TD.primary]:[TD.faint],borderWidth:0}]},
+      options:{maintainAspectRatio:false,animation:false,cutout:'64%',plugins:{tooltip:{enabled:mem.some(Boolean)},legend:{position:'right',labels:{boxWidth:12,generateLabels:ch=>L.map((l,i)=>({text:l+' · '+mem[i],fillStyle:[TD.t3,TD.t4,TD.primary][i],strokeStyle:'transparent',fontColor:TD.ink,index:i}))}}}}})}}
 
 /* ---------- le fil du temps ---------- */
 let FIL=null;
@@ -1367,8 +1367,8 @@ const TH=()=>{const ink=cssv('--ion-text-color')||'#000',inkR=cssv('--ion-text-c
 /* ---------- défi des 600 : du 1er au 600e caractère sans faute, une erreur et on repart de 0 ---------- */
 const PALIERS=[10,25,50,100,150,200,300,400,500,600];
 const short=t=>String(t||'').replace(/\([^)]*\)/g,'').split(/[,;]/)[0].trim();
-async function start600(){const T=await topData();S.d600=Object.assign({cur:0,best:0,runs:0,today:{}},S.d600||{});S.d600.cur=0;mode='d600';Q=[{t:'run',x:{c:'d600'}}];begin()}
-MSTEP.run=(q,B)=>{const T=TOP,H=T.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=en?(x[3]||x[2]):x[2];return short(t)||String(t).replace(/[()]/g,'').split(/[,;]/)[0].trim()||x[0]};
+async function start600(){const TD=await topData();S.d600=Object.assign({cur:0,best:0,runs:0,today:{}},S.d600||{});S.d600.cur=0;mode='d600';Q=[{t:'run',x:{c:'d600'}}];begin()}
+MSTEP.run=(q,B)=>{const TD=TOP,H=TD.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=en?(x[3]||x[2]):x[2];return short(t)||String(t).replace(/[()]/g,'').split(/[,;]/)[0].trim()||x[0]};
   const pyc=c=>pyOf(c);
   /* variantes de ton d'un caractère : wǒ → wō wó wò wo */
   const tones=c=>{const n=pinyinPro.pinyin(c,{toneType:'num'})||'',base=n.replace(/\d$/,''),t=+(n.slice(-1))||0;
@@ -1415,8 +1415,8 @@ MSTEP.run=(q,B)=>{const T=TOP,H=T.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=
 /* ---------- textes gradués : texte N = les N×100 mots les plus utilisés ---------- */
 let TXT=null;
 async function txData(){if(!TXT){try{TXT=await (await fetch('textes.json')).json()}catch(e){TXT=[]}}return TXT}
-async function renderTexts(){const T=await txData();S.txt=S.txt||{};
-  $('txList').innerHTML=T.map((t,i)=>`<button class="filrow${S.txt[t.n]?' done':''}" data-t="${i}"><span class="n">${S.txt[t.n]?IC.check:t.n}</span><span class="t"><span style="font-family:var(--han)">${esc(t.zh)}</span> · ${esc(S.lang==='en'?t.en:t.fr)}<small>${T('Mots')} 1–${t.n*100}</small></span>${IC.next}</button>`).join('');
+async function renderTexts(){const TD=await txData();S.txt=S.txt||{};
+  $('txList').innerHTML=TD.map((t,i)=>`<button class="filrow${S.txt[t.n]?' done':''}" data-t="${i}"><span class="n">${S.txt[t.n]?IC.check:t.n}</span><span class="t"><span style="font-family:var(--han)">${esc(t.zh)}</span> · ${esc(S.lang==='en'?t.en:t.fr)}<small>${T('Mots')} 1–${t.n*100}</small></span>${IC.next}</button>`).join('');
   $('txList').onclick=e=>{const b=e.target.closest('[data-t]');if(b){haptic();openText(+b.dataset.t)}}}
 let segEnd=null;PLAYER.addEventListener('timeupdate',()=>{if(segEnd!=null&&PLAYER.currentTime>=segEnd){PLAYER.pause();segEnd=null;PLAYER.dispatchEvent(new Event('segend'))}});
 async function playSeg(file,a){if(!PLAYER.src.endsWith(file)){PLAYER.src=file;await new Promise(ok=>{PLAYER.addEventListener('loadedmetadata',ok,{once:true});setTimeout(ok,3000)})}
@@ -1424,14 +1424,14 @@ async function playSeg(file,a){if(!PLAYER.src.endsWith(file)){PLAYER.src=file;aw
 const segDone=()=>new Promise(ok=>{const f=()=>{PLAYER.removeEventListener('segend',f);ok()};PLAYER.addEventListener('segend',f);setTimeout(f,30000)});
 const txLine=(s,k)=>`<button class="ln" data-k="${k}"><div class="pyl">${colorPy(s.py)}</div><div class="zh">${s.tk.map(t=>t[1]?colorTok(t):esc(t[0])).join('')}</div><div class="fdl">${fdHTML(s)}</div>${S.lang==='en'&&!s.en?'':`<div class="frl">${esc(S.lang==='en'?s.en:s.fr)}</div>`}</button>`;
 let txSong=false;
-async function openText(i){const T=await txData(),t=T[i];if(!t)return;await hskData();const R=$('readerIn');$('reader').classList.remove('hidden');$('reader').scrollTop=0;
+async function openText(i){const TD=await txData(),t=TD[i];if(!t)return;await hskData();const R=$('readerIn');$('reader').classList.remove('hidden');$('reader').scrollTop=0;
   const M=[T('Tout'),T('Sans pinyin'),T('Sans chinois'),T('Français seul')];
-  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${T('Fermer')}">${IC.x}</button><span class="sp">${t.n} / ${T.length}</span><span style="width:44px"></span></div>
+  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${T('Fermer')}">${IC.x}</button><span class="sp">${t.n} / ${TD.length}</span><span style="width:44px"></span></div>
     <div class="rd-era">${T('Mots')} 1–${t.n*100}</div><h2><span style="font-family:var(--han)">${esc(t.zh)}</span> · ${esc(S.lang==='en'?t.en:t.fr)}</h2>
     <div class="seg" id="smask" style="margin:12px 0">${M.map((m,j)=>`<button data-m="${j}" class="${(S.smask||0)===j?'on':''}">${m}</button>`).join('')}</div>
     <div class="pair"><ion-button expand="block" id="song">${IC.music} ${T('Écouter tout')}</ion-button><ion-button expand="block" color="light" id="txRead">${IC.mic} ${T('Lire au micro')}</ion-button></div>
     <div id="lines" class="m${S.smask||0}"><div class="glass ex">${t.lines.map((s,j)=>txLine(s,j)).join('')}</div></div>
-    ${i+1<T.length?`<div style="margin-top:14px"><ion-button expand="block" color="light" id="rdNext">${T('Texte suivant')} ${IC.next}</ion-button></div>`:''}`;
+    ${i+1<TD.length?`<div style="margin-top:14px"><ion-button expand="block" color="light" id="rdNext">${T('Texte suivant')} ${IC.next}</ion-button></div>`:''}`;
   const stop=()=>{txSong=false;PLAYER.pause();segEnd=null;const b=$('song');if(b)b.innerHTML=IC.music+' '+T('Écouter tout')};
   $('lines').onclick=e=>{const b=e.target.closest('.ln');if(!b)return;stop();mark(b.dataset.k);playSeg(t.file,t.lines[+b.dataset.k].a)};
   $('smask').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.smask=+b.dataset.m;save();$('lines').className='m'+S.smask;$('smask').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
@@ -1458,8 +1458,8 @@ async function openVrai(tab){if(!VRAI){try{VRAI=await (await fetch('vrai.json'))
 $('vraiBtn').onclick=()=>{haptic();openVrai('i')};
 /* ---------- aujourd'hui : ce qu'il faut faire, dans l'ordre ---------- */
 const readToday=()=>!!(S.readLog||{})[dkey()];
-async function renderToday(){const T=await txData();if(!T.length)return;S.readLog=S.readLog||{};
-  const t=dkey(),log=S.readLog[t],n=log?log.n:(S.readNext||1),tx0=T[n-1]||T[0],D=S.d600||{},played=D.today&&D.today[t]!=null,story=(S.story||[]).includes(t);
+async function renderToday(){const TD=await txData();if(!TD.length)return;S.readLog=S.readLog||{};
+  const t=dkey(),log=S.readLog[t],n=log?log.n:(S.readNext||1),tx0=TD[n-1]||TD[0],D=S.d600||{},played=D.today&&D.today[t]!=null,story=(S.story||[]).includes(t);
   const dueN=due().length+dueW().length+dueP().length;
   let k=0;const row=(id,ok,must,title,sub)=>(k++,`<button class="filrow${ok?' done':''}${must&&!ok?' must':''}" id="${id}"><span class="n">${ok?IC.check:k}</span><span class="t">${title}<small>${sub}</small></span>${IC.next}</button>`);
   $('todayList').innerHTML=row('tdRead',!!log,true,T('Lire un texte à voix haute'),`${T('Texte')} ${tx0.n} · <span style="font-family:var(--han)">${esc(tx0.zh)}</span> · ${log?T('lu sans faute'):T('obligatoire pour la série')}`)
@@ -1472,7 +1472,7 @@ async function renderToday(){const T=await txData();if(!T.length)return;S.readLo
   $('tdRev').onclick=()=>{haptic();if(dueN)startReview();else go('review')}}
 const toneSyl=t=>pinyinPro.pinyin(t.replace(/[^㐀-鿿]/g,''),{type:'array',toneType:'num'}).map(x=>/\d$/.test(x)?x:x+'5');
 /* phrase par phrase : la phrase dite doit avoir exactement les mêmes syllables et les mêmes tons */
-async function startRead(n){const T=await txData(),t=T[n-1];if(!t)return;await hskData();
+async function startRead(n){const TD=await txData(),t=TD[n-1];if(!t)return;await hskData();
   const parts=[];t.lines.forEach(l=>l.zh.split(/(?<=[。！？])/).map(x=>x.replace(/[“”‘’「」]/g,'').trim()).filter(x=>/[㐀-鿿]/.test(x)).forEach(x=>parts.push(x)));
   mode='read';curRead={n,parts};Q=parts.map((z,i)=>({t:'say',x:{c:'r'+i},z,i}));begin()}
 let curRead=null;
