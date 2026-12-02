@@ -63,6 +63,8 @@ packs/<code>/
 
 Pandao : `{"code":"zh","langue":"zh-CN","micro":"zh-CN","voix":"zh-CN","ecriture":"han","sens":"ltr","modules":["zh"]}`.
 
+`build.py` expose `code`, `langue`, `voix`, `micro`, `sens`, `api` à l'app dans un objet global `PACK` (fichier `www/pack.js`). Le moteur lit `PACK.voix` (synthèse) et `PACK.micro` (reconnaissance) — plus aucun code de langue figé.
+
 ### 2.2 `mots.json`
 
 Tableau trié par rang de fréquence. Un objet par mot (valeurs d'exemple ; l'affrication québécoise de /t/ devant /i/ est notée dans `api_qc`).

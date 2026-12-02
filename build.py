@@ -146,7 +146,10 @@ if not os.path.exists(f"{OUT}/config.js"):
     open(f"{OUT}/config.js", "w").write('/* Remplis ces deux valeurs avec celles de ton projet Supabase (Project Settings > API) pour activer les comptes en ligne. */\nwindow.PANDAO_CFG = { supabaseUrl: "", supabaseKey: "" };\n')
 # index.html ne contient que le moteur : les données du pack et les traductions sont dans des fichiers à part
 open(f"{OUT}/lib/pack-lib.js", "w").write("\n".join(open(f).read() for f in PACK.get("lib", [])))
-open(f"{OUT}/pack.js", "w").write("const ITEMS=" + json.dumps(items, ensure_ascii=False) + ";\nconst STROKES="
+# PACK : réglages du pack lus à l'exécution (langue de la voix et du micro, sens d'écriture, API).
+PACK_RT = {k: PACK.get(k) for k in ("code", "langue", "voix", "micro", "sens", "api")}
+open(f"{OUT}/pack.js", "w").write("const PACK=" + json.dumps(PACK_RT, ensure_ascii=False) + ";\nconst ITEMS="
+                                  + json.dumps(items, ensure_ascii=False) + ";\nconst STROKES="
                                   + json.dumps(strokes, ensure_ascii=False, separators=(",", ":")) + ";\n")
 I18N = json.load(open("i18n/en.json", encoding="utf-8"))
 open(f"{OUT}/i18n.js", "w").write("const EN=" + json.dumps(I18N["exact"], ensure_ascii=False) + ";\nconst ENR="

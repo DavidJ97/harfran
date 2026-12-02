@@ -577,8 +577,8 @@ async function playSrc(src,rate){PLAYER.pause();PLAYER.src=src;PLAYER.playbackRa
   try{await PLAYER.play();return true}catch(e){return false}}
 async function playRec(kind,key,rate){try{const e=(await aIdx())[kind][key];if(!e)return false;const buf=await packOf(kind+String(e[0]).padStart(2,'0'));
   if(curURL)URL.revokeObjectURL(curURL);curURL=URL.createObjectURL(new Blob([buf.slice(e[1],e[1]+e[2])],{type:'audio/mpeg'}));return await playSrc(curURL,rate)}catch(e){return false}}
-function tts(text,rate){const TD=P('TextToSpeech');if(TD){TD.stop().catch(()=>{}).finally(()=>TD.speak({text,lang:'zh-CN',rate:rate||1}).catch(()=>{}));return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=(rate||1)*.85;speechSynthesis.speak(u)}catch(e){}}
+function tts(text,rate){const TD=P('TextToSpeech');if(TD){TD.stop().catch(()=>{}).finally(()=>TD.speak({text,lang:PACK.voix,rate:rate||1}).catch(()=>{}));return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=PACK.voix;u.rate=(rate||1)*.85;speechSynthesis.speak(u)}catch(e){}}
 async function sayW(w,rate){if(!S.sound)return;if(await playRec('w',w,rate))return;const x=BY[w];if(x&&x.a&&await playSrc('audio/'+x.a+'.mp3',rate))return;tts(w,rate)}
 async function sayS(s,rate){if(!S.sound)return;if(s.file&&await playSrc(s.file,rate))return;if(await playRec('s',s.rec||s.id,rate))return;tts(s.zh,rate)}
 function speak(c){sayW(c)}
@@ -690,8 +690,8 @@ async function listen(ms){ms=ms||4000;
   if(N){const a=await N.available();if(!a.available)throw 'indisponible';
     const p=await N.requestPermissions();if(p.speechRecognition!=='granted')throw 'refus';
     const t=setTimeout(()=>{N.stop().catch(()=>{})},ms);
-    try{const r=await N.start({language:'zh-CN',maxResults:5,partialResults:false,popup:false});return r.matches||[]}finally{clearTimeout(t)}}
-  return new Promise((res,rej)=>{const r=new WSR();r.lang='zh-CN';r.maxAlternatives=5;r.interimResults=false;
+    try{const r=await N.start({language:PACK.micro,maxResults:5,partialResults:false,popup:false});return r.matches||[]}finally{clearTimeout(t)}}
+  return new Promise((res,rej)=>{const r=new WSR();r.lang=PACK.micro;r.maxAlternatives=5;r.interimResults=false;
     r.onresult=e=>res([...e.results[0]].map(a=>a.transcript));r.onerror=e=>rej(e.error);r.onend=()=>res([]);r.start();setTimeout(()=>{try{r.stop()}catch(e){}},ms)})}
 const INI=['zh','ch','sh','b','p','m','f','d','t','n','l','g','k','h','j','q','x','r','z','c','s','y','w'];
 function splitSyl(s){const m=s.match(/^([a-zü]+)(\d)?$/);if(!m)return null;let b=m[1].replace(/ü/g,'v');const i=INI.find(k=>b.startsWith(k))||'';return{ini:i,fin:b.slice(i.length),tone:(+m[2]||5)}}
