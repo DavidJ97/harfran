@@ -1,0 +1,35 @@
+# Plan — Harfran
+
+Plan complet et argumenté : https://claude.ai/artifact/4RBzvmfncyWHLKDQf4cy9R
+
+## Phase 1 — séparer le moteur et le contenu (≈ 12 jours)
+| # | Étape | Terminé quand | État |
+| --- | --- | --- | --- |
+| 1 | Créer le repo (copie de Pandao, nom, `com.spiralia.harfran`) | Repo en ligne | ✅ |
+| 2 | Repérer le code chinois | `docs/inventaire.md` | ✅ |
+| 3 | Sortir les 111 libellés `tx('fr','en')` → `t('cle')` + `i18n.json` | Aucun texte d'interface en dur | ⬜ |
+| 4 | Format de pack ; `data/` → `packs/zh/` | Tout le chinois dans `packs/zh/` | ⬜ |
+| 5 | `build.py --pack` ; chargement du pack au démarrage | Rien de collé dans `index.html` | ⬜ |
+| 6 | Isoler le chinois dans `modules/zh.*` | Autre pack = aucun fichier chinois chargé | ⬜ |
+| 7 | Micro et voix lus dans `pack.json` | Phrase française reconnue sur iPhone et Android | ⬜ |
+| 8 | Vérifier Pandao (`--pack zh`) | Liste de contrôle cochée | ⬜ |
+| 9 | Pack `qc` minimal : 600 mots (`fr_50k` + Lexique), API standard/québécois, texte 1, Mon histoire | Défi + série au micro en français en ligne | ⬜ |
+
+## Version minimale à tester (après phase 1)
+Pack `qc` pour francophones : 600 mots, 3 textes, API, Mon histoire, série au micro → 10 à 20 testeurs pendant 2 semaines. Critère : ils reviennent d'eux-mêmes chaque jour.
+
+## Phases suivantes
+| Phase | Contenu | Durée |
+| --- | --- | --- |
+| 2 | Comprendre le québécois (accent, contractions, 300 mots d'ici, sacres et leur pourquoi), Vivre au Québec (culture), 10 textes, Armand 3D, choix de langue, masquer les sacres → **lancement** | 3–4 sem. |
+| 3 | Pack anglais, test de placement 5 min, ligues, défis entre amis, Lyne | 3 sem. |
+| 4 | Pack espagnol | 2–3 sem. |
+| 5 | Packs arabe (RTL) et chinois | 4–6 sem. |
+| 5b | Packs pendjabi, hindi, ourdou (RTL) | 4–6 sem. |
+| 6 | Persan, portugais, tagalog, gujarati, bengali, tamoul — selon la demande | — |
+
+## Subventions (via OBNL ou organisme partenaire)
+Programme de soutien à la francisation (MIFI) · Programme pour la valorisation et la vitalité de la langue française (ministère de la Langue française) · PASI (MIFI) · Le français, au cœur de nos ambitions (OQLF) · aide aux entreprises de Francisation Québec (jusqu'à 1 200 $/travailleur). Vérifier les programmes en vigueur avant chaque demande.
+
+## Risques
+Reconnaissance vocale des accents (tester `fr-CA` sur vrais téléphones) · erreurs de contenu (relecture native) · Pandao cassé (repo séparé + test `zh`) · taille de l'app (un pack chargé à la fois) · sacres (réglage, contexte, classification d'âge) · licences CC BY-SA (crédits).
