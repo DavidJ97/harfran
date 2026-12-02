@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Pandao</string>
-    <string name="title_activity_main">Pandao</string>
+    <string name="app_name">Harfran</string>
+    <string name="title_activity_main">Harfran</string>
     <string name="package_name">com.spiralia.cles214</string>
     <string name="custom_url_scheme">com.spiralia.cles214</string>
 </resources>
