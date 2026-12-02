@@ -1,6 +1,6 @@
 # Harfran — Français du Québec
 
-Mascotte : Armand le harfang.
+Mascottes : Armand le harfang et Lyne le lynx.
 
 Moteur repris de [Pandao](https://github.com/DavidJ97/pandao) : un moteur commun, un pack de contenu par langue.
 
