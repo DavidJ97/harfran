@@ -970,8 +970,6 @@ async function playChant(c,o){stopChant();const run=chantRun;const beat=o.slow?.
   marks.forEach(([tt,li,xi,e])=>setTimeout(()=>{if(run!==chantRun)return;document.querySelectorAll('.chant .chipz.on').forEach(x=>x.classList.remove('on','echo'));const el=document.querySelector(`.chant [data-l="${li}"][data-x="${xi}"]`);if(el){el.classList.add('on');if(e)el.classList.add('echo')}},Math.max(0,(tt-a.currentTime)*1000)));
   setTimeout(()=>{if(run===chantRun){document.querySelectorAll('.chant .chipz.on').forEach(x=>x.classList.remove('on','echo'));const p=$('chPlay');if(p)p.innerHTML=IC.play+' '+T('Rejouer')}},(t-a.currentTime)*1000)}
 const T=(f,v)=>{let s=S.lang==='fr'?f:(EN[f]??f);return v?s.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m):s};
-/* tx : paires fr/en venant des données (comptes, glyphes, emprunts), à migrer dans les packs à l'étape 4 */
-const tx=(f,e)=>S.lang==='en'?(e??f):T(f);
 function chantHTML(c){return `<div class="glass chant">${c.lines.map((line,li)=>`<div class="crow">${line.map((x,xi)=>`<button class="chipz" data-l="${li}" data-x="${xi}" data-s="${x[0]}"><b class="t${toneOf(x[0])}">${esc(x[1])}</b>${x[2]?`<small class="t${toneOf(x[0])}">${x[2]}</small>`:''}</button>`).join('')}</div>`).join('')}
   ${c.fr?`<p class="trans">${esc(S.lang==='en'?c.en:c.fr)}</p>`:''}</div>`}
 const TONEBTN=n=>`<svg viewBox="0 0 40 24" width="40" height="24"><polyline points="${TONE[n][3].map(([a,b])=>`${4+a*32},${22-b*4}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -1084,7 +1082,7 @@ async function startEss(i){await extraData();if(i>=essLessons())i=essLessons()-1
   if(canSpeak())shuffle(ps).slice(0,2).forEach(s=>Q.push({t:'shadow',x:{c:'h'+s.id},s}));begin()}
 async function startGift(deck){await extraData();const L=GIFT[deck],en=S.lang==='en';
   let items=L.map((g,n)=>({k:'g:'+g.w,w:g.w,py:g.py,file:g.file,kind:'g',mean:en?g.en:g.fr,
-    extra:deck==='emprunts'?`${T('Vient')} ${tx({en:'de l\'anglais',fr:'du français',de:'de l\'allemand',es:'de l\'espagnol',it:'de l\'italien',ru:'du russe',ja:'du japonais',sa:'du sanskrit','en/fr':'de l\'anglais et du français'}[g.o]||g.o,{en:'English',fr:'French',de:'German',es:'Spanish',it:'Italian',ru:'Russian',ja:'Japanese',sa:'Sanskrit','en/fr':'English and French'}[g.o]||g.o)} : <b>${esc(g.m)}</b>`:`${T('Mot à mot')} : <b>${esc(en?g.litEn:g.lit)}</b>`}));
+    extra:deck==='emprunts'?`${T('Vient')} ${T({en:'de l\'anglais',fr:'du français',de:'de l\'allemand',es:'de l\'espagnol',it:'de l\'italien',ru:'du russe',ja:'du japonais',sa:'du sanskrit','en/fr':'de l\'anglais et du français'}[g.o]||g.o)} : <b>${esc(g.m)}</b>`:`${T('Mot à mot')} : <b>${esc(en?g.litEn:g.lit)}</b>`}));
   const fresh=items.filter(x=>!S.gift[x.w]);mode='tri';Q=shuffle(fresh.length?fresh:items).slice(0,15).map(x=>({t:'tri',x}));begin()}
 async function startTri(lv){await hskData();const ws=HL[lv].filter(w=>!S.vocab[w.w]).slice(0,20);if(!ws.length)return;
   mode='tri';Q=ws.map(w=>({t:'tri',x:{k:'w:'+w.w,w:w.w,py:pyOf(w.w),kind:'w',mean:meanW(w)}}));begin()}
@@ -1267,7 +1265,7 @@ function openAuth(v){$('auth').classList.remove('hidden');const B=$('authBox');
 $('authBox').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){haptic();openAuth(a.dataset.a);return}
   const y=e.target.closest('[data-eye]');if(y){const i=$(y.dataset.eye),show=i.type==='password';i.type=show?'text':'password';y.innerHTML=show?IC.eyeOff:IC.eye}});
 function closeAuth(){$('auth').classList.add('hidden')}
-async function submitAuth(v){const err=k=>{$('aErr').textContent=tx(AERR[k],AERR_EN[k]);haptic('no')};
+async function submitAuth(v){const err=k=>{$('aErr').textContent=T(AERR[k]);haptic('no')};
   const n=$('aName'),m=$('aMail'),p=$('aPw');[n,m,p].forEach(x=>x&&x.classList.remove('bad'));
   const name=n?n.value.trim():'',mail=m.value.trim().toLowerCase(),pw=p?p.value:'';
   if(n&&!name){n.classList.add('bad');return err('name')}
@@ -1280,8 +1278,7 @@ async function submitAuth(v){const err=k=>{$('aErr').textContent=tx(AERR[k],AERR
     if(r.confirm){openAuth('sent');return}
     await enterUser(r)}
   catch(e){go.disabled=false;err(e&&AERR[e.code]?e.code:'net')}}
-const AERR_EN={name:'Enter your first name.',mail:'This email is not valid.',pw:'Your password must be at least 8 characters.',exists:'An account already uses this email. Sign in instead.',
-  bad:'Wrong email or password.',confirm:'First activate your account with the link we emailed you.',net:'Can\'t reach the server. Check your connection and try again.'};
+
 
 /* entrée dans un compte : on garde la progression faite sans compte, et la version la plus récente gagne */
 async function enterUser(u){const guest=S,lang=S.lang;USER=u;store.del(GUEST);
@@ -1309,7 +1306,7 @@ function renderAcct(){const A=$('acct');
   if(o)o.onclick=()=>modal(`<h3>Se déconnecter ?</h3><p>Ta progression reste dans ton compte. Tu la retrouveras en te reconnectant.</p><div style="display:grid;gap:10px"><ion-button expand="block" id="doOut">Se déconnecter</ion-button><ion-button expand="block" color="light" data-close>Annuler</ion-button></div>`,
     ()=>{$('doOut').onclick=async()=>{clearTimeout(pushT);await AUTH.push().catch(()=>{});await AUTH.signOut();store.del(GUEST);location.reload()}});
   if(d)d.onclick=()=>modal(`<h3>Supprimer ton compte ?</h3><p>Ton compte et toute ta progression seront supprimés. C'est définitif.</p><div style="display:grid;gap:10px"><ion-button expand="block" color="danger" fill="outline" id="doDel">Supprimer définitivement</ion-button><ion-button expand="block" data-close>Annuler</ion-button></div>`,
-    ()=>{$('doDel').onclick=async()=>{$('doDel').disabled=true;try{await AUTH.remove();store.del(GUEST);location.reload()}catch(e){$('doDel').disabled=false;$('doDel').textContent=tx(AERR.net,AERR_EN.net)}}})}
+    ()=>{$('doDel').onclick=async()=>{$('doDel').disabled=true;try{await AUTH.remove();store.del(GUEST);location.reload()}catch(e){$('doDel').disabled=false;$('doDel').textContent=T(AERR.net)}}})}
 
 /* page Progrès : graphiques */
 let CH={};
@@ -1340,17 +1337,17 @@ const L2=o=>o?(o[S.lang]||o.fr):'';
 async function renderFil(){const F=await filData(),done=F.filter(c=>S.fil[c.id]).length;
   $('filList').innerHTML=F.map((c,i)=>`<button class="filrow${S.fil[c.id]?' done':''}" data-f="${i}"><span class="n">${S.fil[c.id]?IC.check:i+1}</span><span class="t">${esc(L2(c.title))}<small>${esc(L2(c.era))}</small></span>${IC.next}</button>`).join('');
   $('filList').onclick=e=>{const b=e.target.closest('[data-f]');if(b){haptic();openFil(+b.dataset.f)}}}
-const SCR=[['oracle','Os','Bone'],['bronze','Bronze','Bronze'],['seal','Sceau','Seal'],['clerical','Lishu','Clerical'],['caoshu','Cursive','Cursive']];
+const SCR=[['oracle','Os'],['bronze','Bronze'],['seal','Sceau'],['clerical','Lishu'],['caoshu','Cursive']];
 async function openFil(i){const F=await filData(),c=F[i];if(!c)return;const R=$('readerIn');$('reader').classList.remove('hidden');$('reader').scrollTop=0;
-  const card=(k,fr,en,txt)=>`<div class="glass"><b>${IC[k]}${tx(fr,en)}</b><p>${esc(L2(txt))}</p></div>`;
+  const card=(k,fr,txt)=>`<div class="glass"><b>${IC[k]}${T(fr)}</b><p>${esc(L2(txt))}</p></div>`;
   const wit=c.wit.map((w,j)=>{const t5=hzTones(w.c);
-    const strip=SCR.filter(x=>w.g[x[0]]).map(x=>`<figure>${w.g[x[0]]}<figcaption>${tx(x[1],x[2])}</figcaption></figure>`);
+    const strip=SCR.filter(x=>w.g[x[0]]).map(x=>`<figure>${w.g[x[0]]}<figcaption>${T(x[1])}</figcaption></figure>`);
     strip.push(`<figure><span class="mod">${colorHz(w.c,t5)}</span><figcaption>${T("Aujourd'hui")}</figcaption></figure>`);
     return `<div class="glass wit"><div class="wit-h"><button class="hz" data-say="${esc(w.c)}" aria-label="${T('Écouter')}">${colorHz(w.c,t5)}</button><div><span class="py2">${colorPy(w.py)}</span><p>${esc(L2(w.n))}</p></div></div><div class="strip">${strip.join('')}</div></div>`}).join('');
   R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${T('Fermer')}">${IC.x||IC.back}</button><span class="sp">${i+1} / ${F.length}</span><span style="width:44px"></span></div>
     <div class="rd-era">${esc(L2(c.era))}</div><h2>${esc(L2(c.title))}</h2>
     ${c.cmp?c.cmp.map(x=>`<div class="glass cmp"><b>${esc(L2(x.name))}</b><p>${esc(L2(x.text))}</p></div>`).join('')+`<p class="glass endq">${esc(L2(c.end))}</p>`
-      :`<div class="q4">${card('who','Qui écrit ?','Who writes?',c.who)}${card('need','Pour quel besoin ?','For what need?',c.need)}${card('tool','Avec quel outil ?','With what tool?',c.tool)}${card('form','Ce que ça change à la forme','What it does to the shape',c.form)}</div>`}
+      :`<div class="q4">${card('who','Qui écrit ?',c.who)}${card('need','Pour quel besoin ?',c.need)}${card('tool','Avec quel outil ?',c.tool)}${card('form','Ce que ça change à la forme',c.form)}</div>`}
     ${wit?`<div class="sec">${T('Caractères témoins')}</div>${wit}`:''}
     <div class="sec">${T('Lis-le en chinois')}</div>${ctxBox(c.s,null)}
     <div style="display:grid;gap:10px;margin-top:18px">${S.fil[c.id]?'':`<ion-button expand="block" id="rdDone">${IC.check}${T("J'ai lu ce chapitre · +10 points")}</ion-button>`}
