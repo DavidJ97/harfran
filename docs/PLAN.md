@@ -1,6 +1,7 @@
 # Plan — Harfran
 
 Plan complet et argumenté : https://claude.ai/artifact/4RBzvmfncyWHLKDQf4cy9R
+Cahier des charges (exigences, lots de travail, recette) : https://claude.ai/artifact/4VYVy559Zt5NBepw6PhDpd
 
 ## Phase 1 — séparer le moteur et le contenu (≈ 12 jours)
 | # | Étape | Terminé quand | État |

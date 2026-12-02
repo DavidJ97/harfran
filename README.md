@@ -5,6 +5,7 @@ Mascottes : **Armand le harfang** (le sage : pourquoi, culture, histoire) et **L
 
 - Version en ligne : https://davidj97.github.io/harfran/www/
 - Plan complet : https://claude.ai/artifact/4RBzvmfncyWHLKDQf4cy9R
+- Cahier des charges : https://claude.ai/artifact/4VYVy559Zt5NBepw6PhDpd
 - Moteur d'origine : [DavidJ97/pandao](https://github.com/DavidJ97/pandao) (mandarin)
 
 ## En une phrase
