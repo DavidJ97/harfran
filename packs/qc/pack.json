@@ -1,0 +1,24 @@
+{
+  "code": "qc",
+  "nom": "Français du Québec",
+  "langue": "fr-CA",
+  "micro": "fr-CA",
+  "voix": "fr-CA",
+  "ecriture": "latin",
+  "sens": "ltr",
+  "api": true,
+  "modules": [],
+  "interface": ["en"],
+  "credits": [
+    {"nom": "FrequencyWords fr_50k", "lien": "https://github.com/hermitdave/FrequencyWords", "licence": "CC BY-SA 4.0"},
+    {"nom": "Lexique 3", "lien": "http://www.lexique.org", "licence": "CC BY-SA 4.0"},
+    {"nom": "ipa-dict fr_FR / fr_QC", "lien": "https://github.com/open-dict-data/ipa-dict", "licence": "MIT"},
+    {"nom": "Inter, Noto", "lien": "https://fonts.google.com", "licence": "OFL"},
+    {"nom": "lucide-static", "lien": "https://lucide.dev", "licence": "ISC"}
+  ],
+  "sources": {
+    "frequence": "fr_50k.txt",
+    "api": "ipa-dict/data/fr_FR.txt",
+    "api_qc": "ipa-dict/data/fr_QC.txt"
+  }
+}

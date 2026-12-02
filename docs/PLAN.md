@@ -14,7 +14,7 @@ Cahier des charges (exigences, lots de travail, recette) : https://claude.ai/art
 | 6 | Isoler le chinois dans `modules/zh.*` | Mécanisme en place ; CSS (police Han, tons) + JS auto-contenu (évolution, tracés) sortis ; cœur entrelacé (HSK/`MSTEP`, tons, prononciation) reporté à l'étape 9 | 🟡 |
 | 7 | Micro et voix lus dans `pack.json` | Code fait : voix et micro lus dans `PACK` (exposé par build.py) ; vérifié pour `zh`. Reste la validation « phrase française » sur appareil, avec le pack `qc` | 🟡 |
 | 8 | Vérifier Pandao (`--pack zh`) | Liste de contrôle cochée | ⬜ |
-| 9 | Pack `qc` minimal : 600 mots (`fr_50k` + Lexique), API standard/québécois, texte 1, Mon histoire | Défi + série au micro en français en ligne | ⬜ |
+| 9 | Pack `qc` minimal : 600 mots, API standard/québécois, texte 1, Mon histoire | **En cours** : `pack.json` (fr-CA) + `mots.json` (600 mots, API std + QC) faits — premier jet, relecture native à venir. Reste : sens/glose, texte, Mon histoire, moteur générique | 🟡 |
 
 ## Version minimale à tester (après phase 1)
 Pack `qc` pour francophones : 600 mots, 3 textes, API, Mon histoire, série au micro → 10 à 20 testeurs pendant 2 semaines. Critère : ils reviennent d'eux-mêmes chaque jour.
