@@ -1,0 +1,74 @@
+# Journal des décisions — Harfran
+
+Une décision par entrée : contexte, choix, raison, conséquence. On ne réécrit pas une décision : on en ajoute une nouvelle qui la remplace. Toute IA qui travaille sur le projet lit ce fichier avant de proposer un changement d'architecture.
+
+Statuts : **Acceptée** · **Ouverte** (à trancher) · **Remplacée par D-xx**.
+
+---
+
+### D-01 — Réutiliser le moteur de Pandao · Acceptée (2026-12)
+- **Contexte** : Pandao (mandarin) a déjà la série, le micro, les textes gradués, Mon histoire, la synchronisation et la publication sur les stores.
+- **Choix** : copier Pandao dans `DavidJ97/harfran`, puis séparer moteur et contenu.
+- **Raison** : des mois de travail déjà testés ; on ne réinvente rien.
+- **Conséquence** : `python3 build.py --pack zh` doit redonner Pandao à l'identique. Le repo `DavidJ97/pandao` n'est pas touché.
+
+### D-02 — Moteur + packs de langue · Acceptée
+- **Choix** : `app.html` ne contient aucun contenu de langue ; tout passe par `packs/<code>/` ; le code propre à une langue va dans `modules/<code>.*`.
+- **Raison** : ajouter une langue = ajouter un dossier, pas modifier le moteur.
+- **Conséquence** : format décrit dans `docs/DONNEES.md`.
+
+### D-03 — Capacitor + Ionic, un seul `app.html` · Acceptée
+- **Choix** : on garde la stack de Pandao (Capacitor 9, Ionic, HTML/JS sans framework).
+- **Raison** : une base de code pour iOS, Android et le web ; build simple ; déjà publié.
+- **Alternatives écartées** : React Native, Flutter (tout réécrire).
+
+### D-04 — Libellés : `T('texte français')` · Acceptée
+- **Choix** : la clé est le texte français source ; traductions dans `i18n/<langue>.json`.
+- **Raison** : convention de Pandao ; lisible dans le code ; les traducteurs voient le sens.
+- **Conséquence** : changer un libellé français = changer sa clé dans tous les `i18n/*.json` (fait par `tools/extract_i18n.py`).
+
+### D-05 — Supabase pour les comptes · Acceptée
+- **Choix** : une table `progress` (jsonb) par utilisateur, RLS « seulement soi ».
+- **Raison** : déjà en place ; gratuit au départ ; Postgres standard, donc on peut partir ailleurs.
+- **Conséquence** : l'app marche sans compte ; le compte ne sert qu'à synchroniser.
+
+### D-06 — Micro et voix du système · Acceptée
+- **Choix** : `@capgo/capacitor-speech-recognition` et `@capacitor-community/text-to-speech`, langue lue dans `pack.json` (`fr-CA`).
+- **Raison** : gratuit, rapide, sans serveur.
+- **Limite connue** : la qualité dépend de l'appareil ; Apple peut traiter l'audio sur ses serveurs (à dire dans la politique de confidentialité).
+
+### D-07 — API standard et québécois · Acceptée
+- **Choix** : afficher les deux transcriptions (ipa-dict `fr_FR` et `fr_QC`, dohliam/qc-ipa).
+- **Raison** : l'accent québécois s'apprend mieux avec l'alphabet phonétique (demande du porteur).
+- **Limite** : `fr_QC` est expérimental → relecture par un Québécois.
+
+### D-08 — Jeux : 4 moteurs seulement · Acceptée
+- **Choix** : plateforme 3D (three-game-engine, MIT), 2D / blocs / rythme (Phaser), dialogue (Ink).
+- **Raison** : une règle de grammaire = une mécanique ; limiter les moteurs limite la maintenance.
+- **Conséquence** : un premier niveau de 2 à 3 minutes avant tout le reste.
+
+### D-09 — Publicités récompensées seulement · Acceptée
+- **Choix** : AdMob, uniquement des pubs que l'utilisateur choisit de regarder (gel de série, essai). Aucune bannière, aucune pub imposée.
+- **Raison** : règle « rien ne récompense une action qui ne fait pas apprendre » ; respect des organismes de francisation.
+- **Conséquence** : consentement (UMP de Google), App Tracking Transparency sur iOS ; pas de pub dans les licences organismes.
+
+### D-10 — Contenu : IA → natif → pro → utilisateurs · Acceptée
+- **Choix** : brouillon par IA, relecture par un locuteur natif, validation par un traducteur professionnel quand une subvention le permet, puis signalements dans l'app.
+- **Conséquence** : aucun texte ne sort sans relecture native ; table `signalements`.
+
+---
+
+### D-11 — Paiements · Ouverte
+- **Question** : achats intégrés gérés à la main (StoreKit + Play Billing via un plugin Capacitor) ou service comme RevenueCat ?
+- **À trancher avant** : lot Plus (phase 2).
+- **Critères** : coût, reçus vérifiés côté serveur, abonnement Famille.
+
+### D-12 — Licences organismes et employeurs · Ouverte
+- **Question** : vente hors store (facture, paiement web) et activation par code ?
+- **Point à vérifier** : règles d'Apple et de Google sur l'accès à du contenu acheté hors de l'app.
+
+### D-13 — Hébergement de l'audio · Ouverte
+- **Question** : dans l'app (taille) ou téléchargé au besoin (stockage Supabase ou GitHub Pages) ?
+
+### D-14 — Analyse d'usage · Ouverte
+- **Question** : aucune, ou un outil respectueux de la vie privée hébergé au Canada ? Sans outil, les indicateurs du cahier se mesurent par la table `progress` (agrégée, anonyme).
