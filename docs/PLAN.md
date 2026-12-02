@@ -26,7 +26,7 @@ Pack `qc` pour francophones : 600 mots, 3 textes, API, Mon histoire, série au m
 | 4 | Pack espagnol | 2–3 sem. |
 | 5 | Packs arabe (RTL) et chinois | 4–6 sem. |
 | 5b | Packs pendjabi, hindi, ourdou (RTL) | 4–6 sem. |
-| 3+ | Jeux de plateformes pour la grammaire (Lyne court ; erreurs fréquentes → mécaniques : verbe + infinitif, ne…pas, genre, ordre des pronoms, à/au/en), Phaser (MIT), 2D d'abord | — |
+| 3+ | Jeux de plateformes pour la grammaire (Lyne court ; erreurs fréquentes → mécaniques : verbe + infinitif, ne…pas, genre, ordre des pronoms, à/au/en), 3D low-poly style PS1 (réf. rythme Crash 3) : three-game-engine (Three.js + Rapier, MIT), réf. crash-bandicoot-godot (MIT), modèles Lyne/Armand + Mixamo ; 1 niveau de 2–3 min d'abord | — |
 | 6 | Persan, portugais, tagalog, gujarati, bengali, tamoul — selon la demande | — |
 
 ## Subventions (via OBNL ou organisme partenaire)
