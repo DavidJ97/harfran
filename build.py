@@ -137,7 +137,7 @@ if not os.path.exists(f"{OUT}/config.js"):
     open(f"{OUT}/config.js", "w").write('/* Remplis ces deux valeurs avec celles de ton projet Supabase (Project Settings > API) pour activer les comptes en ligne. */\nwindow.PANDAO_CFG = { supabaseUrl: "", supabaseKey: "" };\n')
 lib = open("node_modules/hanzi-writer/dist/hanzi-writer.min.js").read() + "\n" + open("node_modules/pinyin-pro/dist/index.js").read()
 tpl = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", icon, open("app.html").read())
-I18N = json.load(open("data/i18n-en.json", encoding="utf-8"))
+I18N = json.load(open("i18n/en.json", encoding="utf-8"))
 tpl = tpl.replace("/*EN*/", json.dumps(I18N["exact"], ensure_ascii=False)).replace("/*ENR*/", json.dumps(I18N["regex"], ensure_ascii=False))
 out = (tpl.replace("/*LIB*/", lib)
           .replace("/*ITEMS*/", json.dumps(items, ensure_ascii=False))

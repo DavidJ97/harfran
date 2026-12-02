@@ -11,7 +11,7 @@
 ## Code
 - Le moteur (`app.html`) ne contient aucun contenu de langue : tout passe par `packs/<code>/`.
 - Ce qui est propre au chinois va dans `modules/zh.*`, chargé seulement par le pack `zh`.
-- Textes d'interface : `t('cle')` lu dans `i18n.json`, jamais en dur.
+- Textes d'interface : `T('texte français')`, avec variables `T('Série : {n} j',{n})` ; traductions dans `i18n/<langue>.json` (clé = texte français source, comme dans Pandao).
 - Langue du micro et de la voix : lue dans `pack.json` (`fr-CA` pour le français).
 - Test de non-régression : `python3 build.py --pack zh` doit redonner Pandao à l'identique.
 

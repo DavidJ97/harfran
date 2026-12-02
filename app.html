@@ -600,7 +600,7 @@ function render(){
   ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings})[view]()}
 
 function renderLearn(){renderHsk().then(renderV3);renderFil();renderStoryCard();renderTexts();renderToday();
-  {const D=Object.assign({best:0,today:{}},S.d600||{}),t=D.today&&D.today[dkey()];$('d600P').textContent=t!=null?tx(`Aujourd'hui ${t} · record ${D.best}`,`Today ${t} · best ${D.best}`):tx(`Record ${D.best} · pas encore joué aujourd'hui`,`Best ${D.best} · not played today`)}
+  {const D=Object.assign({best:0,today:{}},S.d600||{}),t=D.today&&D.today[dkey()];$('d600P').textContent=t!=null?T("Aujourd'hui {n} · record {b}",{n:t,b:D.best}):T("Record {b} · pas encore joué aujourd'hui",{b:D.best})}
   const xp=xpToday(),g=S.goal,p=Math.min(1,xp/g);
   $('ringArc').style.strokeDashoffset=97.4*(1-p);$('ringTxt').textContent=Math.min(xp,g)+'/'+g;
   $('todayT').textContent=p>=1?'Objectif atteint':doneToday()?'Série gardée aujourd\'hui':'Objectif du jour';
@@ -968,56 +968,58 @@ async function playChant(c,o){stopChant();const run=chantRun;const beat=o.slow?.
   if(run!==chantRun||!S.sound)return;const a=ac();let t=a.currentTime+.3;const marks=[];
   for(let r=0;r<2;r++){c.lines.forEach((line,li)=>{line.forEach((x,xi)=>{const b=SYLBUF[x[0]];if(b)playBuf(b,t);tick(t,xi===0);marks.push([t,li,xi,0]);t+=beat;if(o.echo){tick(t,false);marks.push([t,li,xi,1]);t+=beat}});t+=beat*.6})}
   marks.forEach(([tt,li,xi,e])=>setTimeout(()=>{if(run!==chantRun)return;document.querySelectorAll('.chant .chipz.on').forEach(x=>x.classList.remove('on','echo'));const el=document.querySelector(`.chant [data-l="${li}"][data-x="${xi}"]`);if(el){el.classList.add('on');if(e)el.classList.add('echo')}},Math.max(0,(tt-a.currentTime)*1000)));
-  setTimeout(()=>{if(run===chantRun){document.querySelectorAll('.chant .chipz.on').forEach(x=>x.classList.remove('on','echo'));const p=$('chPlay');if(p)p.innerHTML=IC.play+' '+tx('Rejouer','Play again')}},(t-a.currentTime)*1000)}
-const tx=(f,e)=>S.lang==='en'?e:f;
+  setTimeout(()=>{if(run===chantRun){document.querySelectorAll('.chant .chipz.on').forEach(x=>x.classList.remove('on','echo'));const p=$('chPlay');if(p)p.innerHTML=IC.play+' '+T('Rejouer')}},(t-a.currentTime)*1000)}
+const T=(f,v)=>{let s=S.lang==='fr'?f:(EN[f]??f);return v?s.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m):s};
+/* tx : paires fr/en venant des données (comptes, glyphes, emprunts), à migrer dans les packs à l'étape 4 */
+const tx=(f,e)=>S.lang==='en'?(e??f):T(f);
 function chantHTML(c){return `<div class="glass chant">${c.lines.map((line,li)=>`<div class="crow">${line.map((x,xi)=>`<button class="chipz" data-l="${li}" data-x="${xi}" data-s="${x[0]}"><b class="t${toneOf(x[0])}">${esc(x[1])}</b>${x[2]?`<small class="t${toneOf(x[0])}">${x[2]}</small>`:''}</button>`).join('')}</div>`).join('')}
   ${c.fr?`<p class="trans">${esc(S.lang==='en'?c.en:c.fr)}</p>`:''}</div>`}
 const TONEBTN=n=>`<svg viewBox="0 0 40 24" width="40" height="24"><polyline points="${TONE[n][3].map(([a,b])=>`${4+a*32},${22-b*4}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 Object.assign(MSTEP,{
   chant(q,B){const c=CHANTS[q.c];let echo=!!q.echo,slow=false;
-    const draw=()=>{B.innerHTML=kind(IC.music,tx('Comptine','Chant'))+`<h2 class="prompt">${esc(c.t)}</h2>${chantHTML(c)}
+    const draw=()=>{B.innerHTML=kind(IC.music,T('Comptine'))+`<h2 class="prompt">${esc(c.t)}</h2>${chantHTML(c)}
       <div class="row" style="flex-wrap:wrap;justify-content:center;margin:12px 0">
-        <div class="seg" id="chMode"><button data-m="0" class="${echo?'':'on'}">${tx('Écouter','Listen')}</button><button data-m="1" class="${echo?'on':''}">${tx('Écho : tu répètes','Echo: you repeat')}</button></div>
-        <div class="seg" id="chSpeed"><button data-v="0" class="${slow?'':'on'}">${tx('Normal','Normal')}</button><button data-v="1" class="${slow?'on':''}">${tx('Lent','Slow')}</button></div></div>
-      <ion-button expand="block" id="chPlay">${IC.play} ${tx('Lancer la comptine','Start the chant')}</ion-button>
-      <p class="note">${tx('Tape le rythme avec la main et répète à voix haute. En mode écho, un temps vide te laisse redire chaque son. Touche un son pour l\'entendre seul.','Tap the beat and repeat out loud. In echo mode, an empty beat lets you say each sound back. Tap a sound to hear it alone.')}</p>`;
-      $('chPlay').onclick=()=>{$('chPlay').innerHTML=IC.square+' '+tx('Arrêter','Stop');if($('chPlay').dataset.on){delete $('chPlay').dataset.on;stopChant();$('chPlay').innerHTML=IC.play+' '+tx('Lancer la comptine','Start the chant');return}$('chPlay').dataset.on=1;playChant(c,{echo,slow})};
+        <div class="seg" id="chMode"><button data-m="0" class="${echo?'':'on'}">${T('Écouter')}</button><button data-m="1" class="${echo?'on':''}">${T('Écho : tu répètes')}</button></div>
+        <div class="seg" id="chSpeed"><button data-v="0" class="${slow?'':'on'}">${T('Normal')}</button><button data-v="1" class="${slow?'on':''}">${T('Lent')}</button></div></div>
+      <ion-button expand="block" id="chPlay">${IC.play} ${T('Lancer la comptine')}</ion-button>
+      <p class="note">${T('Tape le rythme avec la main et répète à voix haute. En mode écho, un temps vide te laisse redire chaque son. Touche un son pour l\'entendre seul.')}</p>`;
+      $('chPlay').onclick=()=>{$('chPlay').innerHTML=IC.square+' '+T('Arrêter');if($('chPlay').dataset.on){delete $('chPlay').dataset.on;stopChant();$('chPlay').innerHTML=IC.play+' '+T('Lancer la comptine');return}$('chPlay').dataset.on=1;playChant(c,{echo,slow})};
       $('chMode').onclick=e=>{const b=e.target.closest('button');if(b){echo=b.dataset.m==='1';stopChant();draw()}};
       $('chSpeed').onclick=e=>{const b=e.target.closest('button');if(b){slow=b.dataset.v==='1';stopChant();draw()}};
       B.querySelector('.chant').onclick=e=>{const b=e.target.closest('.chipz');if(b){stopChant();playSyl(b.dataset.s)}}};
-    draw();foot(`<ion-button expand="block" id="sNext">${tx('Continuer','Continue')}</ion-button>`);$('sNext').onclick=()=>{stopChant();qi++;step()}},
+    draw();foot(`<ion-button expand="block" id="sNext">${T('Continuer')}</ion-button>`);$('sNext').onclick=()=>{stopChant();qi++;step()}},
   tonequiz(q,B){const base=DRILL[Math.random()*DRILL.length|0];let tone=1+(Math.random()*4|0),syl=base+tone;
-    B.innerHTML=kind(IC.ear,tx('Les tons','Tones'))+`<h2 class="prompt">${tx('Quel ton entends-tu ?','Which tone do you hear?')}</h2><button class="listen" id="lBtn" aria-label="Écouter">${IC.vol}</button>
+    B.innerHTML=kind(IC.ear,T('Les tons'))+`<h2 class="prompt">${T('Quel ton entends-tu ?')}</h2><button class="listen" id="lBtn" aria-label="Écouter">${IC.vol}</button>
       <div class="opts">${[1,2,3,4].map(n=>`<button class="glass opt tonebtn t${n}" data-v="${n}">${TONEBTN(n)}<b>${n}</b><small>${esc(TONE[n][1])}</small></button>`).join('')}</div>`;
     $('lBtn').onclick=()=>playSyl(syl);setTimeout(()=>playSyl(syl),250);let locked=false;foot('');
     B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;locked=true;const ok=+b.dataset.v===tone;
       B.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.v===tone)o.classList.add('ok');else if(o===b)o.classList.add('no')});
       answer(ok,{c:'tq'+syl},`${base.replace(/a|i|u|o|e/,m=>({a:'āáǎà',i:'īíǐì',u:'ūúǔù',o:'ōóǒò',e:'ēéěè'})[m][tone-1])} · ${TONE[tone][0]} · ${TONE[tone][1]}`);playSyl(syl)}},
   pdisc(q,B){const s=q.s,keys=s.tk.map(t=>t[0]).filter(w=>!PUNCT.test(w)&&!PART.fr[w]).slice(0,3);
-    B.innerHTML=kind(IC.message,tx('Phrase essentielle','Essential phrase'))+`<div class="glass ctx" id="ctx">${sentHTML(s,null)}<div class="tokinfo"></div>${fdBox(s)}
+    B.innerHTML=kind(IC.message,T('Phrase essentielle'))+`<div class="glass ctx" id="ctx">${sentHTML(s,null)}<div class="tokinfo"></div>${fdBox(s)}
       <p class="trans" id="trans">${esc(S.lang==='en'?s.en:s.fr)}</p><div class="picrow">${keys.map(k=>picSlot(k,54)).join('')}</div>
-      <div class="tools"><ion-button color="light" id="sSay">${IC.vol} ${tx('Écouter','Listen')}</ion-button><ion-button color="light" id="sSlow">${IC.snail} ${tx('Lent','Slow')}</ion-button></div></div>
-      <p class="note">${tx('Le franc-darin, c\'est le français rangé dans l\'ordre du chinois. Lis-le, puis répète la phrase chinoise à voix haute.','The second line is English in Chinese word order. Read it, then say the Chinese out loud.')}</p>`;
+      <div class="tools"><ion-button color="light" id="sSay">${IC.vol} ${T('Écouter')}</ion-button><ion-button color="light" id="sSlow">${IC.snail} ${T('Lent')}</ion-button></div></div>
+      <p class="note">${T('Le franc-darin, c\'est le français rangé dans l\'ordre du chinois. Lis-le, puis répète la phrase chinoise à voix haute.')}</p>`;
     bindTokens($('ctx'),s);$('sSay').onclick=()=>sayS(s);$('sSlow').onclick=()=>sayS(s,.7);$('trans').classList.remove('hidden');setTimeout(()=>sayS(s),300);
-    foot(`<ion-button expand="block" id="sNext">${tx('Continuer','Continue')}</ion-button>`);$('sNext').onclick=()=>{qi++;step()}},
+    foot(`<ion-button expand="block" id="sNext">${T('Continuer')}</ion-button>`);$('sNext').onclick=()=>{qi++;step()}},
   pmean(q,B){const s=q.s,opts=shuffle([s,...shuffle(ESS.filter(o=>o.id!==s.id)).slice(0,3)]),L=o=>esc(S.lang==='en'?o.en:o.fr);
-    B.innerHTML=kind(IC.ear,tx('Comprendre à l\'oreille','Understand by ear'))+`<h2 class="prompt">${tx('Que veut dire cette phrase ?','What does this phrase mean?')}</h2><button class="listen" id="lBtn" aria-label="Écouter">${IC.vol}</button>
+    B.innerHTML=kind(IC.ear,T('Comprendre à l\'oreille'))+`<h2 class="prompt">${T('Que veut dire cette phrase ?')}</h2><button class="listen" id="lBtn" aria-label="Écouter">${IC.vol}</button>
       <div class="opts" style="grid-template-columns:1fr">${opts.map(o=>`<button class="glass opt" data-v="${o.id}" style="min-height:64px">${L(o)}</button>`).join('')}</div>`;
-    $('lBtn').onclick=()=>sayS(s);setTimeout(()=>sayS(s),250);let sel=null,locked=false;foot(`<ion-button expand="block" id="chk" disabled>${tx('Vérifier','Check')}</ion-button>`);
+    $('lBtn').onclick=()=>sayS(s);setTimeout(()=>sayS(s),250);let sel=null,locked=false;foot(`<ion-button expand="block" id="chk" disabled>${T('Vérifier')}</ion-button>`);
     B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;B.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;$('chk').disabled=false};
     $('chk').onclick=()=>{if(!sel||locked)return;locked=true;const ok=sel===s.id;B.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');if(o.dataset.v===s.id)o.classList.add('ok');else if(o.dataset.v===sel)o.classList.add('no')});
       answer(ok,{c:s.id},`${s.zh} · ${s.py}`)}},
   tri(q,B){const x=q.x;let shown=false;
-    const draw=()=>{B.innerHTML=kind(IC.layers,tx('Tri des mots','Word sort'))+`<div class="glass stage tricard">${picSlot(x.w,84)}<div class="hero-han" style="font-size:${x.w.length>2?54:76}px;margin:6px 0 0">${colorHz(x.w)}</div><div class="py">${colorPy(x.py)}</div>
-      ${shown?`<div class="mean">${esc(x.mean)}</div>${x.extra?`<p class="meta" style="margin-top:6px">${x.extra}</p>`:''}`:`<p class="meta">${tx('Tu connais ce mot ?','Do you know this word?')}</p>`}
-      <div class="tools"><ion-button color="light" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</ion-button></div></div>`;$('wSay').onclick=()=>sayT(x)};
+    const draw=()=>{B.innerHTML=kind(IC.layers,T('Tri des mots'))+`<div class="glass stage tricard">${picSlot(x.w,84)}<div class="hero-han" style="font-size:${x.w.length>2?54:76}px;margin:6px 0 0">${colorHz(x.w)}</div><div class="py">${colorPy(x.py)}</div>
+      ${shown?`<div class="mean">${esc(x.mean)}</div>${x.extra?`<p class="meta" style="margin-top:6px">${x.extra}</p>`:''}`:`<p class="meta">${T('Tu connais ce mot ?')}</p>`}
+      <div class="tools"><ion-button color="light" id="wSay">${IC.vol} ${T('Écouter')}</ion-button></div></div>`;$('wSay').onclick=()=>sayT(x)};
     draw();setTimeout(()=>sayT(x),250);
-    foot(`<div class="pair"><ion-button expand="block" color="light" id="tNo">${tx('Je ne connais pas','I don\'t know it')}</ion-button><ion-button expand="block" id="tYes">${tx('Je connais','I know it')}</ion-button></div>`);
-    $('tYes').onclick=()=>{triKnown(x);sfx.ok();haptic('ok');if(!shown){shown=true;draw();foot(`<ion-button expand="block" id="sNext">${tx('Continuer','Continue')}</ion-button>`);$('sNext').onclick=()=>{qi++;step()}}else{qi++;step()}};
+    foot(`<div class="pair"><ion-button expand="block" color="light" id="tNo">${T('Je ne connais pas')}</ion-button><ion-button expand="block" id="tYes">${T('Je connais')}</ion-button></div>`);
+    $('tYes').onclick=()=>{triKnown(x);sfx.ok();haptic('ok');if(!shown){shown=true;draw();foot(`<ion-button expand="block" id="sNext">${T('Continuer')}</ion-button>`);$('sNext').onclick=()=>{qi++;step()}}else{qi++;step()}};
     $('tNo').onclick=()=>{x.miss=true;S.todo[x.k]=1;save();shown=true;draw();haptic();
       Q.splice(Math.min(qi+4,Q.length),0,{t:'tri',x});
-      foot(`<ion-button expand="block" id="sNext">${tx('Continuer','Continue')}</ion-button>`);$('sNext').onclick=()=>{qi++;step()}}}
+      foot(`<ion-button expand="block" id="sNext">${T('Continuer')}</ion-button>`);$('sNext').onclick=()=>{qi++;step()}}}
 });
 function sayT(x){if(x.file)playSrc(x.file);else sayW(x.w)}
 function triKnown(x){delete S.todo[x.k];const box=x.miss?1:2;if(x.kind==='g'){S.gift[x.w]={box,due:addDays(dkey(),INT[box])}}
@@ -1029,13 +1031,13 @@ async function topData(){await hskData();if(!TOP){TOP=await (await fetch('top.js
 const knowsW=w=>isKnown(w)||(S.vocab[w]&&S.vocab[w].box>=2);
 async function renderTop(){const T=await topData().catch(()=>null);if(!T)return;
   const cov=T.w.reduce((a,[w,f])=>a+(knowsW(w)?f:0),0),pc=Math.round(cov*100);
-  $('covN').textContent=pc+' %';$('covP').textContent=tx('des mots d\'une conversation courante, tu les connais','of the words in everyday conversation, you know them');
+  $('covN').textContent=pc+' %';$('covP').textContent=T('des mots d\'une conversation courante, tu les connais');
   $('covBar').style.width=Math.min(100,cov/.7*100)+'%';
   $('topWN').textContent=T.w.filter(([w])=>S.vocab[w]||isKnown(w)).length+' / '+T.w.length;
   $('topSN').textContent=T.s.filter(id=>S.phr[id]).length+' / '+T.s.length;
   const ch=T.h.reduce((a,x)=>a+(knowsH(x[0])?x[1]:0),0),tot=T.h.reduce((a,x)=>a+x[1],0);
-  $('covH').textContent=Math.round(ch*100)+' %';$('covHP').textContent=tx('des caractères d\'un dialogue, tu les reconnais','of the characters in a conversation, you recognise them');
-  $('covHBar').style.width=Math.min(100,ch/tot*100)+'%';const D=S.d600||{};$('topHN').textContent=tx(`record ${D.best||0}`,`best ${D.best||0}`)}
+  $('covH').textContent=Math.round(ch*100)+' %';$('covHP').textContent=T('des caractères d\'un dialogue, tu les reconnais');
+  $('covHBar').style.width=Math.min(100,ch/tot*100)+'%';const D=S.d600||{};$('topHN').textContent=T('record {b}',{b:D.best||0})}
 const knowsH=c=>(S.hz[c]&&S.hz[c].box>=2)||knowsW(c);
 function gradeH(c,ok){const nw=!S.hz[c],L=S.hz[c]||(S.hz[c]={box:0,due:dkey()});L.box=ok?(nw?2:Math.min(L.box+1,INT.length-1)):1;L.due=addDays(dkey(),INT[L.box])}
 async function startTop(kind){const T=await topData(),t=dkey();let items;
@@ -1048,23 +1050,23 @@ async function startTop(kind){const T=await topData(),t=dkey();let items;
   if(!items.length)return;mode='top';Q=items;begin()}
 $('topW').onclick=()=>startTop('w');$('topH').onclick=()=>start600();$('d600Btn').onclick=()=>{haptic();start600()};$('topS').onclick=()=>startTop('s');
 MSTEP.card=(q,B)=>{let shown=false;const isW=q.k==='w',isH=q.k==='h',x=q.x,s=q.s;
-  if(isH){const draw=()=>{B.innerHTML=kind(IC.pen,tx('Caractère de base','Core character'))+`<div class="glass stage tricard"><div class="hero-han" style="font-size:96px;margin:4px 0 0">${colorHz(x.c)}</div><div class="py">${colorPy(pyOf(x.c))}</div>
-      ${shown?`<div class="mean">${esc((S.lang==='en'?x.en:x.fr)||x.fr||x.en)}</div>${x.ex.length?`<p class="meta" style="margin:10px 0 6px">${tx('On le retrouve dans','You find it in')}</p><div style="display:grid;gap:6px">${x.ex.map(w=>`<ion-button color="light" data-w="${esc(w)}" style="justify-content:flex-start;min-height:44px;text-align:left"><b style="font-family:'Noto Serif SC',serif;font-size:20px">${colorHz(w)}</b><span style="color:var(--mute);font-size:14px">${esc(WL[w]?meanW(WL[w]).split(/[,;]/)[0]:'')}</span></ion-button>`).join('')}</div>`:''}`:`<p class="meta">${tx('Tu sais ce que ce caractère veut dire ?','Do you know what this character means?')}</p>`}
-      <div class="tools"><ion-button color="light" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</ion-button></div></div>`;$('wSay').onclick=()=>sayW(x.c);B.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>sayW(b.dataset.w))};
+  if(isH){const draw=()=>{B.innerHTML=kind(IC.pen,T('Caractère de base'))+`<div class="glass stage tricard"><div class="hero-han" style="font-size:96px;margin:4px 0 0">${colorHz(x.c)}</div><div class="py">${colorPy(pyOf(x.c))}</div>
+      ${shown?`<div class="mean">${esc((S.lang==='en'?x.en:x.fr)||x.fr||x.en)}</div>${x.ex.length?`<p class="meta" style="margin:10px 0 6px">${T('On le retrouve dans')}</p><div style="display:grid;gap:6px">${x.ex.map(w=>`<ion-button color="light" data-w="${esc(w)}" style="justify-content:flex-start;min-height:44px;text-align:left"><b style="font-family:'Noto Serif SC',serif;font-size:20px">${colorHz(w)}</b><span style="color:var(--mute);font-size:14px">${esc(WL[w]?meanW(WL[w]).split(/[,;]/)[0]:'')}</span></ion-button>`).join('')}</div>`:''}`:`<p class="meta">${T('Tu sais ce que ce caractère veut dire ?')}</p>`}
+      <div class="tools"><ion-button color="light" id="wSay">${IC.vol} ${T('Écouter')}</ion-button></div></div>`;$('wSay').onclick=()=>sayW(x.c);B.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>sayW(b.dataset.w))};
     const grade=ok=>{gradeH(x.c,ok);save();if(ok){if(!q.retry)firstOk++;sfx.ok();haptic('ok')}else{haptic();if(!q.retry)Q.splice(Math.min(qi+4,Q.length),0,Object.assign({},q,{retry:true}))}qi++;step()};
     draw();setTimeout(()=>sayW(x.c),250);
-    foot(`<ion-button expand="block" id="cShow">${IC.eye} ${tx('Voir le sens','Show the meaning')}</ion-button>`);
-    $('cShow').onclick=()=>{shown=true;draw();foot(`<div class="pair"><ion-button expand="block" color="light" id="cNo">${tx('À revoir','Again')}</ion-button><ion-button expand="block" id="cYes">${tx('Je sais','I know it')}</ion-button></div>`);$('cNo').onclick=()=>grade(false);$('cYes').onclick=()=>grade(true)};return}
+    foot(`<ion-button expand="block" id="cShow">${IC.eye} ${T('Voir le sens')}</ion-button>`);
+    $('cShow').onclick=()=>{shown=true;draw();foot(`<div class="pair"><ion-button expand="block" color="light" id="cNo">${T('À revoir')}</ion-button><ion-button expand="block" id="cYes">${T('Je sais')}</ion-button></div>`);$('cNo').onclick=()=>grade(false);$('cYes').onclick=()=>grade(true)};return}
   const ex=isW?(TIDX[x.w]||[]).map(i=>SE[i]).filter(e=>e.fr&&e.zh.length<=14)[0]:null;
-  const draw=()=>{if(isW){B.innerHTML=kind(IC.sparkles,tx('Mot très utilisé','Very common word'))+`<div class="glass stage tricard">${picSlot(x.w,84)}<div class="hero-han" style="font-size:${x.w.length>2?54:76}px;margin:6px 0 0">${colorHz(x.w)}</div><div class="py">${colorPy(pyOf(x.w))}</div>
-      ${shown?`<div class="mean">${esc(meanW(x))}</div>${ex?`<p class="meta" style="margin-top:8px;font-size:17px">${colorHz(ex.zh)}</p>${fdBox(ex)}<p class="meta" style="margin-top:6px">${esc(S.lang==='en'?ex.en:ex.fr)}</p>`:''}`:`<p class="meta">${tx('Tu sais ce que ça veut dire ?','Do you know what it means?')}</p>`}
-      <div class="tools"><ion-button color="light" id="wSay">${IC.vol} ${tx('Écouter','Listen')}</ion-button></div></div>`;$('wSay').onclick=()=>sayW(x.w)}
-    else{B.innerHTML=kind(IC.message,tx('Phrase utile','Useful sentence'))+`<h2 class="prompt">${shown?tx('Tu l\'avais comprise ?','Did you understand it?'):tx('Écoute, puis répète à voix haute.','Listen, then repeat it out loud.')}</h2>`+ctxBox(s,null);bindCtx(s);if(shown)$('trans').classList.remove('hidden')}};
+  const draw=()=>{if(isW){B.innerHTML=kind(IC.sparkles,T('Mot très utilisé'))+`<div class="glass stage tricard">${picSlot(x.w,84)}<div class="hero-han" style="font-size:${x.w.length>2?54:76}px;margin:6px 0 0">${colorHz(x.w)}</div><div class="py">${colorPy(pyOf(x.w))}</div>
+      ${shown?`<div class="mean">${esc(meanW(x))}</div>${ex?`<p class="meta" style="margin-top:8px;font-size:17px">${colorHz(ex.zh)}</p>${fdBox(ex)}<p class="meta" style="margin-top:6px">${esc(S.lang==='en'?ex.en:ex.fr)}</p>`:''}`:`<p class="meta">${T('Tu sais ce que ça veut dire ?')}</p>`}
+      <div class="tools"><ion-button color="light" id="wSay">${IC.vol} ${T('Écouter')}</ion-button></div></div>`;$('wSay').onclick=()=>sayW(x.w)}
+    else{B.innerHTML=kind(IC.message,T('Phrase utile'))+`<h2 class="prompt">${shown?T('Tu l\'avais comprise ?'):T('Écoute, puis répète à voix haute.')}</h2>`+ctxBox(s,null);bindCtx(s);if(shown)$('trans').classList.remove('hidden')}};
   const grade=ok=>{const nw=isW?!S.vocab[x.w]:!S.phr[s.id];if(isW)gradeW(x.w,ok);else gradeP(s.id,ok);if(ok&&nw&&!q.retry){const L=isW?S.vocab[x.w]:S.phr[s.id];L.box=2;L.due=addDays(dkey(),INT[2])}save();
     if(ok){if(!q.retry)firstOk++;sfx.ok();haptic('ok')}else{haptic();if(!q.retry)Q.splice(Math.min(qi+4,Q.length),0,Object.assign({},q,{retry:true}))}qi++;step()};
   draw();setTimeout(()=>isW?sayW(x.w):sayS(s),250);
-  foot(`<ion-button expand="block" id="cShow">${IC.eye} ${tx('Voir le sens','Show the meaning')}</ion-button>`);
-  $('cShow').onclick=()=>{shown=true;draw();foot(`<div class="pair"><ion-button expand="block" color="light" id="cNo">${tx('À revoir','Again')}</ion-button><ion-button expand="block" id="cYes">${tx('Je sais','I know it')}</ion-button></div>`);
+  foot(`<ion-button expand="block" id="cShow">${IC.eye} ${T('Voir le sens')}</ion-button>`);
+  $('cShow').onclick=()=>{shown=true;draw();foot(`<div class="pair"><ion-button expand="block" color="light" id="cNo">${T('À revoir')}</ion-button><ion-button expand="block" id="cYes">${T('Je sais')}</ion-button></div>`);
     $('cNo').onclick=()=>grade(false);$('cYes').onclick=()=>grade(true)}};
 
 /* données des nouvelles parties */
@@ -1082,7 +1084,7 @@ async function startEss(i){await extraData();if(i>=essLessons())i=essLessons()-1
   if(canSpeak())shuffle(ps).slice(0,2).forEach(s=>Q.push({t:'shadow',x:{c:'h'+s.id},s}));begin()}
 async function startGift(deck){await extraData();const L=GIFT[deck],en=S.lang==='en';
   let items=L.map((g,n)=>({k:'g:'+g.w,w:g.w,py:g.py,file:g.file,kind:'g',mean:en?g.en:g.fr,
-    extra:deck==='emprunts'?`${tx('Vient','From')} ${tx({en:'de l\'anglais',fr:'du français',de:'de l\'allemand',es:'de l\'espagnol',it:'de l\'italien',ru:'du russe',ja:'du japonais',sa:'du sanskrit','en/fr':'de l\'anglais et du français'}[g.o]||g.o,{en:'English',fr:'French',de:'German',es:'Spanish',it:'Italian',ru:'Russian',ja:'Japanese',sa:'Sanskrit','en/fr':'English and French'}[g.o]||g.o)} : <b>${esc(g.m)}</b>`:`${tx('Mot à mot','Literally')} : <b>${esc(en?g.litEn:g.lit)}</b>`}));
+    extra:deck==='emprunts'?`${T('Vient')} ${tx({en:'de l\'anglais',fr:'du français',de:'de l\'allemand',es:'de l\'espagnol',it:'de l\'italien',ru:'du russe',ja:'du japonais',sa:'du sanskrit','en/fr':'de l\'anglais et du français'}[g.o]||g.o,{en:'English',fr:'French',de:'German',es:'Spanish',it:'Italian',ru:'Russian',ja:'Japanese',sa:'Sanskrit','en/fr':'English and French'}[g.o]||g.o)} : <b>${esc(g.m)}</b>`:`${T('Mot à mot')} : <b>${esc(en?g.litEn:g.lit)}</b>`}));
   const fresh=items.filter(x=>!S.gift[x.w]);mode='tri';Q=shuffle(fresh.length?fresh:items).slice(0,15).map(x=>({t:'tri',x}));begin()}
 async function startTri(lv){await hskData();const ws=HL[lv].filter(w=>!S.vocab[w.w]).slice(0,20);if(!ws.length)return;
   mode='tri';Q=ws.map(w=>({t:'tri',x:{k:'w:'+w.w,w:w.w,py:pyOf(w.w),kind:'w',mean:meanW(w)}}));begin()}
@@ -1091,23 +1093,23 @@ async function startTodo(){await hskData();const ks=Object.keys(S.todo);if(!ks.l
   mode='tri';Q=shuffle(ks).slice(0,20).map(k=>{const w=k.slice(2),g=all.find(x=>x.w===w),W=WL[w];return{t:'tri',x:{k,w,py:g?g.py:pyOf(w),file:g&&g.file,kind:k[0]==='g'?'g':'w',mean:g?(S.lang==='en'?g.en:g.fr):W?meanW(W):''}}});begin()}
 
 async function renderV3(){await extraData();
-  const sd=S.sonsDone||0;$('sonsP').textContent=sd?tx(`${pl(sd,'séance')} de sons faite${sd>1?'s':''}. Une comptine par jour !`,`${sd} sound session${sd>1?'s':''} done. One chant a day!`):tx('Commence ici : les sons et les tons du chinois, en comptines.','Start here: the sounds and tones of Chinese, as chants.');
-  const n=essLessons(),d=Math.min(S.ess||0,n);$('essP').textContent=d>=n?tx('Toutes les phrases sont apprises. Elles reviennent dans les révisions.','All phrases learned. They come back in your reviews.'):tx(`Leçon ${d+1} sur ${n} · ${ESS.length} phrases qui reviennent tout le temps`,`Lesson ${d+1} of ${n} · ${ESS.length} phrases you'll use all the time`);
+  const sd=S.sonsDone||0;$('sonsP').textContent=sd?T('{p} de sons faite{s}. Une comptine par jour !',{p:pl(sd,'séance'),s:sd>1?'s':'',n:sd}):T('Commence ici : les sons et les tons du chinois, en comptines.');
+  const n=essLessons(),d=Math.min(S.ess||0,n);$('essP').textContent=d>=n?T('Toutes les phrases sont apprises. Elles reviennent dans les révisions.'):T('Leçon {d} sur {n} · {k} phrases qui reviennent tout le temps',{d:d+1,n:n,k:ESS.length});
   $('essBar').style.width=(d/n*100)+'%';
   const ge=GIFT.emprunts.filter(g=>S.gift[g.w]).length,gi=GIFT.images.filter(g=>S.gift[g.w]).length;
   $('giftE').textContent=`${ge}/${GIFT.emprunts.length}`;$('giftI').textContent=`${gi}/${GIFT.images.length}`;
   const nx=$('nextBtn');const ws=(S.sonsDone||0)<1?'sons':d<n?'ess':'hsk';nx.dataset.go=ws;
-  if(ws==='sons'){$('nextHan').textContent='ā';$('nextHan').style.fontSize='34px';$('nextT').textContent=tx('Les sons et les tons','Sounds and tones');$('nextS').textContent=tx('La comptine des quatre tons','The four tones chant')}
-  if(ws==='ess'){const p=ESS[d*EPL];$('nextHan').textContent=hzOnly(p.zh).slice(0,2);$('nextHan').style.fontSize='26px';$('nextT').textContent=tx(`Phrases essentielles · Leçon ${d+1}`,`Essential phrases · Lesson ${d+1}`);$('nextS').textContent=ESS.slice(d*EPL,d*EPL+EPL).map(s=>hzOnly(s.zh)).join(' · ')}}
+  if(ws==='sons'){$('nextHan').textContent='ā';$('nextHan').style.fontSize='34px';$('nextT').textContent=T('Les sons et les tons');$('nextS').textContent=T('La comptine des quatre tons')}
+  if(ws==='ess'){const p=ESS[d*EPL];$('nextHan').textContent=hzOnly(p.zh).slice(0,2);$('nextHan').style.fontSize='26px';$('nextT').textContent=T('Phrases essentielles · Leçon {d}',{d:d+1});$('nextS').textContent=ESS.slice(d*EPL,d*EPL+EPL).map(s=>hzOnly(s.zh)).join(' · ')}}
 $('sonsGrid').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;if(k==='table')return showTable();startSons(k)};
 $('essBtn').onclick=()=>startEss(Math.min(S.ess||0,essLessons()-1));
 $('giftGrid').onclick=e=>{const b=e.target.closest('[data-g]');if(b)startGift(b.dataset.g)};
 function showTable(){const ini='b p m f d t n l g k h j q x zh ch sh r z c s y w'.split(' '),iniS={b:'bo',p:'po',m:'mo',f:'fo',d:'de',t:'te',n:'ne',l:'le',g:'ge',k:'ke',h:'he',j:'ji',q:'qi',x:'xi',zh:'zhi',ch:'chi',sh:'shi',r:'ri',z:'zi',c:'ci',s:'si',y:'yi',w:'wu'};
   const fin=[['a','a'],['o','o'],['e','e'],['i','yi'],['u','wu'],['ü','yu'],['ai','ai'],['ei','ei'],['ui','wei'],['ao','ao'],['ou','ou'],['iu','you'],['ie','ye'],['üe','yue'],['er','er'],['an','an'],['en','en'],['in','yin'],['un','wen'],['ün','yun'],['ang','ang'],['eng','eng'],['ing','ying'],['ong','hong']];
-  modal(`<h3>${tx('Le pinyin à toucher','Tap the pinyin')}</h3><p>${tx('Touche un son pour l\'entendre, puis ses quatre tons.','Tap a sound to hear it, then its four tones.')}</p>
-    <div class="sec" style="margin-top:4px">${tx('Initiales','Initials')}</div><div class="ptab">${ini.map(i=>`<button class="chipz" data-s="${iniS[i]}">${i}</button>`).join('')}</div>
-    <div class="sec">${tx('Finales','Finals')}</div><div class="ptab">${fin.map(([l,s])=>`<button class="chipz" data-s="${s}">${l}</button>`).join('')}</div>
-    <div class="ptab" id="toneRow" style="margin-top:10px"></div><ion-button expand="block" data-close style="margin-top:12px">${tx('Fermer','Close')}</ion-button>`,
+  modal(`<h3>${T('Le pinyin à toucher')}</h3><p>${T('Touche un son pour l\'entendre, puis ses quatre tons.')}</p>
+    <div class="sec" style="margin-top:4px">${T('Initiales')}</div><div class="ptab">${ini.map(i=>`<button class="chipz" data-s="${iniS[i]}">${i}</button>`).join('')}</div>
+    <div class="sec">${T('Finales')}</div><div class="ptab">${fin.map(([l,s])=>`<button class="chipz" data-s="${s}">${l}</button>`).join('')}</div>
+    <div class="ptab" id="toneRow" style="margin-top:10px"></div><ion-button expand="block" data-close style="margin-top:12px">${T('Fermer')}</ion-button>`,
     ()=>{$('modalBox').onclick=async e=>{const b=e.target.closest('.chipz');if(!b)return;const base=b.dataset.s.replace(/\d$/,'');const n=b.dataset.s.match(/\d$/)?b.dataset.s:(base==='er'?'er2':base==='ri'?'ri4':base+'1');playSyl(n);
       if(!b.dataset.s.match(/\d$/))$('toneRow').innerHTML=[1,2,3,4].map(t=>`<button class="chipz" data-s="${base}${t}"><b class="t${t}">${base}${t}</b></button>`).join('')}})}
 async function renderLists(){const ks=Object.keys(S.todo);$('todoN').textContent=ks.length;$('studN').textContent=Object.keys(S.vocab).length+Object.keys(S.gift).length;
@@ -1317,7 +1319,7 @@ async function renderCharts(){const t=dkey(),C=window.Chart;
     CH.xp&&CH.xp.destroy();
     CH.xp=new C($('cXp'),{type:'bar',data:{labels:days.map(k=>{const d=dparse(k);return d.getDate()+'/'+(d.getMonth()+1)}),
       datasets:[{data:days.map(k=>S.xpDay[k]||0),backgroundColor:days.map(k=>(S.xpDay[k]||0)>=S.goal?T.primary:T.pa(.4)),borderRadius:6,maxBarThickness:22}]},
-      options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' '+tx('points','points')}}},
+      options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' '+T('points')}}},
         scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:7}},y:{beginAtZero:true,ticks:{precision:0}}}}})}
   const dow=(new Date().getDay()+6)%7,start=addDays(t,-dow-17*7);
   $('heat').innerHTML=Array.from({length:18*7},(_,i)=>{const k=addDays(start,i);if(k>t)return '<i style="visibility:hidden"></i>';const x=S.xpDay[k]||0;
@@ -1327,7 +1329,7 @@ async function renderCharts(){const t=dkey(),C=window.Chart;
     return `<div class="lvrow"><b>HSK ${l}</b><div class="bar"><i style="width:${tot?Math.max(n?2:0,n/tot*100):0}%"></i></div><small>${n} / ${tot}</small></div>`}).join('');
   const boxes=[...Object.values(S.vocab),...Object.values(S.learned)].map(v=>v.box);
   const mem=[boxes.filter(b=>b<=2).length,boxes.filter(b=>b===3||b===4).length,boxes.filter(b=>b>=5).length];
-  if(C){CH.mem&&CH.mem.destroy();const L=[tx('Nouveaux','New'),tx('En cours','Learning'),tx('Solides','Strong')];
+  if(C){CH.mem&&CH.mem.destroy();const L=[T('Nouveaux'),T('En cours'),T('Solides')];
     CH.mem=new C($('cMem'),{type:'doughnut',data:{labels:L,datasets:[{data:mem.some(Boolean)?mem:[1],backgroundColor:mem.some(Boolean)?[T.t3,T.t4,T.primary]:[T.faint],borderWidth:0}]},
       options:{maintainAspectRatio:false,animation:false,cutout:'64%',plugins:{tooltip:{enabled:mem.some(Boolean)},legend:{position:'right',labels:{boxWidth:12,generateLabels:ch=>L.map((l,i)=>({text:l+' · '+mem[i],fillStyle:[T.t3,T.t4,T.primary][i],strokeStyle:'transparent',fontColor:T.ink,index:i}))}}}}})}}
 
@@ -1343,22 +1345,22 @@ async function openFil(i){const F=await filData(),c=F[i];if(!c)return;const R=$(
   const card=(k,fr,en,txt)=>`<div class="glass"><b>${IC[k]}${tx(fr,en)}</b><p>${esc(L2(txt))}</p></div>`;
   const wit=c.wit.map((w,j)=>{const t5=hzTones(w.c);
     const strip=SCR.filter(x=>w.g[x[0]]).map(x=>`<figure>${w.g[x[0]]}<figcaption>${tx(x[1],x[2])}</figcaption></figure>`);
-    strip.push(`<figure><span class="mod">${colorHz(w.c,t5)}</span><figcaption>${tx("Aujourd'hui",'Today')}</figcaption></figure>`);
-    return `<div class="glass wit"><div class="wit-h"><button class="hz" data-say="${esc(w.c)}" aria-label="${tx('Écouter','Listen')}">${colorHz(w.c,t5)}</button><div><span class="py2">${colorPy(w.py)}</span><p>${esc(L2(w.n))}</p></div></div><div class="strip">${strip.join('')}</div></div>`}).join('');
-  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${tx('Fermer','Close')}">${IC.x||IC.back}</button><span class="sp">${i+1} / ${F.length}</span><span style="width:44px"></span></div>
+    strip.push(`<figure><span class="mod">${colorHz(w.c,t5)}</span><figcaption>${T("Aujourd'hui")}</figcaption></figure>`);
+    return `<div class="glass wit"><div class="wit-h"><button class="hz" data-say="${esc(w.c)}" aria-label="${T('Écouter')}">${colorHz(w.c,t5)}</button><div><span class="py2">${colorPy(w.py)}</span><p>${esc(L2(w.n))}</p></div></div><div class="strip">${strip.join('')}</div></div>`}).join('');
+  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${T('Fermer')}">${IC.x||IC.back}</button><span class="sp">${i+1} / ${F.length}</span><span style="width:44px"></span></div>
     <div class="rd-era">${esc(L2(c.era))}</div><h2>${esc(L2(c.title))}</h2>
     ${c.cmp?c.cmp.map(x=>`<div class="glass cmp"><b>${esc(L2(x.name))}</b><p>${esc(L2(x.text))}</p></div>`).join('')+`<p class="glass endq">${esc(L2(c.end))}</p>`
       :`<div class="q4">${card('who','Qui écrit ?','Who writes?',c.who)}${card('need','Pour quel besoin ?','For what need?',c.need)}${card('tool','Avec quel outil ?','With what tool?',c.tool)}${card('form','Ce que ça change à la forme','What it does to the shape',c.form)}</div>`}
-    ${wit?`<div class="sec">${tx('Caractères témoins','Witness characters')}</div>${wit}`:''}
-    <div class="sec">${tx('Lis-le en chinois','Read it in Chinese')}</div>${ctxBox(c.s,null)}
-    <div style="display:grid;gap:10px;margin-top:18px">${S.fil[c.id]?'':`<ion-button expand="block" id="rdDone">${IC.check}${tx("J'ai lu ce chapitre · +10 points",'I read this chapter · +10 points')}</ion-button>`}
-      ${i+1<F.length?`<ion-button expand="block" color="light" id="rdNext">${tx('Chapitre suivant','Next chapter')} ${IC.next}</ion-button>`:''}</div>`;
+    ${wit?`<div class="sec">${T('Caractères témoins')}</div>${wit}`:''}
+    <div class="sec">${T('Lis-le en chinois')}</div>${ctxBox(c.s,null)}
+    <div style="display:grid;gap:10px;margin-top:18px">${S.fil[c.id]?'':`<ion-button expand="block" id="rdDone">${IC.check}${T("J'ai lu ce chapitre · +10 points")}</ion-button>`}
+      ${i+1<F.length?`<ion-button expand="block" color="light" id="rdNext">${T('Chapitre suivant')} ${IC.next}</ion-button>`:''}</div>`;
   bindCtx(c.s);
   R.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>sayW(b.dataset.say));
   $('rdClose').onclick=closeFil;
   if($('rdNext'))$('rdNext').onclick=()=>openFil(i+1);
   if($('rdDone'))$('rdDone').onclick=()=>{S.fil[c.id]=1;addXP(10);extendStreak();save();haptic('ok');
-    $('rdDone').outerHTML=`<p style="text-align:center;color:var(--ok);margin:4px 0">${tx('Chapitre lu · +10 points','Chapter read · +10 points')}</p>`;renderFil()}}
+    $('rdDone').outerHTML=`<p style="text-align:center;color:var(--ok);margin:4px 0">${T('Chapitre lu · +10 points')}</p>`;renderFil()}}
 function closeFil(){$('reader').classList.add('hidden');render()}
 
 /* couleurs du thème lues dans le CSS (pour les dessins sur canvas : graphiques, tracé des caractères) */
@@ -1374,13 +1376,13 @@ MSTEP.run=(q,B)=>{const T=TOP,H=T.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=
   /* variantes de ton d'un caractère : wǒ → wō wó wò wo */
   const tones=c=>{const n=pinyinPro.pinyin(c,{toneType:'num'})||'',base=n.replace(/\d$/,''),t=+(n.slice(-1))||0;
     return [1,2,3,4,0].filter(v=>v!==t).map(v=>v?pinyinPro.convert(base+v,{format:'numToSymbol'}):base)};
-  const head=x=>`<div class="run-top"><div><b>${D.cur}</b><small> / ${H.length}</small></div><div class="run-meta">${tx('Palier','Next')} ${PALIERS.find(p=>p>D.cur)||H.length} · ${tx('record','best')} ${D.best}</div></div><div id="toast600" class="toast600${flash?'':' hidden'}">${flash?`${tx('Palier','Milestone')} ${flash}${tx(' atteint',' reached')} ✓`:''}</div>
-      <div class="glass stage" style="padding:12px 18px 10px;position:relative"><span class="rank">${tx('n°','#')} ${D.cur+1}</span><div class="hero-han" style="font-size:80px;margin:0">${colorHz(x[0])}</div><div class="py" id="rPy" style="visibility:hidden;margin-top:0;font-size:20px">${colorPy(pyc(x[0]))}</div></div>`;
-  const stopBtn=()=>{foot(`<ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button>`);$('rStop').onclick=()=>{endRun();closeSession()}};
+  const head=x=>`<div class="run-top"><div><b>${D.cur}</b><small> / ${H.length}</small></div><div class="run-meta">${T('Palier')} ${PALIERS.find(p=>p>D.cur)||H.length} · ${T('record')} ${D.best}</div></div><div id="toast600" class="toast600${flash?'':' hidden'}">${flash?`${T('Palier')} ${flash}${T(' atteint')} ✓`:''}</div>
+      <div class="glass stage" style="padding:12px 18px 10px;position:relative"><span class="rank">${T('n°')} ${D.cur+1}</span><div class="hero-han" style="font-size:80px;margin:0">${colorHz(x[0])}</div><div class="py" id="rPy" style="visibility:hidden;margin-top:0;font-size:20px">${colorPy(pyc(x[0]))}</div></div>`;
+  const stopBtn=()=>{foot(`<ion-button expand="block" color="light" id="rStop">${T('Arrêter')}</ion-button>`);$('rStop').onclick=()=>{endRun();closeSession()}};
   /* étape 1 : le sens parmi 10 */
   const ask=()=>{if(D.cur>=H.length){won();return}const x=H[D.cur],right=sense(x);$('sBar').style.width=(D.cur/H.length*100)+'%';
     const seen=new Set([right]),pool=[];for(const y of shuffle(H.slice())){if(y[0]!==x[0]&&!seen.has(sense(y))){seen.add(sense(y));pool.push(y)}if(pool.length===9)break}const opts=shuffle([x,...pool]);
-    B.innerHTML=head(x)+`<p class="meta" style="margin:10px 4px 6px">1/2 · ${tx('Ça veut dire…','It means…')}</p>
+    B.innerHTML=head(x)+`<p class="meta" style="margin:10px 4px 6px">1/2 · ${T('Ça veut dire…')}</p>
       <div class="opts" style="grid-template-columns:1fr 1fr;gap:8px">${opts.map(o=>`<button class="glass opt" data-c="${esc(o[0])}" style="min-height:52px;font-size:15px;padding:6px 8px;line-height:1.25">${esc(sense(o))}</button>`).join('')}</div>`;
     if(flash){flash=null;setTimeout(()=>{const t=$('toast600');if(t)t.classList.add('hidden')},1600)}
     stopBtn();
@@ -1395,7 +1397,7 @@ MSTEP.run=(q,B)=>{const T=TOP,H=T.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=
     others.filter(y=>pyc(y[0]).replace(/[^a-zü]/gi,'')===py.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zü]/gi,'')).slice(0,2).forEach(y=>add(pyc(y[0]),sense(y)));
     for(const y of others){if(opts.length>=10)break;add(pyc(y[0]),sense(y))}
     const O=shuffle(opts);
-    B.innerHTML=head(x)+`<p class="meta" style="margin:10px 4px 6px">2/2 · ${tx('La bonne paire : prononciation et sens','The right pair: pronunciation and meaning')}</p>
+    B.innerHTML=head(x)+`<p class="meta" style="margin:10px 4px 6px">2/2 · ${T('La bonne paire : prononciation et sens')}</p>
       <div class="opts" style="grid-template-columns:1fr 1fr;gap:8px">${O.map((o,i)=>`<button class="glass opt" data-i="${i}" style="min-height:56px;font-size:14px;padding:6px 8px;line-height:1.25"><b style="display:block;font-size:17px">${colorPy(o[0])}</b>${esc(o[1])}</button>`).join('')}</div>`;
     stopBtn();
     let locked=false;B.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;locked=true;const ok=O[+b.dataset.i][2]===1;
@@ -1404,20 +1406,20 @@ MSTEP.run=(q,B)=>{const T=TOP,H=T.h,D=S.d600,en=S.lang==='en',sense=x=>{const t=
         if(PALIERS.includes(D.cur)){addXP(10);extendStreak();save();toast600(D.cur)}setTimeout(ask,700)}
       else lose(x)}};
   const lose=x=>{sfx.no&&sfx.no();haptic('no');gradeH(x[0],false);const lost=D.cur;endRun();$('rPy').style.visibility='visible';sayW(x[0]);const hb=B.querySelector('.run-top b');if(hb)hb.textContent='0';
-    B.insertAdjacentHTML('beforeend',`<div class="glass" style="padding:16px;margin-top:12px;text-align:center"><b style="font-size:18px">${tx('Retour à 0','Back to 0')}</b><p class="meta" style="margin:4px 0 0">${colorHz(x[0])} ${colorPy(pyc(x[0]))} = ${esc(sense(x))} · ${tx('tu étais à','you were at')} ${lost} · ${tx('record','best')} ${D.best}</p></div>`);
-    foot(`<div class="pair"><ion-button expand="block" color="light" id="rStop">${tx('Arrêter','Stop')}</ion-button><ion-button expand="block" id="rAgain">${tx('Recommencer','Start again')}</ion-button></div>`);
+    B.insertAdjacentHTML('beforeend',`<div class="glass" style="padding:16px;margin-top:12px;text-align:center"><b style="font-size:18px">${T('Retour à 0')}</b><p class="meta" style="margin:4px 0 0">${colorHz(x[0])} ${colorPy(pyc(x[0]))} = ${esc(sense(x))} · ${T('tu étais à')} ${lost} · ${T('record')} ${D.best}</p></div>`);
+    foot(`<div class="pair"><ion-button expand="block" color="light" id="rStop">${T('Arrêter')}</ion-button><ion-button expand="block" id="rAgain">${T('Recommencer')}</ion-button></div>`);
     $('rStop').onclick=()=>closeSession();$('rAgain').onclick=ask};
   let flash=null;const toast600=n=>{flash=n};
   const dayScore=()=>{D.today=D.today||{};const k=dkey();D.today={[k]:Math.max(D.today[k]||0,D.cur)}};
   const endRun=()=>{dayScore();if(D.cur>0)D.runs++;D.cur=0;save()};
-  const won=()=>{B.innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><h2>600 / 600</h2><p>${tx('Tu connais les 600 caractères de base.','You know all 600 core characters.')}</p></div>`;
-    D.cur=0;save();foot(`<ion-button expand="block" id="rGo">${tx('Terminer','Finish')}</ion-button>`);$('rGo').onclick=()=>closeSession()};
+  const won=()=>{B.innerHTML=`<div class="end"><img class="mascot" src="img/bao.png" alt=""><h2>600 / 600</h2><p>${T('Tu connais les 600 caractères de base.')}</p></div>`;
+    D.cur=0;save();foot(`<ion-button expand="block" id="rGo">${T('Terminer')}</ion-button>`);$('rGo').onclick=()=>closeSession()};
   ask()};
 /* ---------- textes gradués : texte N = les N×100 mots les plus utilisés ---------- */
 let TXT=null;
 async function txData(){if(!TXT){try{TXT=await (await fetch('textes.json')).json()}catch(e){TXT=[]}}return TXT}
 async function renderTexts(){const T=await txData();S.txt=S.txt||{};
-  $('txList').innerHTML=T.map((t,i)=>`<button class="filrow${S.txt[t.n]?' done':''}" data-t="${i}"><span class="n">${S.txt[t.n]?IC.check:t.n}</span><span class="t"><span style="font-family:var(--han)">${esc(t.zh)}</span> · ${esc(S.lang==='en'?t.en:t.fr)}<small>${tx('Mots','Words')} 1–${t.n*100}</small></span>${IC.next}</button>`).join('');
+  $('txList').innerHTML=T.map((t,i)=>`<button class="filrow${S.txt[t.n]?' done':''}" data-t="${i}"><span class="n">${S.txt[t.n]?IC.check:t.n}</span><span class="t"><span style="font-family:var(--han)">${esc(t.zh)}</span> · ${esc(S.lang==='en'?t.en:t.fr)}<small>${T('Mots')} 1–${t.n*100}</small></span>${IC.next}</button>`).join('');
   $('txList').onclick=e=>{const b=e.target.closest('[data-t]');if(b){haptic();openText(+b.dataset.t)}}}
 let segEnd=null;PLAYER.addEventListener('timeupdate',()=>{if(segEnd!=null&&PLAYER.currentTime>=segEnd){PLAYER.pause();segEnd=null;PLAYER.dispatchEvent(new Event('segend'))}});
 async function playSeg(file,a){if(!PLAYER.src.endsWith(file)){PLAYER.src=file;await new Promise(ok=>{PLAYER.addEventListener('loadedmetadata',ok,{once:true});setTimeout(ok,3000)})}
@@ -1426,17 +1428,17 @@ const segDone=()=>new Promise(ok=>{const f=()=>{PLAYER.removeEventListener('sege
 const txLine=(s,k)=>`<button class="ln" data-k="${k}"><div class="pyl">${colorPy(s.py)}</div><div class="zh">${s.tk.map(t=>t[1]?colorTok(t):esc(t[0])).join('')}</div><div class="fdl">${fdHTML(s)}</div>${S.lang==='en'&&!s.en?'':`<div class="frl">${esc(S.lang==='en'?s.en:s.fr)}</div>`}</button>`;
 let txSong=false;
 async function openText(i){const T=await txData(),t=T[i];if(!t)return;await hskData();const R=$('readerIn');$('reader').classList.remove('hidden');$('reader').scrollTop=0;
-  const M=[tx('Tout','All'),tx('Sans pinyin','No pinyin'),tx('Sans chinois','No Chinese'),tx('Français seul','French only')];
-  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${tx('Fermer','Close')}">${IC.x}</button><span class="sp">${t.n} / ${T.length}</span><span style="width:44px"></span></div>
-    <div class="rd-era">${tx('Mots','Words')} 1–${t.n*100}</div><h2><span style="font-family:var(--han)">${esc(t.zh)}</span> · ${esc(S.lang==='en'?t.en:t.fr)}</h2>
+  const M=[T('Tout'),T('Sans pinyin'),T('Sans chinois'),T('Français seul')];
+  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${T('Fermer')}">${IC.x}</button><span class="sp">${t.n} / ${T.length}</span><span style="width:44px"></span></div>
+    <div class="rd-era">${T('Mots')} 1–${t.n*100}</div><h2><span style="font-family:var(--han)">${esc(t.zh)}</span> · ${esc(S.lang==='en'?t.en:t.fr)}</h2>
     <div class="seg" id="smask" style="margin:12px 0">${M.map((m,j)=>`<button data-m="${j}" class="${(S.smask||0)===j?'on':''}">${m}</button>`).join('')}</div>
-    <div class="pair"><ion-button expand="block" id="song">${IC.music} ${tx('Écouter tout','Play all')}</ion-button><ion-button expand="block" color="light" id="txRead">${IC.mic} ${tx('Lire au micro','Read into the mic')}</ion-button></div>
+    <div class="pair"><ion-button expand="block" id="song">${IC.music} ${T('Écouter tout')}</ion-button><ion-button expand="block" color="light" id="txRead">${IC.mic} ${T('Lire au micro')}</ion-button></div>
     <div id="lines" class="m${S.smask||0}"><div class="glass ex">${t.lines.map((s,j)=>txLine(s,j)).join('')}</div></div>
-    ${i+1<T.length?`<div style="margin-top:14px"><ion-button expand="block" color="light" id="rdNext">${tx('Texte suivant','Next text')} ${IC.next}</ion-button></div>`:''}`;
-  const stop=()=>{txSong=false;PLAYER.pause();segEnd=null;const b=$('song');if(b)b.innerHTML=IC.music+' '+tx('Écouter tout','Play all')};
+    ${i+1<T.length?`<div style="margin-top:14px"><ion-button expand="block" color="light" id="rdNext">${T('Texte suivant')} ${IC.next}</ion-button></div>`:''}`;
+  const stop=()=>{txSong=false;PLAYER.pause();segEnd=null;const b=$('song');if(b)b.innerHTML=IC.music+' '+T('Écouter tout')};
   $('lines').onclick=e=>{const b=e.target.closest('.ln');if(!b)return;stop();mark(b.dataset.k);playSeg(t.file,t.lines[+b.dataset.k].a)};
   $('smask').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.smask=+b.dataset.m;save();$('lines').className='m'+S.smask;$('smask').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-  $('song').onclick=async()=>{if(txSong)return stop();txSong=true;$('song').innerHTML=IC.square+' '+tx('Arrêter','Stop');
+  $('song').onclick=async()=>{if(txSong)return stop();txSong=true;$('song').innerHTML=IC.square+' '+T('Arrêter');
     for(let j=0;j<t.lines.length&&txSong;j++){const l=t.lines[j];mark(String(j));if(!(await playSeg(t.file,l.a)))break;await segDone();if(!txSong)break;await wait(Math.max(1200,(l.a[1]-l.a[0])*1000*.9))}stop()};
   $('txRead').onclick=()=>{stop();closeFil();startRead(t.n)};
   if($('rdNext'))$('rdNext').onclick=()=>{stop();openText(i+1)};
@@ -1445,16 +1447,16 @@ async function openText(i){const T=await txData(),t=T[i];if(!t)return;await hskD
 let VRAI=null;
 async function openVrai(tab){if(!VRAI){try{VRAI=await (await fetch('vrai.json')).json()}catch(e){return}}tab=tab||'i';if(tab==='v'&&!S.vulg)tab='i';
   const R=$('readerIn'),en=S.lang==='en',L=o=>o?(en?o.en:o.fr):'';$('reader').classList.remove('hidden');$('reader').scrollTop=0;
-  const LV=[tx('Neutre','Neutral'),tx('Familier','Casual'),tx('Grossier','Rude'),tx('Très grossier','Very rude')];
+  const LV=[T('Neutre'),T('Familier'),T('Grossier'),T('Très grossier')];
   const items=VRAI.items.filter(x=>x.cat===tab);
-  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${tx('Fermer','Close')}">${IC.x}</button><span class="sp">${tx('La vraie langue','Real spoken Chinese')}</span><span style="width:44px"></span></div>
-    <h2>${tab==='i'?tx('Interjections','Interjections'):tx('Gros mots','Swear words')}</h2>
-    <div class="seg" id="vTab" style="margin:0 0 12px"><button data-t="i" class="${tab==='i'?'on':''}">${tx('Interjections','Interjections')}</button><button data-t="v" class="${tab==='v'?'on':''}">${tx('Gros mots (18+)','Swear words (18+)')}</button></div>
+  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${T('Fermer')}">${IC.x}</button><span class="sp">${T('La vraie langue')}</span><span style="width:44px"></span></div>
+    <h2>${tab==='i'?T('Interjections'):T('Gros mots')}</h2>
+    <div class="seg" id="vTab" style="margin:0 0 12px"><button data-t="i" class="${tab==='i'?'on':''}">${T('Interjections')}</button><button data-t="v" class="${tab==='v'?'on':''}">${T('Gros mots (18+)')}</button></div>
     ${tab==='v'&&!S.vulg?'':`<p class="note" style="margin:0 4px 6px">${esc(L(VRAI.intro[tab]))}</p>`}
     ${items.map((x,j)=>`<div class="glass ex vr"><button class="ln" data-j="${VRAI.items.indexOf(x)}"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="zh" style="font-size:30px">${colorHz(x.zh)}</span><span class="pyl" style="margin:0">${colorPy(x.py)}</span>${x.cat==='v'?`<span class="lvl l${x.lvl}">${LV[x.lvl]}</span>`:''}</div>
       <div style="font-weight:600;margin-top:4px">${esc(en?x.en:x.fr)}</div>${en?'':`<div class="fdl">Mot à mot : ${esc(x.lit)}</div>`}<p style="margin:8px 0 0;color:var(--mute);font-size:15px;line-height:1.45">${esc(L(x.why))}</p></button></div>`).join('')}`;
   R.querySelectorAll('.ln[data-j]').forEach(b=>b.onclick=()=>{const x=VRAI.items[+b.dataset.j];if(x.a)playSeg(VRAI.file,x.a);else tts(x.zh)});
-  $('vTab').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;if(b.dataset.t==='v'&&!S.vulg){modal(`<h3>${tx('Mots vulgaires','Swear words')}</h3><p>${tx('Ces mots sont réservés aux adultes. Tu peux les activer dans Réglages.','These words are for adults only. You can turn them on in Settings.')}</p><ion-button expand="block" data-close>OK</ion-button>`);return}openVrai(b.dataset.t)};
+  $('vTab').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;if(b.dataset.t==='v'&&!S.vulg){modal(`<h3>${T('Mots vulgaires')}</h3><p>${T('Ces mots sont réservés aux adultes. Tu peux les activer dans Réglages.')}</p><ion-button expand="block" data-close>OK</ion-button>`);return}openVrai(b.dataset.t)};
   $('rdClose').onclick=()=>{PLAYER.pause();closeFil()}}
 $('vraiBtn').onclick=()=>{haptic();openVrai('i')};
 /* ---------- aujourd'hui : ce qu'il faut faire, dans l'ordre ---------- */
@@ -1463,12 +1465,12 @@ async function renderToday(){const T=await txData();if(!T.length)return;S.readLo
   const t=dkey(),log=S.readLog[t],n=log?log.n:(S.readNext||1),tx0=T[n-1]||T[0],D=S.d600||{},played=D.today&&D.today[t]!=null,story=(S.story||[]).includes(t);
   const dueN=due().length+dueW().length+dueP().length;
   let k=0;const row=(id,ok,must,title,sub)=>(k++,`<button class="filrow${ok?' done':''}${must&&!ok?' must':''}" id="${id}"><span class="n">${ok?IC.check:k}</span><span class="t">${title}<small>${sub}</small></span>${IC.next}</button>`);
-  $('todayList').innerHTML=row('tdRead',!!log,true,tx('Lire un texte à voix haute','Read a text out loud'),`${tx('Texte','Text')} ${tx0.n} · <span style="font-family:var(--han)">${esc(tx0.zh)}</span> · ${log?tx('lu sans faute','read with no mistake'):tx('obligatoire pour la série','required for your streak')}`)
-    +row('td600',played,false,tx('Défi des 600 caractères','600-character challenge'),played?tx(`Aujourd'hui ${D.today[t]} · record ${D.best||0}`,`Today ${D.today[t]} · best ${D.best||0}`):tx(`Record ${D.best||0}`,`Best ${D.best||0}`))
-    +row('tdStory',story,false,tx('Réciter mon histoire','Recite my story'),tx('Ta conversation, en entier','Your whole conversation'))
-    +row('tdRev',!dueN,false,tx('Révisions','Reviews'),dueN?tx(`${dueN} à revoir`,`${dueN} due`):tx('Rien à revoir','Nothing due'));
-  $('tbStreak').textContent=tx(`Série : ${S.streak.n} j`,`Streak: ${S.streak.n} d`);
-  $('tbNote').textContent=log?tx('Série gardée aujourd\'hui. Le reste est en bonus.','Streak kept today. The rest is a bonus.'):tx('Ta série n\'avance que si tu lis le texte du jour en entier, au micro, sans faute.','Your streak only grows if you read the whole text of the day into the mic, with no mistake.');
+  $('todayList').innerHTML=row('tdRead',!!log,true,T('Lire un texte à voix haute'),`${T('Texte')} ${tx0.n} · <span style="font-family:var(--han)">${esc(tx0.zh)}</span> · ${log?T('lu sans faute'):T('obligatoire pour la série')}`)
+    +row('td600',played,false,T('Défi des 600 caractères'),played?T("Aujourd'hui {n} · record {b}",{n:D.today[t],b:D.best||0}):T('Record {b}',{b:D.best||0}))
+    +row('tdStory',story,false,T('Réciter mon histoire'),T('Ta conversation, en entier'))
+    +row('tdRev',!dueN,false,T('Révisions'),dueN?T('{n} à revoir',{n:dueN}):T('Rien à revoir'));
+  $('tbStreak').textContent=T('Série : {n} j',{n:S.streak.n});
+  $('tbNote').textContent=log?T('Série gardée aujourd\'hui. Le reste est en bonus.'):T('Ta série n\'avance que si tu lis le texte du jour en entier, au micro, sans faute.');
   $('tdRead').onclick=()=>{haptic();startRead(tx0.n)};$('td600').onclick=()=>{haptic();start600()};$('tdStory').onclick=()=>{haptic();openStory()};
   $('tdRev').onclick=()=>{haptic();if(dueN)startReview();else go('review')}}
 const toneSyl=t=>pinyinPro.pinyin(t.replace(/[^㐀-鿿]/g,''),{type:'array',toneType:'num'}).map(x=>/\d$/.test(x)?x:x+'5');
@@ -1478,29 +1480,29 @@ async function startRead(n){const T=await txData(),t=T[n-1];if(!t)return;await h
   mode='read';curRead={n,parts};Q=parts.map((z,i)=>({t:'say',x:{c:'r'+i},z,i}));begin()}
 let curRead=null;
 MSTEP.say=(q,B)=>{const target=toneSyl(q.z),py=pinyinPro.pinyin(q.z.replace(/[^㐀-鿿，、]/g,''));
-  const draw=(res)=>{B.innerHTML=kind(IC.mic,tx(`Lecture à voix haute · ${q.i+1} / ${curRead.parts.length}`,`Reading aloud · ${q.i+1} / ${curRead.parts.length}`))+`<div class="glass saybox"><div class="py" style="font-size:16px;margin:0 0 6px">${colorPy(py)}</div><div class="zh">${colorHz(q.z)}</div>${res||''}</div>
-    <button class="mic" id="rMic" aria-label="${tx('Parler','Speak')}">${IC.mic}</button><p class="mic-l" id="rMsg">${canSpeak()?tx('Touche le micro et lis la phrase.','Tap the mic and read the sentence.'):tx('La reconnaissance vocale n\'est pas disponible ici. Ouvre l\'app sur ton téléphone ou dans Chrome.','Speech recognition is not available here. Open the app on your phone or in Chrome.')}</p>`;
+  const draw=(res)=>{B.innerHTML=kind(IC.mic,T('Lecture à voix haute · {i} / {n}',{i:q.i+1,n:curRead.parts.length}))+`<div class="glass saybox"><div class="py" style="font-size:16px;margin:0 0 6px">${colorPy(py)}</div><div class="zh">${colorHz(q.z)}</div>${res||''}</div>
+    <button class="mic" id="rMic" aria-label="${T('Parler')}">${IC.mic}</button><p class="mic-l" id="rMsg">${canSpeak()?T('Touche le micro et lis la phrase.'):T('La reconnaissance vocale n\'est pas disponible ici. Ouvre l\'app sur ton téléphone ou dans Chrome.')}</p>`;
     $('rMic').onclick=go1};
-  const go1=async()=>{if(!canSpeak())return;const m=$('rMic');m.classList.add('on');$('rMsg').textContent=tx('Je t\'écoute…','Listening…');let matches=[];
+  const go1=async()=>{if(!canSpeak())return;const m=$('rMic');m.classList.add('on');$('rMsg').textContent=T('Je t\'écoute…');let matches=[];
     try{matches=await listen(Math.max(5000,q.z.length*450))}catch(e){matches=[]}m.classList.remove('on');
     let best=null;for(const h of matches){const hs=toneSyl(h),ok=hs.length===target.length&&hs.every((x,i)=>x===target[i]);const sc=hs.filter((x,i)=>x===target[i]).length;if(!best||ok||sc>best.sc)best={hs,ok,sc,h};if(ok)break}
-    if(best&&best.ok){sfx.ok();haptic('ok');firstOk++;qi++;setTimeout(step,500);draw(`<p style="color:var(--ok);font-weight:600;margin:10px 0 0">${tx('Parfait','Perfect')}</p>`);return}
+    if(best&&best.ok){sfx.ok();haptic('ok');firstOk++;qi++;setTimeout(step,500);draw(`<p style="color:var(--ok);font-weight:600;margin:10px 0 0">${T('Parfait')}</p>`);return}
     sfx.no&&sfx.no();haptic('no');
-    const hs=best?best.hs:[];draw(`<div class="sylr">${target.map((x,i)=>`<span class="${hs[i]===x?'y':'n'}">${pinyinPro.convert(x.replace(/5$/,'0'),{format:'numToSymbol'})}</span>`).join('')}</div><p class="meta" style="margin:8px 0 0">${best?tx('Entendu','Heard')+' : '+esc(best.h):tx('Je n\'ai rien entendu.','I heard nothing.')} · ${tx('Recommence la phrase.','Try the sentence again.')}</p>`)};
-  draw();foot(`<ion-button expand="block" color="light" id="rListen">${IC.vol} ${tx('Écouter le modèle','Hear the model')}</ion-button>`);$('rListen').onclick=()=>tts(q.z,.8)};
+    const hs=best?best.hs:[];draw(`<div class="sylr">${target.map((x,i)=>`<span class="${hs[i]===x?'y':'n'}">${pinyinPro.convert(x.replace(/5$/,'0'),{format:'numToSymbol'})}</span>`).join('')}</div><p class="meta" style="margin:8px 0 0">${best?T('Entendu')+' : '+esc(best.h):T('Je n\'ai rien entendu.')} · ${T('Recommence la phrase.')}</p>`)};
+  draw();foot(`<ion-button expand="block" color="light" id="rListen">${IC.vol} ${T('Écouter le modèle')}</ion-button>`);$('rListen').onclick=()=>tts(q.z,.8)};
 /* ---------- mon histoire : la conversation à réciter chaque jour ---------- */
 function renderStoryCard(){const n=(S.story||[]).length,today=(S.story||[]).includes(dkey());
-  $('storyP').textContent=today?tx(`Récitée aujourd'hui · ${n} jour${n>1?'s':''} en tout`,`Recited today · ${n} day${n>1?'s':''} in total`):n?tx(`Récitée ${n} jour${n>1?'s':''} · à réciter aujourd'hui`,`Recited ${n} day${n>1?'s':''} · recite it today`):tx('10 échanges, en chanson ou en conversation','10 exchanges, as a song or a conversation')}
+  $('storyP').textContent=today?T("Récitée aujourd'hui · {n} jour{s} en tout",{n:n,s:n>1?'s':''}):n?T("Récitée {n} jour{s} · à réciter aujourd'hui",{n:n,s:n>1?'s':''}):T('10 échanges, en chanson ou en conversation')}
 $('storyBtn').onclick=()=>{haptic();openStory()};
 const lineHTML=(s,me,k)=>`<button class="ln${me?' me':''}" data-k="${k}">${S.lang==='en'?'':''}<div class="pyl">${colorPy(s.py)}</div><div class="zh">${s.tk.map(t=>t[1]?colorTok(t):esc(t[0])).join('')}</div><div class="fdl">${esc(S.lang==='en'?s.tk.filter(t=>t[1]).map(t=>glossTok(t)).join(' '):s.fd)}</div><div class="frl">${esc(S.lang==='en'?s.en:s.fr)}</div></button>`;
 let songOn=false;
 async function openStory(){await extraData();const R=$('readerIn');$('reader').classList.remove('hidden');$('reader').scrollTop=0;
-  const M=[tx('Tout','All'),tx('Sans pinyin','No pinyin'),tx('Sans chinois','No Chinese'),tx('Français seul','French only')];
-  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${tx('Fermer','Close')}">${IC.x}</button><span class="sp">${tx('Mon histoire','My story')}</span><span style="width:44px"></span></div>
-    <div class="rd-era">${tx('À réciter chaque jour','Recite it every day')}</div><h2>${tx('Mon histoire','My story')}</h2>
+  const M=[T('Tout'),T('Sans pinyin'),T('Sans chinois'),T('Français seul')];
+  R.innerHTML=`<div class="rd-top"><button class="icon-btn" id="rdClose" aria-label="${T('Fermer')}">${IC.x}</button><span class="sp">${T('Mon histoire')}</span><span style="width:44px"></span></div>
+    <div class="rd-era">${T('À réciter chaque jour')}</div><h2>${T('Mon histoire')}</h2>
     <div class="seg" id="smask" style="margin:12px 0">${M.map((m,i)=>`<button data-m="${i}" class="${(S.smask||0)===i?'on':''}">${m}</button>`).join('')}</div>
-    <div class="pair"><ion-button expand="block" id="song">${IC.music} ${tx('Chanson','Song')}</ion-button><ion-button expand="block" color="light" id="talk">${IC.message} ${tx('Conversation','Conversation')}</ion-button></div>
-    <div id="lines" class="m${S.smask||0}">${HIST.map((x,i)=>`<div class="glass ex">${x.q?`<p class="who">${tx('On te dit','They say')}</p>${lineHTML(x.q,false,i+'q')}`:''}<p class="who"${x.q?' style="margin-top:8px"':''}>${x.q?tx('Tu réponds','You answer'):tx('Si tu ne comprends pas','If you don\'t understand')}</p>${lineHTML(x.a,true,i+'a')}</div>`).join('')}</div>`;
+    <div class="pair"><ion-button expand="block" id="song">${IC.music} ${T('Chanson')}</ion-button><ion-button expand="block" color="light" id="talk">${IC.message} ${T('Conversation')}</ion-button></div>
+    <div id="lines" class="m${S.smask||0}">${HIST.map((x,i)=>`<div class="glass ex">${x.q?`<p class="who">${T('On te dit')}</p>${lineHTML(x.q,false,i+'q')}`:''}<p class="who"${x.q?' style="margin-top:8px"':''}>${x.q?T('Tu réponds'):T('Si tu ne comprends pas')}</p>${lineHTML(x.a,true,i+'a')}</div>`).join('')}</div>`;
   const line=k=>HIST[+k.slice(0,-1)][k.slice(-1)];
   $('lines').onclick=e=>{const b=e.target.closest('.ln');if(!b)return;stopSong();mark(b.dataset.k);playSrc(line(b.dataset.k).file)};
   $('smask').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.smask=+b.dataset.m;save();$('lines').className='m'+S.smask;$('smask').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
@@ -1510,19 +1512,19 @@ async function openStory(){await extraData();const R=$('readerIn');$('reader').c
 function mark(k){document.querySelectorAll('#lines .ln').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const b=document.querySelector(`#lines .ln[data-k="${k}"]`);if(b)b.scrollIntoView({block:'center',behavior:'smooth'})}
 const ended=()=>new Promise(ok=>{const f=()=>{PLAYER.removeEventListener('ended',f);ok()};PLAYER.addEventListener('ended',f);setTimeout(f,15000)});
 const wait=ms=>new Promise(ok=>setTimeout(ok,ms));
-async function playSong(){songOn=true;$('song').innerHTML=IC.square+' '+tx('Arrêter','Stop');
+async function playSong(){songOn=true;$('song').innerHTML=IC.square+' '+T('Arrêter');
   for(let i=0;i<HIST.length&&songOn;i++)for(const r of ['q','a']){const s=HIST[i][r];if(!s||!songOn)continue;mark(i+r);
     if(!(await playSrc(s.file)))break;await ended();if(!songOn)break;await wait(Math.max(1200,PLAYER.duration*1000*1.1||2000))}
   stopSong()}
-function stopSong(){songOn=false;PLAYER.pause();const b=$('song');if(b)b.innerHTML=IC.music+' '+tx('Chanson','Song')}
+function stopSong(){songOn=false;PLAYER.pause();const b=$('song');if(b)b.innerHTML=IC.music+' '+T('Chanson')}
 async function startStory(){await extraData();mode='story';Q=HIST.map((x,i)=>({t:'talk',x:{c:'h'+i},q:x.q,s:x.a}));begin()}
 MSTEP.talk=(q,B)=>{let shown=false;
-  const draw=()=>{B.innerHTML=kind(IC.message,tx('Conversation','Conversation'))+(q.q?`<div class="glass ex m0"><p class="who">${tx('On te dit','They say')}</p>${lineHTML(q.q,false,'q')}</div>`:`<h2 class="prompt">${tx('Tu ne comprends pas ce qu\'on te dit. Que réponds-tu ?','You don\'t understand what they said. What do you answer?')}</h2>`)
-    +(shown?`<div class="glass ex m0"><p class="who">${tx('Ta réponse','Your answer')}</p>${lineHTML(q.s,true,'a')}</div>`:`<div class="glass ex"><p class="who">${tx('Réponds à voix haute','Answer out loud')}</p><p style="margin:4px 0 0;color:var(--mute)">${(S.smask||0)<3?esc(S.lang==='en'?q.s.en:q.s.fr):tx('Essaie sans aide.','Try without help.')}</p></div>`);
+  const draw=()=>{B.innerHTML=kind(IC.message,T('Conversation'))+(q.q?`<div class="glass ex m0"><p class="who">${T('On te dit')}</p>${lineHTML(q.q,false,'q')}</div>`:`<h2 class="prompt">${T('Tu ne comprends pas ce qu\'on te dit. Que réponds-tu ?')}</h2>`)
+    +(shown?`<div class="glass ex m0"><p class="who">${T('Ta réponse')}</p>${lineHTML(q.s,true,'a')}</div>`:`<div class="glass ex"><p class="who">${T('Réponds à voix haute')}</p><p style="margin:4px 0 0;color:var(--mute)">${(S.smask||0)<3?esc(S.lang==='en'?q.s.en:q.s.fr):T('Essaie sans aide.')}</p></div>`);
     B.querySelectorAll('.ln').forEach(b=>b.onclick=()=>playSrc(b.dataset.k==='q'?q.q.file:q.s.file))};
   draw();if(q.q)setTimeout(()=>playSrc(q.q.file),250);
-  foot(`<ion-button expand="block" id="cShow">${IC.eye} ${tx('Voir la réponse','Show the answer')}</ion-button>`);
-  $('cShow').onclick=()=>{shown=true;draw();playSrc(q.s.file);foot(`<div class="pair"><ion-button expand="block" color="light" id="cNo">${tx('À revoir','Again')}</ion-button><ion-button expand="block" id="cYes">${tx('Je l\'ai dit','I said it')}</ion-button></div>`);
+  foot(`<ion-button expand="block" id="cShow">${IC.eye} ${T('Voir la réponse')}</ion-button>`);
+  $('cShow').onclick=()=>{shown=true;draw();playSrc(q.s.file);foot(`<div class="pair"><ion-button expand="block" color="light" id="cNo">${T('À revoir')}</ion-button><ion-button expand="block" id="cYes">${T('Je l\'ai dit')}</ion-button></div>`);
     $('cNo').onclick=()=>{haptic();if(!q.retry)Q.push(Object.assign({},q,{retry:true}));qi++;step()};
     $('cYes').onclick=()=>{if(!q.retry)firstOk++;sfx.ok();haptic('ok');qi++;step()}}};
 

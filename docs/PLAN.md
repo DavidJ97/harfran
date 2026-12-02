@@ -7,7 +7,7 @@ Plan complet et argumenté : https://claude.ai/artifact/4RBzvmfncyWHLKDQf4cy9R
 | --- | --- | --- | --- |
 | 1 | Créer le repo (copie de Pandao, nom, `com.spiralia.harfran`) | Repo en ligne | ✅ |
 | 2 | Repérer le code chinois | `docs/inventaire.md` | ✅ |
-| 3 | Sortir les 111 libellés `tx('fr','en')` → `t('cle')` + `i18n.json` | Aucun texte d'interface en dur | ⬜ |
+| 3 | Libellés `tx('fr','en')` → `T('fr')` + `i18n/en.json` (166 appels, 430 entrées) | Plus de paire fr/en en dur ; 4 paires de données restent pour l'étape 4 | ✅ |
 | 4 | Format de pack ; `data/` → `packs/zh/` | Tout le chinois dans `packs/zh/` | ⬜ |
 | 5 | `build.py --pack` ; chargement du pack au démarrage | Rien de collé dans `index.html` | ⬜ |
 | 6 | Isoler le chinois dans `modules/zh.*` | Autre pack = aucun fichier chinois chargé | ⬜ |
