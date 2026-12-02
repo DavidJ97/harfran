@@ -679,17 +679,7 @@ function gate(fn){const a=6+(Math.random()*4|0),b=3+(Math.random()*6|0),r=a*b;
   modal(`<h3>Demande à un parent</h3><p>Pour continuer, réponds : combien font ${a} × ${b} ?</p><div class="gate">${opts.map(v=>`<ion-button color="light" data-v="${v}">${v}</ion-button>`).join('')}</div><ion-button expand="block" color="light" data-close>Annuler</ion-button>`,
     ()=>{$('modalBox').querySelector('.gate').onclick=e=>{const btn=e.target.closest('[data-v]');if(!btn)return;closeModal();if(+btn.dataset.v===r)fn()}})}
 
-/* ---------- évolution de l'écriture ---------- */
-let GLY=null;
-async function glyphs(){if(!GLY){try{GLY=await (await fetch('glyphs.json')).json()}catch(e){GLY={}}}return GLY}
-const SCRIPTS=[['oracle','Os oraculaires','vers 1200 av. J.-C.'],['bronze','Bronze','vers 1000 av. J.-C.'],['seal','Petit sceau','vers 220 av. J.-C.'],['clerical','Chancellerie','vers 100 av. J.-C.']];
-const ETYPE={pictographic:['Dessin','On a dessiné la chose elle-même.'],ideographic:['Idée','On a dessiné une idée avec des traits.'],pictophonetic:['Sens et son','Une partie donne le sens, l\'autre le son.']};
-function evoHTML(x,g){const gl=g[x.c]||{};let k=0;
-  const cards=SCRIPTS.filter(([s])=>gl[s]).map(([s,n,d])=>`<div class="glass g" style="animation-delay:${(k++)*.18}s"><div class="pic">${gl[s].svg}</div><b>${n}</b><small>${d}</small></div>`).join('')
-    +`<div class="glass g now" style="animation-delay:${k*.18}s"><div class="pic han">${x.c}</div><b>Aujourd'hui</b><small>écriture régulière</small></div>`;
-  const t=ETYPE[x.et];
-  return `<div class="evo">${cards}</div>${x.e?`<div class="glass ety">${t?`<span class="tag">${t[0]}</span>`:''}<p>${esc(x.e)}</p></div>`:''}
-    <div class="src">Formes anciennes : hanzi-glyphs-svg (os oraculaires : Li & Bian, CC BY 4.0 ; autres : CC0). Origine : Make Me a Hanzi.</div>`}
+/*MODULES-JS*/
 
 /* ---------- prononciation : reconnaissance vocale + analyse du pinyin ---------- */
 const SR=()=>P('SpeechRecognition');
@@ -1170,10 +1160,6 @@ function step(){bar();if(qi>=Q.length)return finish();const q=Q[qi],x=q.x,B=$('s
     B.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');if(o.dataset.v===x.c)o.classList.add('ok');else if(o.dataset.v===sel)o.classList.add('no')});
     speak(x.c);answer(ok,x,ok?`${x.c} · ${x.p} · ${first(x.f)}`:`La bonne réponse : ${x.c} (${x.p}), « ${first(x.f)} ».`)}}
 
-function mkWriter(x,outline){const size=$('target').clientWidth||240;
-  writer=HanziWriter.create('target',x.c,{width:size,height:size,padding:size*.08,showOutline:outline,showCharacter:false,
-    strokeColor:TH().ink,radicalColor:TH().primary,outlineColor:TH().faint,drawingColor:TH().t3,highlightColor:TH().primary,drawingWidth:Math.max(8,size/16),
-    strokeAnimationSpeed:.9,delayBetweenStrokes:300,charDataLoader:(c,ok)=>ok(STROKES[c])})}
 
 function answer(ok,x,detail){const q=Q[qi],id=x.c+q.t;
   if(!q.retry){if(ok)firstOk++;if(mode==='review')(q.k==='w'?gradeW:q.k==='p'?gradeP:grade)(q.k==='p'?q.s.id:x.c,ok&&!missed.has(x.c))}

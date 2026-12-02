@@ -11,7 +11,7 @@ Cahier des charges (exigences, lots de travail, recette) : https://claude.ai/art
 | 3 | Libellés `tx('fr','en')` → `T('fr')` + `i18n/en.json` (166 appels, 430 entrées) | Plus de paire fr/en en dur ; 4 paires de données restent pour l'étape 4 | ✅ |
 | 4 | Format de pack ; `data/` → `packs/zh/` ; `tx` supprimé | Tout le chinois dans `packs/zh/` (+ `pack.json`) ; scripts de build à jour | ✅ |
 | 5 | `build.py --pack` ; chargement du pack au démarrage | Rien de collé dans `index.html` (965 → 202 Ko) ; équivalence vérifiée octet par octet ; 5 onglets sans erreur dans Chrome | ✅ |
-| 6 | Isoler le chinois dans `modules/zh.*` | Autre pack = aucun fichier chinois chargé | ⬜ |
+| 6 | Isoler le chinois dans `modules/zh.*` | Mécanisme en place ; CSS (police Han, tons) + JS auto-contenu (évolution, tracés) sortis ; cœur entrelacé (HSK/`MSTEP`, tons, prononciation) reporté à l'étape 9 | 🟡 |
 | 7 | Micro et voix lus dans `pack.json` | Phrase française reconnue sur iPhone et Android | ⬜ |
 | 8 | Vérifier Pandao (`--pack zh`) | Liste de contrôle cochée | ⬜ |
 | 9 | Pack `qc` minimal : 600 mots (`fr_50k` + Lexique), API standard/québécois, texte 1, Mon histoire | Défi + série au micro en français en ligne | ⬜ |

@@ -7,7 +7,7 @@ Fichier analysé : `app.html` (1 548 lignes), copie de Pandao `dd499ee`.
 
 | Lignes | Bloc | Verdict |
 | --- | --- | --- |
-| 1–310 (CSS) | Police Han / Noto Serif SC, couleurs des tons, styles `.zh`, `.hz`, `.py` | Sortir dans `modules/zh.css` |
+| 1–310 (CSS) | Police Han, couleurs des tons | ✅ sorti dans `modules/zh.css` (étape 6) |
 | 345–374 (HTML) | Accueil : « 600 » en caractères, « Sons et tons », comptines pinyin, HSK 1 à 6, 214 clés | Rendre ces tuiles pilotées par le pack |
 | 512 | `const STROKES=/*STROKES*/` (tracés hanzi-writer) | Module `zh` |
 | 526 | Clé de sauvegarde `cles214.v1` | Devient `harfran.v1` |
