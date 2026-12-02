@@ -9,7 +9,7 @@ Cahier des charges (exigences, lots de travail, recette) : https://claude.ai/art
 | 1 | Créer le repo (copie de Pandao, nom, `com.spiralia.harfran`) | Repo en ligne | ✅ |
 | 2 | Repérer le code chinois | `docs/inventaire.md` | ✅ |
 | 3 | Libellés `tx('fr','en')` → `T('fr')` + `i18n/en.json` (166 appels, 430 entrées) | Plus de paire fr/en en dur ; 4 paires de données restent pour l'étape 4 | ✅ |
-| 4 | Format de pack ; `data/` → `packs/zh/` | Tout le chinois dans `packs/zh/` | ⬜ |
+| 4 | Format de pack ; `data/` → `packs/zh/` ; `tx` supprimé | Tout le chinois dans `packs/zh/` (+ `pack.json`) ; scripts de build à jour | ✅ |
 | 5 | `build.py --pack` ; chargement du pack au démarrage | Rien de collé dans `index.html` | ⬜ |
 | 6 | Isoler le chinois dans `modules/zh.*` | Autre pack = aucun fichier chinois chargé | ⬜ |
 | 7 | Micro et voix lus dans `pack.json` | Phrase française reconnue sur iPhone et Android | ⬜ |

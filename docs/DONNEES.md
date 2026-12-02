@@ -112,7 +112,9 @@ Forme reprise de Pandao, champs traduits sous la forme `{"fr": "...", "en": "...
 | `culture.json` | `[{id, theme, titre, fait, usage, sources}]` ; faits et usages, sans prise de parti | nouveau |
 | `jeux/<jeu>.json` | `{regle, moteur, niveaux:[{phrases:[{bon, pieges}]}]}` | nouveau |
 
-### 2.5 Migration de `data/` (étape 4)
+### 2.5 Migration de `data/` (étape 4, faite)
+
+`packs/zh/` garde la forme des fichiers de Pandao (ex. `mots.json` est un objet indexé par caractère) : le test de non-régression exige un Pandao identique. Le pack `qc` suit la forme décrite plus haut.
 
 | Aujourd'hui | Demain |
 | --- | --- |
@@ -122,7 +124,7 @@ Forme reprise de Pandao, champs traduits sous la forme `{"fr": "...", "en": "...
 | `data/langue-vraie.json` | `packs/zh/vrai.json` |
 | `data/fil-du-temps.json` | `packs/zh/fil.json` |
 | `data/essentiels.json`, `mots-cadeaux.json`, `icones-mots.json`, `sens-fr.json`, `etymologie-fr.json`, `glyphes-choisis.json`, `hsk30/`, `phrases-fr/` | `packs/zh/zh/` (module chinois) |
-| Paires `tx(fr,en)` dans le code (AERR, glyphes, emprunts) | Champs traduits des fichiers du pack |
+| Paires `tx(fr,en)` dans le code (erreurs de compte, écritures anciennes, emprunts, fil du temps) | `T()` + `i18n/en.json` (ce sont des libellés d'interface) |
 
 ## 3. Progression sur l'appareil : `S`
 

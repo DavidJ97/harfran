@@ -3,8 +3,8 @@
 - www/syl/*.mp3        : syllable recordings for chants and tone drills (@hanzikite/pinyin-mp3, Unlicense)
 - www/ess/*.mp3        : voice for added phrases / gift words, assembled from word recordings
                          (audio-cmn, CC BY-SA) or, if missing, from syllable recordings
-- www/essentiels.json  : essential phrases (data/essentiels.json + corpus sentences)
-- www/cadeaux.json     : gift words (data/mots-cadeaux.json)
+- www/essentiels.json  : essential phrases (packs/zh/zh/essentiels.json + corpus sentences)
+- www/cadeaux.json     : gift words (packs/zh/zh/mots-cadeaux.json)
 
 usage: python3 build_extra.py <audio-cmn 24k-abr/hsk dir>
 """
@@ -62,8 +62,8 @@ def assemble(name, words, nums):
     return f"ess/{name}.mp3"
 
 
-E = json.load(open("data/essentiels.json", encoding="utf-8"))
-ids = json.load(open("data/phrases-fr/ids.json"))
+E = json.load(open("packs/zh/zh/essentiels.json", encoding="utf-8"))
+ids = json.load(open("packs/zh/zh/phrases-fr/ids.json"))
 sents = {s["id"]: s for s in json.load(open("www/hsk-sentences.json", encoding="utf-8"))}
 custom = [it for it in E["items"] if "zh" in it]
 P = pin([it["zh"] for it in custom])
@@ -84,7 +84,7 @@ for n, it in enumerate(E["items"]):
         items.append({"id": f"e{n:03d}", "cat": it["cat"], "zh": it["zh"], "py": " ".join(p["mark"][:len(hz)]), "tk": tk, "fr": it["fr"], "en": it["en"], "fd": it["fd"], "file": a})
 json.dump({"cats": E["cats"], "items": items}, open("www/essentiels.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
-G = json.load(open("data/mots-cadeaux.json", encoding="utf-8"))
+G = json.load(open("packs/zh/zh/mots-cadeaux.json", encoding="utf-8"))
 allw = G["emprunts"] + G["images"]
 GP = pin([g["w"] for g in allw])
 for n, (g, p) in enumerate(zip(allw, GP)):
@@ -92,7 +92,7 @@ for n, (g, p) in enumerate(zip(allw, GP)):
     whole = os.path.exists(f"{WDIR}/cmn-{g['w']}.mp3")
     g["file"] = assemble(f"g{n:03d}", [g["w"]] if whole else list(g["w"]), p["num"])
 json.dump({"emprunts": G["emprunts"], "images": G["images"]}, open("www/cadeaux.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-# Mon histoire : la conversation à réciter chaque jour (data/mon-histoire.json)
+# Mon histoire : la conversation à réciter chaque jour (packs/zh/histoire.json)
 PUN = set("，。？！、,.?!")
 SIL = "/tmp/silence.mp3"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.35", "-b:a", "32k", SIL], check=True)
@@ -127,7 +127,7 @@ def story_line(name, it, p):
             "file": say_line(name, words, p["num"])}
 
 
-H = json.load(open("data/mon-histoire.json", encoding="utf-8"))
+H = json.load(open("packs/zh/histoire.json", encoding="utf-8"))
 lines = [x[r] for x in H for r in ("q", "a") if x[r]]
 HP = iter(pin([l["zh"] for l in lines]))
 story = []

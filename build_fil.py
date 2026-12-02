@@ -1,4 +1,4 @@
-"""Fil du temps : data/fil-du-temps.json -> www/fil.json
+"""Fil du temps : packs/zh/fil.json -> www/fil.json
 - découpe les textes chinois en mots (mots du HSK, sinon caractère par caractère) avec pinyin-pro
 - ajoute à chaque caractère témoin ses formes anciennes (os, bronze, sceau, lishu, cursive) tirées de hanzi-glyphs-svg
 usage: python3 build_fil.py <hanzi-glyphs-svg>"""
@@ -15,7 +15,7 @@ def clean_svg(path):  # même nettoyage que build.py
     return re.sub(r"\s+", " ", svg).strip()
 
 HG = sys.argv[1]
-CH = json.load(open("data/fil-du-temps.json", encoding="utf-8"))
+CH = json.load(open("packs/zh/fil.json", encoding="utf-8"))
 WORDS, BYPY = {}, {}
 for x in json.load(open("www/hsk-words.json", encoding="utf-8")):
     WORDS.setdefault(x["w"], x); BYPY[(x["w"], x["p"].replace(" ", ""))] = x

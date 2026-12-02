@@ -9,7 +9,7 @@ Sources (all existing open projects, nothing redrawn by hand):
 - fonts                     : @fontsource/inter, Noto Serif SC (notofonts/noto-cjk, OFL), subset to the 214 radicals
 
 - ancient glyphs            : github.com/changweihua/hanzi-glyphs-svg (CC0 / oracle JGW CC BY 4.0)
-- etymology (EN -> FR)      : github.com/skishore/makemeahanzi dictionary.txt, translated in data/etymologie-fr.json
+- etymology (EN -> FR)      : github.com/skishore/makemeahanzi dictionary.txt, translated in packs/zh/zh/etymologie-fr.json
 - speech -> pinyin          : pinyin-pro (npm, MIT)
 
 usage: python3 build.py <chinese-radicals.json> <hanzi-writer-data/data> <NotoSerifSC-Medium.otf> <hanzi-glyphs-svg> <makemeahanzi/dictionary.txt>
@@ -90,8 +90,8 @@ for i, (c, v) in enumerate(rad.items()):
     items.append({"c": c, "p": v["pinyin"], "f": FIX.get(c, v["name"]["fr"]).strip(), "fe": v["name"]["en"].strip(),
                   "n": len(data["strokes"]), "k": i + 1, "a": a})
 # étymologie + formes anciennes
-ETY_FR = json.load(open("data/etymologie-fr.json"))
-PICK = json.load(open("data/glyphes-choisis.json"))
+ETY_FR = json.load(open("packs/zh/zh/etymologie-fr.json"))
+PICK = json.load(open("packs/zh/zh/glyphes-choisis.json"))
 mm = {}
 for line in open(MMAH, encoding="utf-8"):
     d = json.loads(line); mm[d["character"]] = d

@@ -1,6 +1,6 @@
 """Give every word an image: Fluent Emoji (MIT) and Lucide (ISC) SVGs, combined when needed.
 
-Order: 1) hand-made map (data/icones-mots.json) for grammar/abstract words,
+Order: 1) hand-made map (packs/zh/zh/icones-mots.json) for grammar/abstract words,
 2) direct match of the English meaning with an emoji name / keyword (or a Lucide icon),
 3) for compound words, the images of each character side by side (火车 = fire + car).
 Output: www/pics/pNN.json packs (svg strings) + an "i" field on each word of www/hsk-words.json.
@@ -34,7 +34,7 @@ for n, tags in ltags.items():
     for t in [n.replace("-", " ")] + tags:
         lkey.setdefault(t.lower(), []).append(n)
 
-MAN = {k: v for k, v in json.load(open("data/icones-mots.json", encoding="utf-8")).items() if not k.startswith("_")}
+MAN = {k: v for k, v in json.load(open("packs/zh/zh/icones-mots.json", encoding="utf-8")).items() if not k.startswith("_")}
 
 
 def terms(en):
@@ -70,7 +70,7 @@ def direct(en, strict=False):
 
 
 words = json.load(open("www/hsk-words.json", encoding="utf-8"))
-gifts = json.load(open("data/mots-cadeaux.json", encoding="utf-8"))
+gifts = json.load(open("packs/zh/zh/mots-cadeaux.json", encoding="utf-8"))
 by = {w["w"]: w for w in words}
 icons, conf = {}, {}
 def man(w):

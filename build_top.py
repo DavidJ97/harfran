@@ -1,11 +1,11 @@
 """Les essentiels : les mots les plus utilisés et les phrases qui n'utilisent qu'eux.
-Fréquences : hermitdave/FrequencyWords (sous-titres OpenSubtitles 2018, contenu CC BY-SA 4.0), copié dans data/freq/.
+Fréquences : hermitdave/FrequencyWords (sous-titres OpenSubtitles 2018, contenu CC BY-SA 4.0), copié dans packs/zh/freq/.
 Sortie : www/top.json = {"w": [[mot, part de la langue courante], ...], "s": [id de phrase, ...]}"""
 import json, re, sys
 
 HZ = re.compile(r"^[㐀-鿿]+$")
 freq = []
-for line in open("data/freq/zh_cn_50k.txt", encoding="utf-8"):
+for line in open("packs/zh/freq/zh_cn_50k.txt", encoding="utf-8"):
     w, n = line.split()
     if HZ.match(w):
         freq.append((w, int(n)))
@@ -39,7 +39,7 @@ for w, n in freq:
 ctot = sum(CC.values())
 W = {x["w"]: x for x in json.load(open("www/hsk-words.json", encoding="utf-8"))}
 hz = []
-for r in csv.DictReader(open("data/hsk30/hsk30-chars.csv", encoding="utf-8")):
+for r in csv.DictReader(open("packs/zh/zh/hsk30/hsk30-chars.csv", encoding="utf-8")):
     if r["Level"] not in ("1", "2"):
         continue
     c = r["Hanzi"]

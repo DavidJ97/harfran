@@ -4,7 +4,7 @@ Sources:
 - HSK 3.0 word lists levels 1-6 : github.com/drkameleon/complete-hsk-vocabulary (MIT), wordlists/exclusive/new
 - French meanings               : CFDICT (Chine-Informations.com, CC BY-SA 3.0)
 - Graded sentences + tokens     : npm hsk-sentences-audio (data CC BY-SA 4.0), levels 1-6
-- French sentence translations  : data/phrases-fr/*.txt (HSK 1-3, made for this project, CC BY-SA 4.0)
+- French sentence translations  : packs/zh/zh/phrases-fr/*.txt (HSK 1-3, made for this project, CC BY-SA 4.0)
 
 usage: python3 build_hsk.py <complete-hsk-vocabulary> <cfdict.u8> <hsk-sentences.json>
 """
@@ -30,7 +30,7 @@ def clean(senses):
     return out
 
 
-OVR = json.load(open("data/sens-fr.json", encoding="utf-8"))
+OVR = json.load(open("packs/zh/zh/sens-fr.json", encoding="utf-8"))
 
 
 def fr(word, num=None):
@@ -74,7 +74,7 @@ for lv in range(1, 7):
         words.append({"w": s, "p": f0["transcriptions"]["pinyin"], "n": f0["transcriptions"]["numeric"],
                       "lv": lv, "fq": w.get("frequency") or 99999, "fr": mean, "en": en})
 # mots les plus fréquents : sens, prononciation et glose franc-darin revus à la main
-MF = json.load(open("data/mots-frequents.json", encoding="utf-8"))
+MF = json.load(open("packs/zh/mots.json", encoding="utf-8"))
 for x in words:
     o = MF.get(x["w"])
     if o:
@@ -86,7 +86,7 @@ for x in words:
 
 HSKW = {x["w"] for x in words}
 frs = {}
-for idfile, pattern in (("data/phrases-fr/ids.json", "data/phrases-fr/0*.txt"), ("data/phrases-fr/ids-hsk4.json", "data/phrases-fr/hsk4-*.txt")):
+for idfile, pattern in (("packs/zh/zh/phrases-fr/ids.json", "packs/zh/zh/phrases-fr/0*.txt"), ("packs/zh/zh/phrases-fr/ids-hsk4.json", "packs/zh/zh/phrases-fr/hsk4-*.txt")):
     ids = json.load(open(idfile))
     for f in sorted(glob.glob(pattern)):
         for line in open(f, encoding="utf-8"):

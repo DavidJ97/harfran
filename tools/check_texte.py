@@ -1,5 +1,5 @@
 """Vérifie un texte gradué : découpe en mots et compte ceux qui sont hors des N premiers mots fréquents.
-usage: python3 tools/check_texte.py data/textes/texte-01.txt 100"""
+usage: python3 tools/check_texte.py packs/zh/textes/texte-01.txt 100"""
 import json, re, sys
 top = [w for w, _ in json.load(open("www/top.json", encoding="utf-8"))["w"]]
 N = int(sys.argv[2]); allowed = set(top[:N])

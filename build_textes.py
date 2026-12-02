@@ -1,4 +1,4 @@
-"""Textes gradués (data/textes) -> www/textes.json + www/ess/txNN.mp3 (une voix par texte, avec le début et la fin de chaque ligne)
+"""Textes gradués (packs/zh/textes) -> www/textes.json + www/ess/txNN.mp3 (une voix par texte, avec le début et la fin de chaque ligne)
 Texte N = les mots 1 à N x 100 de la liste de fréquence. Voix : enregistrements réels des mots (audio-cmn), sinon syllabes.
 usage: python3 build_textes.py <audio-cmn 24k-abr/hsk>"""
 import json, os, re, subprocess, sys
@@ -55,9 +55,9 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=
 out = []
 for k in range(1, 11):
     allowed = set(top[:k * 100])
-    zh = [l for l in open(f"data/textes/texte-{k:02d}.txt", encoding="utf-8").read().split("\n") if l.strip()]
-    fr = [l for l in open(f"data/textes/texte-{k:02d}.fr.txt", encoding="utf-8").read().split("\n") if l.strip()]
-    fdp = f"data/textes/texte-{k:02d}.fd.txt"
+    zh = [l for l in open(f"packs/zh/textes/texte-{k:02d}.txt", encoding="utf-8").read().split("\n") if l.strip()]
+    fr = [l for l in open(f"packs/zh/textes/texte-{k:02d}.fr.txt", encoding="utf-8").read().split("\n") if l.strip()]
+    fdp = f"packs/zh/textes/texte-{k:02d}.fd.txt"
     fd = [l for l in open(fdp, encoding="utf-8").read().split("\n") if l.strip()] if os.path.exists(fdp) else [""] * len(zh)
     P = pin(zh)
     lines, parts, t = [], [], 0.0

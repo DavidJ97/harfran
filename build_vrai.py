@@ -1,4 +1,4 @@
-"""La vraie langue parlée : data/langue-vraie.json -> www/vrai.json + www/ess/vrai.mp3 (une seule voix, avec le début et la fin de chaque mot)
+"""La vraie langue parlée : packs/zh/vrai.json -> www/vrai.json + www/ess/vrai.mp3 (une seule voix, avec le début et la fin de chaque mot)
 usage: python3 build_vrai.py <audio-cmn 24k-abr/hsk>"""
 import json, os, re, subprocess, sys
 WDIR = sys.argv[1]
@@ -24,7 +24,7 @@ def dur(p):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip())
 
 
-D = json.load(open("data/langue-vraie.json", encoding="utf-8"))
+D = json.load(open("packs/zh/vrai.json", encoding="utf-8"))
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.6", "-b:a", "32k", "/tmp/sil-v.mp3"], check=True)
 parts, t = [], 0.0
 for it in D["items"]:
