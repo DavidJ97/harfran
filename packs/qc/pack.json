@@ -1,6 +1,11 @@
 {
   "code": "qc",
   "nom": "Français du Québec",
+  "marque": "Harfran",
+  "slogan": "Le français du Québec, dans ta langue.",
+  "bulle": "Bonjour ! Nous, c'est Armand et Lyne.",
+  "titreOnb": "Apprends le français du Québec avec Harfran",
+  "intro": "Les 600 mots les plus utiles, des textes qu'on comprend tout de suite, et le micro pour parler comme ici.",
   "langue": "fr-CA",
   "micro": "fr-CA",
   "voix": "fr-CA",

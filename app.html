@@ -1226,7 +1226,7 @@ function openAuth(v){$('auth').classList.remove('hidden');const B=$('authBox');
   const pw=(id,ac)=>`<label class="field"><span>Mot de passe</span><div class="pw"><input class="inp" id="${id}" type="password" autocomplete="${ac}"><button type="button" class="icon-btn eye" data-eye="${id}" aria-label="Afficher le mot de passe">${IC.eye}</button></div></label>`;
   const mail=`<label class="field"><span>Courriel</span><input class="inp" id="aMail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></label>`;
   B.innerHTML={
-    welcome:`<img class="mascot" src="img/bao.png" alt="" style="width:120px;height:120px;margin:0 auto 8px;display:block"><h2 class="at">Pandao</h2><p class="as">Le mandarin du HSK 1 au HSK 6, avec Bao.</p>
+    welcome:`${PACK.mascotte?`<img class="mascot" src="img/${PACK.mascotte}" alt="" style="width:120px;height:120px;margin:0 auto 8px;display:block">`:''}<h2 class="at">${PACK.marque}</h2><p class="as">${PACK.slogan}</p>
       <ion-button expand="block" type="button" data-a="signup">Créer un compte</ion-button>
       <ion-button expand="block" color="light" type="button" data-a="signin" style="margin-top:10px">J'ai déjà un compte</ion-button>
       <button class="link" type="button" id="aGuest">Continuer sans compte</button>`,
@@ -1509,7 +1509,7 @@ MSTEP.talk=(q,B)=>{let shown=false;
 
 /* premier lancement */
 function onboarding(){$('session').classList.remove('hidden');$('sBar').style.width='0';$('sClose').classList.add('hidden');let g=S.goal,b=S.base;
-  const draw=()=>{$('sBody').innerHTML=`<div class="onb"><img class="mascot" src="img/bao.png" alt="" style="width:140px;height:140px;margin:0 auto 10px"><div class="bubble">Nǐ hǎo ! Moi, c'est Bao.</div><h2>Apprends le mandarin avec Pandao</h2><p>Du HSK 1 au HSK 6 : écouter beaucoup, comprendre, puis parler et écrire. Avec en bonus les 214 clés des caractères.</p>
+  const draw=()=>{$('sBody').innerHTML=`<div class="onb">${PACK.mascotte?`<img class="mascot" src="img/${PACK.mascotte}" alt="" style="width:140px;height:140px;margin:0 auto 10px">`:''}<div class="bubble">${PACK.bulle}</div><h2>${PACK.titreOnb}</h2><p>${PACK.intro}</p>
     <div class="seg" id="onbLang" style="margin:0 auto 6px;width:max-content"><button data-l="fr" class="${S.lang==='fr'?'on':''}">Français</button><button data-l="en" class="${S.lang==='en'?'on':''}">English</button></div>
     <div class="sec" style="text-align:left">Ton niveau</div>
     ${[[1,'Je débute','On commence au HSK 1'],[2,'J\'ai le niveau HSK 1','On commence au HSK 2'],[3,'J\'ai le niveau HSK 2','On commence au HSK 3'],[4,'J\'ai le niveau HSK 3','On commence au HSK 4'],[5,'J\'ai le niveau HSK 4 ou plus','On commence au HSK 5']].map(([v,l,t])=>`<button class="glass goal${b===v?' on':''}" data-b="${v}"><b>${l}</b><small>${t}</small></button>`).join('')}

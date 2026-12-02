@@ -1,6 +1,12 @@
 {
   "code": "zh",
   "nom": "Chinois mandarin",
+  "marque": "Pandao",
+  "slogan": "Le mandarin du HSK 1 au HSK 6, avec Bao.",
+  "mascotte": "bao.png",
+  "bulle": "Nǐ hǎo ! Moi, c'est Bao.",
+  "titreOnb": "Apprends le mandarin avec Pandao",
+  "intro": "Du HSK 1 au HSK 6 : écouter beaucoup, comprendre, puis parler et écrire. Avec en bonus les 214 clés des caractères.",
   "langue": "zh-CN",
   "micro": "zh-CN",
   "voix": "zh-CN",
