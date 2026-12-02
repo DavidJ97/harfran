@@ -35,20 +35,28 @@ Base de données : coller `supabase/schema.sql` dans Supabase > SQL Editor > Run
 
 ## 4. Construire `www/`
 
-Aujourd'hui (Pandao, en attendant l'étape 5) :
+Sources externes, une seule fois, dans `sources/` (ignoré par Git) :
 
 ```bash
-python3 build.py <chinese-radicals.json> <hanzi-writer-data/data> <NotoSerifSC-Medium.otf> <hanzi-glyphs-svg> <makemeahanzi/dictionary.txt>
+mkdir -p sources && cd sources
+git clone --depth 1 https://github.com/nicolas-jaussaud/chinese-radicals
+git clone --depth 1 https://github.com/chanind/hanzi-writer-data
+git clone --depth 1 https://github.com/changweihua/hanzi-glyphs-svg
+git clone --depth 1 https://github.com/skishore/makemeahanzi
+git clone --depth 1 --filter=blob:none --sparse https://github.com/notofonts/noto-cjk
+git -C noto-cjk sparse-checkout set --no-cone /Serif/SubsetOTF/SC/NotoSerifSC-Medium.otf
+cd ..
+pip install fonttools brotli
 ```
 
-Après l'étape 5 :
+Build :
 
 ```bash
-python3 build.py --pack qc     # Harfran
-python3 build.py --pack zh     # Pandao, doit être identique à l'actuel (test de non-régression)
+python3 build.py --pack zh     # Pandao ; chemins lus dans packs/zh/pack.json > sources
+python3 build.py --pack qc     # Harfran (quand le pack existera)
 ```
 
-Les sources externes (listes de fréquence, ipa-dict, Lexique, Tatoeba, Common Voice) sont téléchargées dans `sources/` (ignoré par Git) ; leur lien et leur licence sont dans `pack.json > credits`.
+Ce que produit le build : `www/index.html` (le moteur seul), `www/pack.js` (données du pack), `www/lib/pack-lib.js` (bibliothèques propres au pack), `www/i18n.js` (traductions).
 
 ## 5. Vérifier
 

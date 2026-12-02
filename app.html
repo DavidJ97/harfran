@@ -505,11 +505,11 @@ select option{color:#111}
 
 <script src="config.js"></script>
 <script src="lib/chart.umd.js"></script>
-<script>/*LIB*/</script>
+<script src="lib/pack-lib.js"></script>
+<script src="pack.js"></script>
+<script src="i18n.js"></script>
 <script>
 {
-const ITEMS=/*ITEMS*/;
-const STROKES=/*STROKES*/;
 const IC={check:`{{i:check}}`,x:`{{i:x}}`,vol:`{{i:volume-2}}`,eye:`{{i:eye}}`,lock:`{{i:lock}}`,who:`{{i:users}}`,need:`{{i:wheat}}`,tool:`{{i:pen-tool}}`,form:`{{i:shapes}}`,hist:`{{i:landmark}}`,next:`{{i:arrow-right}}`,back:`{{i:arrow-left}}`,eyeOff:`{{i:eye-off}}`,logout:`{{i:log-out}}`,user:`{{i:user-plus}}`,trash:`{{i:trash-2}}`,cloud:`{{i:cloud}}`,phone:`{{i:smartphone}}`,flame:`{{i:flame}}`,trophy:`{{i:trophy}}`,frz:`{{i:snowflake}}`,pen:`{{i:pen-line}}`,ear:`{{i:ear}}`,sparkles:`{{i:sparkles}}`,book:`{{i:book-open}}`,mic:`{{i:mic}}`,history:`{{i:history}}`,headphones:`{{i:headphones}}`,snail:`{{i:snail}}`,puzzle:`{{i:puzzle}}`,languages:`{{i:languages}}`,plus:`{{i:plus}}`,repeat:`{{i:repeat-2}}`,music:`{{i:music}}`,square:`{{i:square}}`,play:`{{i:play}}`,message:`{{i:message-circle}}`,layers:`{{i:layers}}`};
 const $=id=>document.getElementById(id);
 const BY={};ITEMS.forEach(x=>BY[x.c]=x);
@@ -911,8 +911,6 @@ function applyLang(){const en=S.lang==='en';document.documentElement.lang=en?'en
   INI_TIP=en?TIPS_EN.INI:TIPS_FR.INI;FIN_TIP=en?TIPS_EN.FIN:TIPS_FR.FIN;
   ITEMS.forEach(x=>{if(x.ffr==null){x.ffr=x.f;x.efr=x.e}x.f=en?(x.fe||x.ffr):x.ffr;x.e=en?x.ee:x.efr});
   translate(document.body)}
-const EN=/*EN*/;
-const ENR=/*ENR*/.map(([a,b])=>[new RegExp('^'+a+'$'),b]);
 function trText(v){const k=v.trim();if(!k)return v;let r=EN[k];if(r==null)for(const[re,rp]of ENR){if(re.test(k)){r=k.replace(re,rp);break}}return r==null?v:v.replace(k,r)}
 function translate(root){if(!S||S.lang!=='en'||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){const v=n.nodeValue;if(/[A-Za-zÀ-ÿ]/.test(v)&&!(n.parentElement&&n.parentElement.closest('.sent,.hz,.hero-han,.py,script,style'))){const r=trText(v);if(r!==v)n.nodeValue=r}}

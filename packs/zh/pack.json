@@ -7,18 +7,73 @@
   "ecriture": "han",
   "sens": "ltr",
   "api": false,
-  "modules": ["zh"],
-  "interface": ["en"],
+  "modules": [
+    "zh"
+  ],
+  "interface": [
+    "en"
+  ],
   "credits": [
-    {"nom": "chinese-radicals", "lien": "https://github.com/nicolas-jaussaud/chinese-radicals", "licence": "voir le repo"},
-    {"nom": "hanzi-writer-data", "lien": "https://github.com/chanind/hanzi-writer-data", "licence": "Arphic PL"},
-    {"nom": "hanzi-writer", "lien": "https://github.com/chanind/hanzi-writer", "licence": "MIT"},
-    {"nom": "@hanzikite/pinyin-mp3", "lien": "https://www.npmjs.com/package/@hanzikite/pinyin-mp3", "licence": "Unlicense"},
-    {"nom": "hanzi-glyphs-svg", "lien": "https://github.com/changweihua/hanzi-glyphs-svg", "licence": "CC0 / CC BY 4.0"},
-    {"nom": "makemeahanzi", "lien": "https://github.com/skishore/makemeahanzi", "licence": "LGPL (données)"},
-    {"nom": "pinyin-pro", "lien": "https://github.com/zh-lx/pinyin-pro", "licence": "MIT"},
-    {"nom": "FrequencyWords zh_cn_50k", "lien": "https://github.com/hermitdave/FrequencyWords", "licence": "CC BY-SA 4.0"},
-    {"nom": "Noto Serif SC", "lien": "https://github.com/notofonts/noto-cjk", "licence": "OFL"},
-    {"nom": "lucide-static", "lien": "https://lucide.dev", "licence": "ISC"}
+    {
+      "nom": "chinese-radicals",
+      "lien": "https://github.com/nicolas-jaussaud/chinese-radicals",
+      "licence": "voir le repo"
+    },
+    {
+      "nom": "hanzi-writer-data",
+      "lien": "https://github.com/chanind/hanzi-writer-data",
+      "licence": "Arphic PL"
+    },
+    {
+      "nom": "hanzi-writer",
+      "lien": "https://github.com/chanind/hanzi-writer",
+      "licence": "MIT"
+    },
+    {
+      "nom": "@hanzikite/pinyin-mp3",
+      "lien": "https://www.npmjs.com/package/@hanzikite/pinyin-mp3",
+      "licence": "Unlicense"
+    },
+    {
+      "nom": "hanzi-glyphs-svg",
+      "lien": "https://github.com/changweihua/hanzi-glyphs-svg",
+      "licence": "CC0 / CC BY 4.0"
+    },
+    {
+      "nom": "makemeahanzi",
+      "lien": "https://github.com/skishore/makemeahanzi",
+      "licence": "LGPL (données)"
+    },
+    {
+      "nom": "pinyin-pro",
+      "lien": "https://github.com/zh-lx/pinyin-pro",
+      "licence": "MIT"
+    },
+    {
+      "nom": "FrequencyWords zh_cn_50k",
+      "lien": "https://github.com/hermitdave/FrequencyWords",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "nom": "Noto Serif SC",
+      "lien": "https://github.com/notofonts/noto-cjk",
+      "licence": "OFL"
+    },
+    {
+      "nom": "lucide-static",
+      "lien": "https://lucide.dev",
+      "licence": "ISC"
+    }
+  ],
+  "sources": {
+    "radicaux": "chinese-radicals/chinese-radicals.json",
+    "traces": "hanzi-writer-data/data",
+    "police": "noto-cjk/Serif/SubsetOTF/SC/NotoSerifSC-Medium.otf",
+    "glyphes": "hanzi-glyphs-svg",
+    "etymologie": "makemeahanzi/dictionary.txt"
+  },
+  "lib": [
+    "node_modules/hanzi-writer/dist/hanzi-writer.min.js",
+    "node_modules/pinyin-pro/dist/index.js"
   ]
 }

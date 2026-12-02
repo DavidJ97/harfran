@@ -4,7 +4,7 @@
 
 ```bash
 npm install
-python3 build.py <chinese-radicals.json> <hanzi-writer-data/data> <NotoSerifSC-Medium.otf> <hanzi-glyphs-svg> <makemeahanzi/dictionary.txt>
+python3 build.py --pack zh   # sources dans sources/ : voir docs/INSTALLATION.md
 python3 build_hsk.py <complete-hsk-vocabulary> <cfdict.u8> <hsk-sentences-audio/data/sentences.json>
 npx cap sync          # Node 24 minimum
 npx cap open ios      # Xcode (Mac obligatoire) → Product > Archive → TestFlight

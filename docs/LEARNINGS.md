@@ -9,3 +9,6 @@ Une ligne par leçon : date, ce qui s'est passé, la règle à retenir. Lu par t
 | 2026-12-01 | Catalogue des erreurs : plusieurs lignes présentaient la forme correcte comme fautive | Toute liste d'erreurs écrite par une IA est relue par un enseignant avant d'entrer dans `pieges.json` |
 | 2026-12-01 | `tools/check_texte.py` ne sait découper que le chinois | Ajouter un découpage en mots français avant le premier texte `qc` |
 | 2026-12-02 | Les 4 « paires de données » `tx` étaient en fait des libellés d'interface | Avant de créer un champ traduit dans un pack, vérifier si c'est un libellé : si oui, `T()` + `i18n/` |
+| 2026-12-02 | `T()` masqué par des variables locales `const T=` (11 fonctions) : écran Aujourd'hui en erreur depuis l'étape 3 | Ne jamais nommer une variable `T` ; après tout changement du moteur, test dans Chrome sans tête (5 onglets, zéro erreur) |
+| 2026-12-02 | Les sources externes se récupèrent toutes depuis GitHub ; le build redonne `www/` octet pour octet | Test de non-régression = build puis `git status www` vide (ou équivalence prouvée si la forme change) |
+| 2026-12-02 | `pyftsubset` en woff2 échoue sans le module `brotli` | `pip install fonttools brotli` |

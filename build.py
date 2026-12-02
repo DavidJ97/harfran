@@ -12,11 +12,18 @@ Sources (all existing open projects, nothing redrawn by hand):
 - etymology (EN -> FR)      : github.com/skishore/makemeahanzi dictionary.txt, translated in packs/zh/zh/etymologie-fr.json
 - speech -> pinyin          : pinyin-pro (npm, MIT)
 
-usage: python3 build.py <chinese-radicals.json> <hanzi-writer-data/data> <NotoSerifSC-Medium.otf> <hanzi-glyphs-svg> <makemeahanzi/dictionary.txt>
+usage: python3 build.py --pack zh   (chemins des sources : packs/<code>/pack.json > sources, dans le dossier sources/)
 """
 import json, os, re, shutil, subprocess, sys, unicodedata
 
-RAD, HWD, HAN_OTF, HG, MMAH = sys.argv[1:6]
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument("--pack", required=True)
+ap.add_argument("--sources", default="sources")
+A = ap.parse_args()
+PACK = json.load(open(f"packs/{A.pack}/pack.json", encoding="utf-8"))
+SRC = {k: os.path.join(A.sources, v) for k, v in PACK["sources"].items()}
+RAD, HWD, HAN_OTF, HG, MMAH = (SRC[k] for k in ("radicaux", "traces", "police", "glyphes", "etymologie"))
 OUT = "www"
 AUDIO = "node_modules/@hanzikite/pinyin-mp3/mp3"
 FIX = {"斗": "louche", "车": "charrette", "彐": "tête de cochon", "龠": "flûte",
@@ -135,13 +142,14 @@ shutil.copy("node_modules/chart.js/dist/chart.umd.js", f"{OUT}/lib/chart.umd.js"
 shutil.copy("node_modules/@supabase/supabase-js/dist/umd/supabase.js", f"{OUT}/lib/supabase.js")
 if not os.path.exists(f"{OUT}/config.js"):
     open(f"{OUT}/config.js", "w").write('/* Remplis ces deux valeurs avec celles de ton projet Supabase (Project Settings > API) pour activer les comptes en ligne. */\nwindow.PANDAO_CFG = { supabaseUrl: "", supabaseKey: "" };\n')
-lib = open("node_modules/hanzi-writer/dist/hanzi-writer.min.js").read() + "\n" + open("node_modules/pinyin-pro/dist/index.js").read()
-tpl = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", icon, open("app.html").read())
+# index.html ne contient que le moteur : les données du pack et les traductions sont dans des fichiers à part
+open(f"{OUT}/lib/pack-lib.js", "w").write("\n".join(open(f).read() for f in PACK.get("lib", [])))
+open(f"{OUT}/pack.js", "w").write("const ITEMS=" + json.dumps(items, ensure_ascii=False) + ";\nconst STROKES="
+                                  + json.dumps(strokes, ensure_ascii=False, separators=(",", ":")) + ";\n")
 I18N = json.load(open("i18n/en.json", encoding="utf-8"))
-tpl = tpl.replace("/*EN*/", json.dumps(I18N["exact"], ensure_ascii=False)).replace("/*ENR*/", json.dumps(I18N["regex"], ensure_ascii=False))
-out = (tpl.replace("/*LIB*/", lib)
-          .replace("/*ITEMS*/", json.dumps(items, ensure_ascii=False))
-          .replace("/*STROKES*/", json.dumps(strokes, ensure_ascii=False, separators=(",", ":"))))
+open(f"{OUT}/i18n.js", "w").write("const EN=" + json.dumps(I18N["exact"], ensure_ascii=False) + ";\nconst ENR="
+                                  + json.dumps(I18N["regex"], ensure_ascii=False) + ".map(([a,b])=>[new RegExp('^'+a+'$'),b]);\n")
+out = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", icon, open("app.html").read())
 open(f"{OUT}/index.html", "w").write(out)
 print(len(glyphs), "clés avec formes anciennes ·", sum(1 for i in items if i.get("e")), "étymologies ·", round(os.path.getsize(f"{OUT}/glyphs.json")/1024), "Ko de glyphes")
 print(len(items), "clés · audio manquant (voix de synthèse) :", "".join(missing_audio) or "aucun")
