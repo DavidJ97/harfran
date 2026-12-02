@@ -110,6 +110,7 @@ Forme reprise de Pandao, champs traduits sous la forme `{"fr": "...", "en": "...
 | `fil.json` | `[{id, era, title, who, ...}]` | `data/fil-du-temps.json` |
 | `pieges.json` | `[{id, faux, juste, regle, pourquoi, jeu}]` ; `id` = numéro du catalogue | nouveau |
 | `culture.json` | `[{id, theme, titre, fait, usage, sources}]` ; faits et usages, sans prise de parti | nouveau |
+| `accent.json` | `[{id, mot, regle, api_ref, api_qc, diff, explique, audio_ref, audio_qc, ancres}]` ; contrastes d'accent (voir `docs/ACCENT.md`) | nouveau (pack qc) |
 | `jeux/<jeu>.json` | `{regle, moteur, niveaux:[{phrases:[{bon, pieges}]}]}` | nouveau |
 
 ### 2.5 Migration de `data/` (étape 4, faite)

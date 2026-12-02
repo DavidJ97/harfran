@@ -69,6 +69,7 @@ Stack : Capacitor + Ionic, un seul `app.html`, Supabase (comptes), Chart.js. Ide
 | [docs/JURIDIQUE.md](docs/JURIDIQUE.md) | Loi 25, stores, licences, marque |
 | [docs/BUDGET.md](docs/BUDGET.md) | Coût total année 1, revenus nets, durée |
 | [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md) | Communiqué, FAQ, canaux, calendrier |
+| [docs/ACCENT.md](docs/ACCENT.md) | Module « Comprendre l'accent » (API, écoute France/Québec, comparaison avec la langue de l'apprenant) |
 | [docs/LEARNINGS.md](docs/LEARNINGS.md) | Leçons apprises en cours de route |
 | [docs/inventaire.md](docs/inventaire.md) | Code chinois à sortir du moteur |
 
