@@ -56,6 +56,13 @@ Statuts : **Acceptée** · **Ouverte** (à trancher) · **Remplacée par D-xx**.
 - **Choix** : brouillon par IA, relecture par un locuteur natif, validation par un traducteur professionnel quand une subvention le permet, puis signalements dans l'app.
 - **Conséquence** : aucun texte ne sort sans relecture native ; table `signalements`.
 
+### D-15 — Protection contre la décompilation · Acceptée
+- **Contexte** : une app Capacitor envoie tout son code HTML/JS sur l'appareil. On ne peut pas la rendre indécompilable ; on peut seulement élever la barrière et pouvoir prouver une copie.
+- **Choix** : option de build `--protege` (javascript-obfuscator, MIT), **désactivée par défaut**. Elle brouille seulement le moteur (`selfDefending` : casse si on reformate ; `debugProtection` : fige si on ouvre les outils de dev ; tableau de chaînes en base64). `renameGlobals=false` pour ne pas casser les liens vers `ITEMS`, `EN`, `HanziWriter`. Filigrane en deux couches : une signature cachée dans le tableau de chaînes, un marqueur lisible en commentaire.
+- **Raison** : on développe et on publie en ligne sur la version lisible (déboguable) ; on brouille seulement le build envoyé aux stores. Le vrai rempart reste le **contenu** (unique, relu, daté par Git) et le **droit d'auteur**, pas le moteur.
+- **Refusé** : tout « piège » qui attaque ou abîme la machine de qui décompile — ce serait du code malveillant, interdit sur les stores.
+- **Conséquence** : `www/` du repo reste la version lisible ; le build des stores se fait avec `--protege`.
+
 ---
 
 ### D-11 — Paiements · Ouverte

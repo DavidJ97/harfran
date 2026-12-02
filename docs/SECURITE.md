@@ -67,3 +67,20 @@ Particularité du public : des immigrants et des candidats à l'immigration. On 
 - [ ] Aucun secret dans le diff (`git grep -i "service_role\|secret\|password"`)
 - [ ] Suppression du compte testée de bout en bout
 - [ ] Fiches de confidentialité Apple et Google à jour
+- [ ] Build des stores fait avec `--protege` (voir §8)
+
+## 8. Protection du code (anti-décompilation)
+
+À retenir : une app Capacitor envoie tout son code sur l'appareil. **Aucune technique ne la rend indécompilable** ; on élève la barrière et on se donne de quoi prouver une copie. Le vrai rempart, c'est le contenu (unique, relu, daté par Git) et le droit d'auteur.
+
+| Mesure | Ce que ça fait | Limite |
+| --- | --- | --- |
+| `build.py --pack <code> --protege` | Brouille le moteur : `selfDefending` (casse si on reformate), `debugProtection` (fige si on ouvre les outils de dev), chaînes en base64 | Ralentit un peu, grossit le fichier ; un expert déterminé lit quand même la logique |
+| Filigrane | Signature cachée dans le code + marqueur lisible + `build-sig.txt` | Sert de preuve, n'empêche rien |
+| Droit d'auteur + Git | Date et prouve la paternité du contenu | Recours légal, pas technique |
+
+Règles :
+- On développe et on publie en ligne sur la version **lisible** ; `--protege` seulement pour le build des stores.
+- `--protege` est **désactivé par défaut** : sans lui, `www/` reste identique (test de non-régression).
+- **Jamais** de piège qui attaque la machine de qui décompile : ce serait du code malveillant (D-15).
+- Ne jamais compter sur le brouillage pour cacher un secret (clé, mot de passe) : un secret dans le code reste lisible même brouillé.

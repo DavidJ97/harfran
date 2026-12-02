@@ -14,12 +14,14 @@ Sources (all existing open projects, nothing redrawn by hand):
 
 usage: python3 build.py --pack zh   (chemins des sources : packs/<code>/pack.json > sources, dans le dossier sources/)
 """
-import json, os, re, shutil, subprocess, sys, unicodedata
+import json, os, re, shutil, subprocess, sys, unicodedata, hashlib, tempfile
 
 import argparse
 ap = argparse.ArgumentParser()
 ap.add_argument("--pack", required=True)
 ap.add_argument("--sources", default="sources")
+ap.add_argument("--protege", action="store_true",
+                help="brouille le moteur et ajoute un filigrane (seulement pour le build envoyé aux stores)")
 A = ap.parse_args()
 PACK = json.load(open(f"packs/{A.pack}/pack.json", encoding="utf-8"))
 SRC = {k: os.path.join(A.sources, v) for k, v in PACK["sources"].items()}
@@ -150,6 +152,40 @@ I18N = json.load(open("i18n/en.json", encoding="utf-8"))
 open(f"{OUT}/i18n.js", "w").write("const EN=" + json.dumps(I18N["exact"], ensure_ascii=False) + ";\nconst ENR="
                                   + json.dumps(I18N["regex"], ensure_ascii=False) + ".map(([a,b])=>[new RegExp('^'+a+'$'),b]);\n")
 out = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", icon, open("app.html").read())
+
+
+def protege(js):
+    """Brouille le moteur avec javascript-obfuscator (MIT).
+    selfDefending : le code se casse si on le reformate pour le lire.
+    debugProtection : il se fige si on ouvre les outils de développement.
+    renameGlobals=false : on NE renomme PAS ITEMS, STROKES, EN, HanziWriter… (définis dans les autres <script>)."""
+    cfg = {"compact": True, "selfDefending": True,
+           "debugProtection": True, "debugProtectionInterval": 2000,
+           "stringArray": True, "stringArrayEncoding": ["base64"], "stringArrayThreshold": 0.75,
+           "identifierNamesGenerator": "hexadecimal", "renameGlobals": False,
+           "simplify": True, "numbersToExpressions": True, "seed": 1, "target": "browser"}
+    with tempfile.TemporaryDirectory() as d:
+        i, o, c = f"{d}/in.js", f"{d}/out.js", f"{d}/cfg.json"
+        open(i, "w").write(js); open(c, "w").write(json.dumps(cfg))
+        subprocess.run(["node_modules/.bin/javascript-obfuscator", i, "--output", o, "--config", c], check=True)
+        return open(o).read()
+
+
+if A.protege:
+    # filigrane : signature déterministe, connue de nous seuls (phrase secrète en préimage).
+    # Si on la retrouve dans une autre app, c'est une copie → preuve pour une plainte en droit d'auteur.
+    sig = hashlib.sha256(f"harfran-spiralia-{A.pack}".encode()).hexdigest()[:16]
+    i = out.index("const IC=")
+    s = out.rindex("<script>", 0, i) + len("<script>")
+    e = out.index("</script>", i)
+    # deux couches : la chaîne _HSIG est dissoute dans le tableau brouillé (cachée),
+    # le commentaire final est lisible (leurre + vérifiable d'un simple grep).
+    brouille = protege(f'const _HSIG="HARFRAN::SPIRALIA::{sig}";\n' + out[s:e])
+    out = out[:s] + brouille + f"\n/* HARFRAN::SPIRALIA::{sig} © Spiralia */" + out[e:]
+    open(f"{OUT}/build-sig.txt", "w").write(
+        f"Harfran © Spiralia (Montréal). Pack {A.pack}. Signature {sig}.\n"
+        "Code du moteur brouillé (javascript-obfuscator). Le contenu reste lisible : il est protégé par le droit d'auteur et le filigrane ci-dessus.\n")
+    print("moteur brouillé · filigrane", sig)
 open(f"{OUT}/index.html", "w").write(out)
 print(len(glyphs), "clés avec formes anciennes ·", sum(1 for i in items if i.get("e")), "étymologies ·", round(os.path.getsize(f"{OUT}/glyphs.json")/1024), "Ko de glyphes")
 print(len(items), "clés · audio manquant (voix de synthèse) :", "".join(missing_audio) or "aucun")

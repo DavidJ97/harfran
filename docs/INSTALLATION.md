@@ -56,6 +56,15 @@ python3 build.py --pack zh     # Pandao ; chemins lus dans packs/zh/pack.json > 
 python3 build.py --pack qc     # Harfran (quand le pack existera)
 ```
 
+Build protégé pour les stores (brouille le moteur + filigrane, voir `docs/SECURITE.md` §8) :
+
+```bash
+npm install                    # installe javascript-obfuscator (dépendance de dev)
+python3 build.py --pack qc --protege
+```
+
+On développe et on publie en ligne sur le build **sans** `--protege` (lisible, déboguable). On n'utilise `--protege` que pour le `.aab`/`.ipa` envoyé aux stores.
+
 Ce que produit le build : `www/index.html` (le moteur seul), `www/pack.js` (données du pack), `www/lib/pack-lib.js` (bibliothèques propres au pack), `www/i18n.js` (traductions).
 
 ## 5. Vérifier

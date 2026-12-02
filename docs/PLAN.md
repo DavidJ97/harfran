@@ -19,6 +19,8 @@ Cahier des charges (exigences, lots de travail, recette) : https://claude.ai/art
 ## Version minimale à tester (après phase 1)
 Pack `qc` pour francophones : 600 mots, 3 textes, API, Mon histoire, série au micro → 10 à 20 testeurs pendant 2 semaines. Critère : ils reviennent d'eux-mêmes chaque jour.
 
+Le build envoyé aux stores se fait avec `python3 build.py --pack <code> --protege` (moteur brouillé + filigrane ; voir `docs/DECISIONS.md` D-15 et `docs/SECURITE.md` §8). Le développement et le preview en ligne restent sur la version lisible.
+
 ## Phases suivantes
 | Phase | Contenu | Durée |
 | --- | --- | --- |
