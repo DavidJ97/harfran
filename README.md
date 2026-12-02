@@ -38,7 +38,7 @@ app.html          moteur (écrans, logique) — aucun contenu de langue
 build.py          build.py --pack <code>  →  www/
 modules/zh.*      propre au chinois (tracés, pinyin, tons, glyphes)
 packs/<code>/     pack.json, mots.json, textes/, histoire.json, vrai.json, fil.json, pieges.json, i18n.json, audio/
-docs/             PLAN.md (phases), inventaire.md (code chinois à sortir)
+docs/             documentation du projet (voir ci-dessous)
 ```
 `pack.json` : code, langue d'interface, sens d'écriture, langue du micro (`fr-CA`), modules. L'app charge seulement le pack choisi.
 Stack : Capacitor + Ionic, un seul `app.html`, Supabase (comptes), Chart.js. Identifiant : `com.spiralia.harfran`.
@@ -56,6 +56,21 @@ Stack : Capacitor + Ionic, un seul `app.html`, Supabase (comptes), Chart.js. Ide
 | Images | Fluent Emoji, Lucide | MIT, ISC |
 
 `fr_QC.txt` est expérimental (ex. « fête » → /fat/) : corriger les règles par script, puis relecture québécoise.
+
+## Documentation
+| Fichier | Contenu |
+| --- | --- |
+| [docs/PLAN.md](docs/PLAN.md) | Phases et avancement |
+| [docs/DONNEES.md](docs/DONNEES.md) | Format des packs, progression, tables Supabase |
+| [docs/INSTALLATION.md](docs/INSTALLATION.md) | Outils, versions, build, tests |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Décisions d'architecture (acceptées et ouvertes) |
+| [docs/ECRANS.md](docs/ECRANS.md) | Écrans, parcours, états, accessibilité |
+| [docs/SECURITE.md](docs/SECURITE.md) | Menaces, règles de code, dépendances, incidents |
+| [docs/JURIDIQUE.md](docs/JURIDIQUE.md) | Loi 25, stores, licences, marque |
+| [docs/BUDGET.md](docs/BUDGET.md) | Coût total année 1, revenus nets, durée |
+| [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md) | Communiqué, FAQ, canaux, calendrier |
+| [docs/LEARNINGS.md](docs/LEARNINGS.md) | Leçons apprises en cours de route |
+| [docs/inventaire.md](docs/inventaire.md) | Code chinois à sortir du moteur |
 
 ## Contenu : la chaîne
 IA (premier jet) → relecture par un locuteur natif (obligatoire) → traducteurs pros (avec subventions) → signalement des fautes dans l'app.

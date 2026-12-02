@@ -22,4 +22,4 @@
 - Chaque source citée dans l'écran Crédits.
 
 ## Avancement
-Voir `docs/PLAN.md`.
+Voir `docs/PLAN.md`. Avant de toucher à l'architecture : lire `docs/DECISIONS.md` et `docs/DONNEES.md`. Après une erreur ou une surprise : ajouter une ligne à `docs/LEARNINGS.md`.
