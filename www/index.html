@@ -311,14 +311,33 @@ select option{color:#111}
 .rows{margin:0 -16px -16px;border-top:1px solid var(--line)}.filrow>small{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}.filrow>svg.i{color:var(--mute);width:18px;height:18px}.filrow .n svg{width:18px;height:18px;color:var(--ion-color-primary)}
 .filrow.done .n{background:var(--ok);color:#fff}.filrow .t{flex:1}.filrow .t small{display:block;color:var(--mute);font-size:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Palette Harfran : bleu royal, blanc, bleu ciel, touche dorée.
+   Pilote le thème pour le pack qc (chargé par build.py au repère PACK-CSS). */
+:root{
+  --ion-color-primary:#1d4ed8;--ion-color-primary-rgb:29,78,216;
+  --ion-color-primary-contrast:#fff;--ion-color-primary-contrast-rgb:255,255,255;
+  --ion-color-primary-shade:#1a45be;--ion-color-primary-tint:#3b82f6;
+  --ion-text-color:#0f2550;--ion-text-color-rgb:15,37,80;
+  --ion-background-color:#eef4ff;--ion-background-color-rgb:238,244,255;
+  --ion-toolbar-background:#ffffff;--ion-tab-bar-background:#ffffff;
+  --surface:#ffffff;
+  --fire:#e0a526;   /* série et récompenses : doré */
+  --ice:#38bdf8;    /* bleu ciel */
+  --ok:#2b8a3e;
+}
+html.ion-palette-dark.ion-palette-dark{
+  --ion-color-primary:#5b8cff;--ion-color-primary-rgb:91,140,255;
+  --ion-color-primary-contrast:#06122e;--ion-color-primary-contrast-rgb:6,18,46;
+  --ion-color-primary-shade:#4f7ce0;--ion-color-primary-tint:#76a0ff;
+  --ion-text-color:#eaf1ff;--ion-text-color-rgb:234,241,255;
+  --ion-background-color:#071324;--ion-background-color-rgb:7,19,36;
+  --ion-toolbar-background:#0c1b30;--ion-tab-bar-background:#0c1b30;--surface:#0f2038;
+  --fire:#f0c454;--ice:#7cc4f7;
+}
+/* accents de marque : barre du haut bleu royal, liseré bleu ciel sous les cartes d'action */
+.chip.fire{color:var(--fire)}
+.glass.essc{box-shadow:inset 0 0 0 1px rgba(56,189,248,.35)}
 
-/* Propre au chinois : police des caractères Han et couleurs des cinq tons.
-   Chargé seulement par les packs dont pack.json liste "zh" dans "modules". */
-@font-face{font-family:Han;src:url(fonts/han.woff2) format("woff2");font-display:block}
-:root{--t1:#e03131;--t2:#2b8a3e;--t3:#1c7ed6;--t4:#9c36b5;--t5:#868e96}
-html.ion-palette-dark.ion-palette-dark{--t1:#ff8787;--t2:#69db7c;--t3:#74c0fc;--t4:#da77f2;--t5:#adb5bd}
-.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
-.tonebtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.tonebtn b{font-size:22px}.tonebtn small{font-size:12px;color:var(--mute);font-weight:500}
 
 </style>
 </head>
@@ -687,24 +706,6 @@ function gate(fn){const a=6+(Math.random()*4|0),b=3+(Math.random()*6|0),r=a*b;
   modal(`<h3>Demande à un parent</h3><p>Pour continuer, réponds : combien font ${a} × ${b} ?</p><div class="gate">${opts.map(v=>`<ion-button color="light" data-v="${v}">${v}</ion-button>`).join('')}</div><ion-button expand="block" color="light" data-close>Annuler</ion-button>`,
     ()=>{$('modalBox').querySelector('.gate').onclick=e=>{const btn=e.target.closest('[data-v]');if(!btn)return;closeModal();if(+btn.dataset.v===r)fn()}})}
 
-/* Propre au chinois : evolution de l'ecriture (glyphes anciens) et traces des caracteres (hanzi-writer).
-   Insere dans le moteur par build.py, seulement pour les packs qui listent le module zh. */
-/* ---------- évolution de l'écriture ---------- */
-let GLY=null;
-async function glyphs(){if(!GLY){try{GLY=await (await fetch('glyphs.json')).json()}catch(e){GLY={}}}return GLY}
-const SCRIPTS=[['oracle','Os oraculaires','vers 1200 av. J.-C.'],['bronze','Bronze','vers 1000 av. J.-C.'],['seal','Petit sceau','vers 220 av. J.-C.'],['clerical','Chancellerie','vers 100 av. J.-C.']];
-const ETYPE={pictographic:['Dessin','On a dessiné la chose elle-même.'],ideographic:['Idée','On a dessiné une idée avec des traits.'],pictophonetic:['Sens et son','Une partie donne le sens, l\'autre le son.']};
-function evoHTML(x,g){const gl=g[x.c]||{};let k=0;
-  const cards=SCRIPTS.filter(([s])=>gl[s]).map(([s,n,d])=>`<div class="glass g" style="animation-delay:${(k++)*.18}s"><div class="pic">${gl[s].svg}</div><b>${n}</b><small>${d}</small></div>`).join('')
-    +`<div class="glass g now" style="animation-delay:${k*.18}s"><div class="pic han">${x.c}</div><b>Aujourd'hui</b><small>écriture régulière</small></div>`;
-  const t=ETYPE[x.et];
-  return `<div class="evo">${cards}</div>${x.e?`<div class="glass ety">${t?`<span class="tag">${t[0]}</span>`:''}<p>${esc(x.e)}</p></div>`:''}
-    <div class="src">Formes anciennes : hanzi-glyphs-svg (os oraculaires : Li & Bian, CC BY 4.0 ; autres : CC0). Origine : Make Me a Hanzi.</div>`}
-
-function mkWriter(x,outline){const size=$('target').clientWidth||240;
-  writer=HanziWriter.create('target',x.c,{width:size,height:size,padding:size*.08,showOutline:outline,showCharacter:false,
-    strokeColor:TH().ink,radicalColor:TH().primary,outlineColor:TH().faint,drawingColor:TH().t3,highlightColor:TH().primary,drawingWidth:Math.max(8,size/16),
-    strokeAnimationSpeed:.9,delayBetweenStrokes:300,charDataLoader:(c,ok)=>ok(STROKES[c])})}
 
 
 /* ---------- prononciation : reconnaissance vocale + analyse du pinyin ---------- */
