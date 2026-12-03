@@ -339,10 +339,24 @@ html.ion-palette-dark.ion-palette-dark{
 .glass.essc{box-shadow:inset 0 0 0 1px rgba(56,189,248,.35)}
 
 /* barre d'onglets façon maquette : icônes marine, onglet actif en bleu royal souligné de doré */
-ion-tab-bar{--background:#ffffff;--border:1px solid rgba(15,37,80,.08);--color:#6b7a99;--color-selected:var(--ion-color-primary)}
+ion-tab-bar{--background:#ffffff;--border:1px solid rgba(15,37,80,.08);--color:#6b7a99;--color-selected:var(--ion-color-primary);padding-top:4px}
 ion-tab-button{position:relative}
-ion-tab-button ion-label{font-weight:600}
-ion-tab-button.tab-selected::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:26px;height:3px;border-radius:999px;background:var(--fire)}
+ion-tab-button ion-label{font-weight:600;font-size:10.5px}
+ion-tab-button.tab-selected::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:24px;height:3px;border-radius:999px;background:var(--fire)}
+
+/* en-tête : bandeau bleu marine, titre blanc, chips clairs */
+ion-toolbar{--background:linear-gradient(135deg,#1b3aa6 0%,#1d4ed8 55%,#2563eb 100%);--color:#ffffff;--border-width:0;--min-height:60px}
+ion-toolbar ion-title{font-weight:700;font-size:21px;letter-spacing:-.01em}
+ion-toolbar .chip{background:rgba(255,255,255,.18);color:#fff}
+ion-toolbar .chip.fire{color:#ffd76a}
+ion-toolbar .chip.fire.off{color:rgba(255,255,255,.6)}
+ion-toolbar .chip.star{color:#fff}
+ion-toolbar .chip.star svg{fill:#ffd76a;stroke:#ffd76a}
+
+/* cartes : ombres douces et coins arrondis façon maquette */
+.glass{box-shadow:0 2px 14px rgba(15,37,80,.07);border-radius:16px}
+.glass.stat,.glass.big-card,.glass.chartbox,.glass.credits,.glass.list{box-shadow:0 4px 18px rgba(15,37,80,.08)}
+.sec{letter-spacing:.04em;color:#6b7a99}
 
 
 </style>
@@ -509,15 +523,26 @@ ion-tab-button.tab-selected::after{content:"";position:absolute;left:50%;bottom:
       Enregistrements : phrases hsk-sentences-audio (CC BY-SA 4.0) ; mots audio-cmn, voix de Yue Tan, Shtooka (CC BY-SA).
     </div>
   </section>
+
+  <section id="v-parcours" class="hidden">
+    <div class="glass" style="padding:20px"><h3 style="margin:0 0 6px">Parcours</h3><p class="note" style="margin:0">Le parcours structuré par niveaux arrive bientôt. En attendant, commence par l'écran <b>Aujourd'hui</b>.</p></div>
+  </section>
+  <section id="v-motsdici" class="hidden">
+    <div class="glass" style="padding:20px"><h3 style="margin:0 0 6px">Mots d'ici</h3><p class="note" style="margin:0">Ta collection de mots et d'expressions du Québec arrive bientôt.</p></div>
+  </section>
+  <section id="v-defis" class="hidden">
+    <div class="glass" style="padding:20px"><h3 style="margin:0 0 6px">Défis</h3><p class="note" style="margin:0">Le défi des 600 et les défis entre amis arrivent bientôt.</p></div>
+  </section>
 </main>
 </ion-content>
 <ion-footer>
 <ion-tab-bar id="tabs">
   <ion-tab-button class="tab" tab="learn" data-v="learn" selected><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><ion-label>Aujourd'hui</ion-label></ion-tab-button>
-  <ion-tab-button class="tab" tab="listen" data-v="listen"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /> </svg><ion-label>Écouter</ion-label></ion-tab-button>
-  <ion-tab-button class="tab" tab="review" data-v="review"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg><ion-label>Réviser</ion-label><ion-badge class="hidden" id="dueDot"></ion-badge></ion-tab-button>
+  <ion-tab-button class="tab" tab="parcours" data-v="parcours"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /> </svg><ion-label>Parcours</ion-label></ion-tab-button>
+  <ion-tab-button class="tab" tab="motsdici" data-v="motsdici"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 7h-3a2 2 0 0 1-2-2V2" /> <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" /> <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" /> </svg><ion-label>Mots d'ici</ion-label></ion-tab-button>
   <ion-tab-button class="tab" tab="streak" data-v="streak"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /> </svg><ion-label>Progrès</ion-label></ion-tab-button>
-  <ion-tab-button class="tab" tab="settings" data-v="settings"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <circle cx="12" cy="10" r="3" /> <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" /> </svg><ion-label>Profil</ion-label></ion-tab-button>
+  <ion-tab-button class="tab" tab="defis" data-v="defis"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg><ion-label>Défis</ion-label></ion-tab-button>
+  <ion-tab-button class="tab" tab="settings" data-v="settings"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <circle cx="12" cy="10" r="3" /> <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" /> </svg><ion-label>Profil</ion-label><ion-badge class="hidden" id="dueDot"></ion-badge></ion-tab-button>
 </ion-tab-bar>
 </ion-footer>
 </div>
@@ -618,8 +643,8 @@ function speak(c){sayW(c)}
 
 /* navigation */
 let view='learn';
-const TITLES={learn:'Apprendre',listen:'Écouter et lire',review:'Réviser',streak:'Mon progrès',settings:'Réglages'};
-function go(v){view=v;['learn','listen','review','streak','settings'].forEach(k=>$('v-'+k).classList.toggle('hidden',k!==v));
+const TITLES={learn:'Aujourd\'hui',parcours:'Parcours',motsdici:'Mots d\'ici',streak:'Mon progrès',defis:'Défis',settings:'Profil',listen:'Écouter et lire',review:'Réviser'};
+function go(v){view=v;['learn','parcours','motsdici','streak','defis','settings','listen','review'].forEach(k=>$('v-'+k).classList.toggle('hidden',k!==v));
   document.querySelectorAll('.tab').forEach(t=>t.selected=t.dataset.v===v);$('title').textContent=TITLES[v];try{$('content').scrollToTop()}catch(e){}render()}
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){haptic();go(t.dataset.v)}};
 $('chipStreak').onclick=()=>go('streak');
@@ -628,7 +653,7 @@ function render(){
   $('streakN').textContent=liveStreak();$('chipStreak').classList.toggle('off',!doneToday());
   $('starsN').textContent=Object.keys(S.learned).length;
   const d=due().length+dueW().length+dueP().length;$('dueDot').textContent=d;$('dueDot').classList.toggle('hidden',!d);
-  ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings})[view]()}
+  ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings,parcours:()=>{},motsdici:()=>{},defis:()=>{}})[view]()}
 
 function renderLearn(){renderHsk().then(renderV3);renderFil();renderStoryCard();renderTexts();renderToday();
   {const D=Object.assign({best:0,today:{}},S.d600||{}),t=D.today&&D.today[dkey()];$('d600P').textContent=t!=null?T("Aujourd'hui {n} · record {b}",{n:t,b:D.best}):T("Record {b} · pas encore joué aujourd'hui",{b:D.best})}
