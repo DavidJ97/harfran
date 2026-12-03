@@ -168,7 +168,8 @@ out = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", icon, open("app.html").read())
 # Le moteur (app.html) ne contient que les repères /*MODULES-CSS*/ et /*MODULES-JS*/.
 mod_css = "".join(open(f"modules/{m}.css", encoding="utf-8").read() for m in PACK.get("modules", []) if os.path.exists(f"modules/{m}.css"))
 mod_js = "".join(open(f"modules/{m}.js", encoding="utf-8").read() for m in PACK.get("modules", []) if os.path.exists(f"modules/{m}.js"))
-out = out.replace("/*MODULES-CSS*/", mod_css).replace("/*MODULES-JS*/", mod_js)
+pack_css = open(f"packs/{A.pack}/theme.css", encoding="utf-8").read() if os.path.exists(f"packs/{A.pack}/theme.css") else ""
+out = out.replace("/*PACK-CSS*/", pack_css).replace("/*MODULES-CSS*/", mod_css).replace("/*MODULES-JS*/", mod_js)
 
 
 def protege(js):
