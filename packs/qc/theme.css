@@ -24,3 +24,9 @@ html.ion-palette-dark.ion-palette-dark{
 /* accents de marque : barre du haut bleu royal, liseré bleu ciel sous les cartes d'action */
 .chip.fire{color:var(--fire)}
 .glass.essc{box-shadow:inset 0 0 0 1px rgba(56,189,248,.35)}
+
+/* barre d'onglets façon maquette : icônes marine, onglet actif en bleu royal souligné de doré */
+ion-tab-bar{--background:#ffffff;--border:1px solid rgba(15,37,80,.08);--color:#6b7a99;--color-selected:var(--ion-color-primary)}
+ion-tab-button{position:relative}
+ion-tab-button ion-label{font-weight:600}
+ion-tab-button.tab-selected::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:26px;height:3px;border-radius:999px;background:var(--fire)}
