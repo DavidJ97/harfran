@@ -643,6 +643,7 @@ function speak(c){sayW(c)}
 
 /* navigation */
 let view='learn';
+const LATIN=typeof pinyinPro==='undefined';   // pack latin (français) : pas de pinyin → comparaison de texte
 const TITLES={learn:'Aujourd\'hui',parcours:'Parcours',motsdici:'Mots d\'ici',streak:'Mon progrès',defis:'Défis',settings:'Profil',listen:'Écouter et lire',review:'Réviser'};
 function go(v){view=v;['learn','parcours','motsdici','streak','defis','settings','listen','review'].forEach(k=>$('v-'+k).classList.toggle('hidden',k!==v));
   document.querySelectorAll('.tab').forEach(t=>t.selected=t.dataset.v===v);$('title').textContent=TITLES[v];try{$('content').scrollToTop()}catch(e){}render()}
@@ -1512,11 +1513,26 @@ async function renderToday(){const TD=await txData();if(!TD.length)return;S.read
   $('tdRev').onclick=()=>{haptic();if(dueN)startReview();else go('review')}}
 const toneSyl=t=>pinyinPro.pinyin(t.replace(/[^㐀-鿿]/g,''),{type:'array',toneType:'num'}).map(x=>/\d$/.test(x)?x:x+'5');
 /* phrase par phrase : la phrase dite doit avoir exactement les mêmes syllables et les mêmes tons */
-async function startRead(n){const TD=await txData(),t=TD[n-1];if(!t)return;await hskData();
-  const parts=[];t.lines.forEach(l=>l.zh.split(/(?<=[。！？])/).map(x=>x.replace(/[“”‘’「」]/g,'').trim()).filter(x=>/[㐀-鿿]/.test(x)).forEach(x=>parts.push(x)));
+async function startRead(n){const TD=await txData(),t=TD[n-1];if(!t)return;
+  const parts=[];
+  if(LATIN){t.lines.forEach(l=>l.zh.split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(x=>/[a-zà-ÿ]/i.test(x)).forEach(x=>parts.push(x)));}
+  else{await hskData();t.lines.forEach(l=>l.zh.split(/(?<=[。！？])/).map(x=>x.replace(/[“”‘’「」]/g,'').trim()).filter(x=>/[㐀-鿿]/.test(x)).forEach(x=>parts.push(x)));}
   mode='read';curRead={n,parts};Q=parts.map((z,i)=>({t:'say',x:{c:'r'+i},z,i}));begin()}
 let curRead=null;
-MSTEP.say=(q,B)=>{const target=toneSyl(q.z),py=pinyinPro.pinyin(q.z.replace(/[^㐀-鿿，、]/g,''));
+const sayLatin=(q,B)=>{
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean);
+  const target=norm(q.z);
+  const draw=(res)=>{B.innerHTML=kind(IC.mic,T('Lecture à voix haute · {i} / {n}',{i:q.i+1,n:curRead.parts.length}))+`<div class="glass saybox"><div class="zh" style="font-size:22px;line-height:1.4">${esc(q.z)}</div>${res||''}</div>
+    <button class="mic" id="rMic" aria-label="${T('Parler')}">${IC.mic}</button><p class="mic-l" id="rMsg">${canSpeak()?T('Touche le micro et lis la phrase.'):T('La reconnaissance vocale n\'est pas disponible ici. Ouvre l\'app sur ton téléphone ou dans Chrome.')}</p>`;
+    $('rMic').onclick=go1};
+  const go1=async()=>{if(!canSpeak())return;const m=$('rMic');m.classList.add('on');$('rMsg').textContent=T('Je t\'écoute…');let matches=[];
+    try{matches=await listen(Math.max(5000,q.z.length*120))}catch(e){matches=[]}m.classList.remove('on');
+    let best=null;for(const h of matches){const hw=norm(h),hit=target.filter(w=>hw.includes(w)).length;if(!best||hit>best.hit)best={hw,hit,h}}
+    if(best&&best.hit>=Math.ceil(target.length*0.8)){sfx.ok();haptic('ok');firstOk++;qi++;setTimeout(step,500);draw(`<p style="color:var(--ok);font-weight:600;margin:10px 0 0">${T('Parfait')}</p>`);return}
+    sfx.no&&sfx.no();haptic('no');const hw=best?best.hw:[];
+    draw(`<div class="sylr">${target.map(w=>`<span class="${hw.includes(w)?'y':'n'}">${esc(w)}</span>`).join(' ')}</div><p class="meta" style="margin:8px 0 0">${best?T('Entendu')+' : '+esc(best.h):T('Je n\'ai rien entendu.')} · ${T('Recommence la phrase.')}</p>`)};
+  draw();foot(`<ion-button expand="block" color="light" id="rListen">${IC.vol} ${T('Écouter le modèle')}</ion-button>`);$('rListen').onclick=()=>tts(q.z,.8)};
+MSTEP.say=(q,B)=>{if(LATIN)return sayLatin(q,B);const target=toneSyl(q.z),py=pinyinPro.pinyin(q.z.replace(/[^㐀-鿿，、]/g,''));
   const draw=(res)=>{B.innerHTML=kind(IC.mic,T('Lecture à voix haute · {i} / {n}',{i:q.i+1,n:curRead.parts.length}))+`<div class="glass saybox"><div class="py" style="font-size:16px;margin:0 0 6px">${colorPy(py)}</div><div class="zh">${colorHz(q.z)}</div>${res||''}</div>
     <button class="mic" id="rMic" aria-label="${T('Parler')}">${IC.mic}</button><p class="mic-l" id="rMsg">${canSpeak()?T('Touche le micro et lis la phrase.'):T('La reconnaissance vocale n\'est pas disponible ici. Ouvre l\'app sur ton téléphone ou dans Chrome.')}</p>`;
     $('rMic').onclick=go1};

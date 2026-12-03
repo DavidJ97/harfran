@@ -1,0 +1,14 @@
+[
+  {
+    "n": 1,
+    "zh": "Au dépanneur",
+    "fr": "Au dépanneur",
+    "en": "At the corner store",
+    "file": "",
+    "lines": [
+      {"id": "t1-0", "zh": "Bonjour, je voudrais un café.", "py": "", "tk": [], "fr": "Hi, I'd like a coffee.", "en": "Hi, I'd like a coffee.", "a": [0, 0]},
+      {"id": "t1-1", "zh": "Il fait froid aujourd'hui.", "py": "", "tk": [], "fr": "It's cold today.", "en": "It's cold today.", "a": [0, 0]},
+      {"id": "t1-2", "zh": "Merci beaucoup, bonne journée.", "py": "", "tk": [], "fr": "Thanks a lot, have a good day.", "en": "Thanks a lot, have a good day.", "a": [0, 0]}
+    ]
+  }
+]
