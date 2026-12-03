@@ -320,7 +320,7 @@ select option{color:#111}
 <div class="ion-page">
 <ion-header>
   <ion-toolbar>
-    <ion-title id="title">Apprendre</ion-title>
+    <ion-title id="title">Aujourd'hui</ion-title>
     <ion-buttons slot="end">
       <button class="chip fire" id="chipStreak" aria-label="Série">{{i:flame}}<span id="streakN">0</span></button>
       <span class="chip star" aria-label="Mots et clés appris">{{i:star}}<span id="starsN">0</span></span>
@@ -1457,14 +1457,16 @@ async function renderToday(){const TD=await txData();if(!TD.length)return;S.read
   const t=dkey(),log=S.readLog[t],n=log?log.n:(S.readNext||1),tx0=TD[n-1]||TD[0],D=S.d600||{},played=D.today&&D.today[t]!=null,story=(S.story||[]).includes(t);
   const dueN=due().length+dueW().length+dueP().length;
   let k=0;const row=(id,ok,must,title,sub)=>(k++,`<button class="filrow${ok?' done':''}${must&&!ok?' must':''}" id="${id}"><span class="n">${ok?IC.check:k}</span><span class="t">${title}<small>${sub}</small></span>${IC.next}</button>`);
-  $('todayList').innerHTML=row('tdRead',!!log,true,T('Lire un texte à voix haute'),`${T('Texte')} ${tx0.n} · <span style="font-family:var(--han)">${esc(tx0.zh)}</span> · ${log?T('lu sans faute'):T('obligatoire pour la série')}`)
-    +row('td600',played,false,T('Défi des 600 caractères'),played?T("Aujourd'hui {n} · record {b}",{n:D.today[t],b:D.best||0}):T('Record {b}',{b:D.best||0}))
+  $('todayList').innerHTML=row('tdRead',!!log,true,T('Lire un texte à voix haute'),`${T('Texte')} ${tx0.n} · ${LATIN?esc(tx0.zh):`<span style="font-family:var(--han)">${esc(tx0.zh)}</span>`} · ${log?T('lu sans faute'):T('obligatoire pour la série')}`)
+    +(LATIN?'':row('td600',played,false,T('Défi des 600 caractères'),played?T("Aujourd'hui {n} · record {b}",{n:D.today[t],b:D.best||0}):T('Record {b}',{b:D.best||0}))
     +row('tdStory',story,false,T('Réciter mon histoire'),T('Ta conversation, en entier'))
-    +row('tdRev',!dueN,false,T('Révisions'),dueN?T('{n} à revoir',{n:dueN}):T('Rien à revoir'));
+    +row('tdRev',!dueN,false,T('Révisions'),dueN?T('{n} à revoir',{n:dueN}):T('Rien à revoir')));
   $('tbStreak').textContent=T('Série : {n} j',{n:S.streak.n});
   $('tbNote').textContent=log?T('Série gardée aujourd\'hui. Le reste est en bonus.'):T('Ta série n\'avance que si tu lis le texte du jour en entier, au micro, sans faute.');
-  $('tdRead').onclick=()=>{haptic();startRead(tx0.n)};$('td600').onclick=()=>{haptic();start600()};$('tdStory').onclick=()=>{haptic();openStory()};
-  $('tdRev').onclick=()=>{haptic();if(dueN)startReview();else go('review')}}
+  $('tdRead').onclick=()=>{haptic();startRead(tx0.n)};
+  {const e=$('td600');if(e)e.onclick=()=>{haptic();start600()}}
+  {const e=$('tdStory');if(e)e.onclick=()=>{haptic();openStory()}}
+  {const e=$('tdRev');if(e)e.onclick=()=>{haptic();if(dueN)startReview();else go('review')}}}
 const toneSyl=t=>pinyinPro.pinyin(t.replace(/[^㐀-鿿]/g,''),{type:'array',toneType:'num'}).map(x=>/\d$/.test(x)?x:x+'5');
 /* phrase par phrase : la phrase dite doit avoir exactement les mêmes syllables et les mêmes tons */
 async function startRead(n){const TD=await txData(),t=TD[n-1];if(!t)return;

@@ -10,5 +10,29 @@
       {"id": "t1-1", "zh": "Il fait froid aujourd'hui.", "py": "", "tk": [], "fr": "It's cold today.", "en": "It's cold today.", "a": [0, 0]},
       {"id": "t1-2", "zh": "Merci beaucoup, bonne journée.", "py": "", "tk": [], "fr": "Thanks a lot, have a good day.", "en": "Thanks a lot, have a good day.", "a": [0, 0]}
     ]
+  },
+  {
+    "n": 2,
+    "zh": "Dans l'autobus",
+    "fr": "Dans l'autobus",
+    "en": "On the bus",
+    "file": "",
+    "lines": [
+      {"id": "t2-0", "zh": "Est-ce que cet autobus va au centre-ville ?", "py": "", "tk": [], "fr": "Does this bus go downtown?", "en": "Does this bus go downtown?", "a": [0, 0]},
+      {"id": "t2-1", "zh": "Oui, descendez au prochain arrêt.", "py": "", "tk": [], "fr": "Yes, get off at the next stop.", "en": "Yes, get off at the next stop.", "a": [0, 0]},
+      {"id": "t2-2", "zh": "Parfait, merci de votre aide.", "py": "", "tk": [], "fr": "Perfect, thanks for your help.", "en": "Perfect, thanks for your help.", "a": [0, 0]}
+    ]
+  },
+  {
+    "n": 3,
+    "zh": "À l'épicerie",
+    "fr": "À l'épicerie",
+    "en": "At the grocery store",
+    "file": "",
+    "lines": [
+      {"id": "t3-0", "zh": "Où est-ce que je peux trouver le pain ?", "py": "", "tk": [], "fr": "Where can I find the bread?", "en": "Where can I find the bread?", "a": [0, 0]},
+      {"id": "t3-1", "zh": "C'est au fond du magasin, à gauche.", "py": "", "tk": [], "fr": "It's at the back of the store, on the left.", "en": "It's at the back of the store, on the left.", "a": [0, 0]},
+      {"id": "t3-2", "zh": "Est-ce que vous payez comptant ou par carte ?", "py": "", "tk": [], "fr": "Are you paying cash or by card?", "en": "Are you paying cash or by card?", "a": [0, 0]}
+    ]
   }
 ]
