@@ -85,3 +85,10 @@ Statuts : **Acceptée** · **Ouverte** (à trancher) · **Remplacée par D-xx**.
 - **Deux séparations à ne pas confondre** : la **langue enseignée** (le contenu : mots, textes, culture, sacres) est le **français du Québec** dans le pack `qc` — ça, c'est acquis. Le **dialecte de l'interface** (les boutons, les menus) est une autre question.
 - **Ma recommandation** : garder l'interface en **français standard clair** (compris par tous les immigrants, dont ceux qui ont appris le français standard à l'étranger ; et le pack `zh` reste intact), et mettre le québécois là où il compte : le **contenu**. Si on veut quand même une interface québécoise, on l'ajoute comme une « langue » de plus : `i18n/fr-ca.json` qui traduit les clés standard → québécois, choisie dans les réglages — sans toucher au moteur.
 - **À trancher avant** : écriture du pack `qc` (étape 9).
+
+### D-00 — Principe directeur du projet · Acceptée
+*(numéroté D-00 parce qu'il prime sur tous les autres.)*
+- **But** : l'app doit faire **apprendre pour vrai** — surtout **parler et comprendre vite** — pas retenir les gens des années sans qu'ils sachent dire une phrase (le reproche fait à Duolingo).
+- **Le test qui tranche toute fonctionnalité** : *est-ce que ça fait mieux comprendre ou mieux parler ?* Si non, ça ne rentre pas. Duolingo ajoute ce qui **retient** ; Harfran ajoute ce qui fait **apprendre**. (Même esprit que « rien ne récompense une action qui ne fait pas apprendre ».)
+- **Conséquences concrètes déjà en place** : on **parle au micro dès la 1re leçon** (lire une phrase, dire un mot), pas après des mois de petits jeux ; les mots les **plus fréquents d'abord** ; le sens par **image** (universelle, 20 langues), la structure par **franc-darin**, le découpage par le **pourquoi-à-la-racine** (montrer comment l'autre pense : « j'ai 25 ans » vs « I am 25 »).
+- **Posture** : les différences entre langues (couleurs, aspect, « j'ai/je suis 25 ans ») ne sont pas une barrière mais le **meilleur contenu à montrer** — explicables, et montrables par image.
