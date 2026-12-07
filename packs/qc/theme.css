@@ -1,75 +1,77 @@
-/* Design Harfran — bleu royal, blanc, bleu ciel, doré. Pack qc. */
+/* Hallmark restyle · Harfran pack qc · brand kept (bleu royal), accent as signal,
+   flat surfaces, hairline ladder, labels in body face. Engine untouched. */
 :root{
   --ion-color-primary:#1d4ed8;--ion-color-primary-rgb:29,78,216;
   --ion-color-primary-contrast:#fff;--ion-color-primary-contrast-rgb:255,255,255;
   --ion-color-primary-shade:#1a45be;--ion-color-primary-tint:#3b82f6;
-  --ion-text-color:#0f2550;--ion-text-color-rgb:15,37,80;
-  --ion-background-color:#e9f0fb;--ion-background-color-rgb:233,240,251;
-  --ion-toolbar-background:transparent;--ion-tab-bar-background:#ffffff;
-  --surface:#ffffff;--r:18px;
-  --fire:#e0a526;--ice:#38bdf8;--ok:#2b8a3e;
+  --ion-text-color:#16233f;--ion-text-color-rgb:22,35,63;
+  --ion-background-color:#f7f8fa;--ion-background-color-rgb:247,248,250;
+  --ion-toolbar-background:#1d4ed8;--ion-tab-bar-background:#ffffff;
+  --surface:#ffffff;--r:16px;
+  --line:rgba(22,35,63,.10);--mute:#6b7691;
+  --fire:#e0922a;--ice:#38bdf8;--ok:#1f9d57;
 }
 html.ion-palette-dark.ion-palette-dark{
-  --ion-color-primary:#5b8cff;--ion-color-primary-rgb:91,140,255;
+  --ion-color-primary:#6b9bff;--ion-color-primary-rgb:107,155,255;
   --ion-color-primary-contrast:#06122e;--ion-color-primary-contrast-rgb:6,18,46;
-  --ion-color-primary-shade:#4f7ce0;--ion-color-primary-tint:#76a0ff;
-  --ion-text-color:#eaf1ff;--ion-text-color-rgb:234,241,255;
-  --ion-background-color:#071324;--ion-background-color-rgb:7,19,36;
-  --ion-tab-bar-background:#0c1b30;--surface:#0f2038;
-  --fire:#f0c454;--ice:#7cc4f7;
+  --ion-color-primary-shade:#5b8cff;--ion-color-primary-tint:#86adff;
+  --ion-text-color:#e9eefb;--ion-text-color-rgb:233,238,251;
+  --ion-background-color:#0b1220;--ion-background-color-rgb:11,18,32;
+  --ion-toolbar-background:#111d33;--ion-tab-bar-background:#0d1626;--surface:#15203a;
+  --line:rgba(255,255,255,.09);--mute:#97a3bd;
+  --fire:#f0b24a;--ice:#7cc4f7;
 }
-ion-content{--background:linear-gradient(180deg,#e9f0fb 0%,#f3f7fd 46%,#eef4fc 100%)}
+ion-content{--background:var(--ion-background-color)}
 
-/* ---------- En-tête : bannière bleu royal arrondie et flottante ---------- */
+/* En-tête : plat, net, un filet. Aucun dégradé ni coin flottant. */
 ion-header{box-shadow:none}
 ion-header::after{display:none !important}
 ion-toolbar{
-  --background:linear-gradient(135deg,#16347d 0%,#1d4ed8 58%,#2f6bf0 100%);
-  --color:#ffffff;--border-width:0;--min-height:66px;--padding-start:18px;--padding-end:14px;--padding-bottom:12px;
-  border-bottom-left-radius:24px;border-bottom-right-radius:24px;overflow:hidden;
-  box-shadow:0 8px 24px rgba(21,48,120,.28);
+  --background:var(--ion-toolbar-background);--color:#fff;--border-width:0;
+  --min-height:54px;--padding-start:18px;--padding-end:12px;
 }
-ion-toolbar ion-title{font-weight:800;font-size:23px;letter-spacing:-.02em;padding-inline:4px}
-ion-toolbar .chip{background:rgba(255,255,255,.18);color:#fff;border-radius:999px;font-weight:700}
-ion-toolbar .chip.fire{color:#ffd76a}
-ion-toolbar .chip.fire.off{color:rgba(255,255,255,.55)}
-ion-toolbar .chip.star{color:#fff}
-ion-toolbar .chip.star svg{fill:#ffd76a;stroke:#ffd76a}
+ion-toolbar ion-title{font-weight:700;font-size:19px;letter-spacing:-.01em;padding-inline:2px}
+ion-toolbar .chip{background:rgba(255,255,255,.15);color:#fff;border-radius:999px;font-weight:600}
+ion-toolbar .chip.fire{color:#ffce5a}
+ion-toolbar .chip.fire.off{color:rgba(255,255,255,.5)}
+ion-toolbar .chip.star svg{fill:#ffce5a;stroke:#ffce5a}
 
-/* ---------- Cartes : élévation douce, coins généreux ---------- */
-.glass{
-  background:var(--surface);border-radius:18px;
-  box-shadow:0 1px 2px rgba(15,37,80,.05), 0 10px 28px rgba(15,37,80,.08);
-  border:1px solid rgba(15,37,80,.05);
-}
-.glass.essc{box-shadow:0 1px 2px rgba(15,37,80,.05), 0 12px 30px rgba(29,78,216,.14);border-color:rgba(56,189,248,.35)}
-html.ion-palette-dark .glass{border-color:rgba(255,255,255,.06);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+/* Cartes : filet net, pas d'ombre diffuse. Moins « bulle ». */
+.glass{background:var(--surface);border-radius:var(--r);border:1px solid var(--line);box-shadow:none}
+html.ion-palette-dark .glass{background:var(--surface)}
+/* Dialogues et feuilles de session : une ombre franche, car réellement surélevés. */
+.modal .box,.session .glass{box-shadow:0 10px 30px rgba(22,35,63,.14)}
 
-/* ---------- Titres de section ---------- */
-.sec{text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:800;color:#8697b6;margin:18px 4px 8px}
+/* Étiquettes de section : visage du corps, casse normale, sans espacement. (fin du tell AI) */
+.sec{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--mute);margin:22px 4px 8px}
 
-/* ---------- Lignes d'activité (Aujourd'hui) ---------- */
-.filrow{border-radius:16px}
-.filrow .n{background:linear-gradient(135deg,#1d4ed8,#2f6bf0);color:#fff;font-weight:800;box-shadow:0 4px 10px rgba(29,78,216,.3)}
-.filrow.done .n{background:linear-gradient(135deg,#2b8a3e,#37a34a)}
-.filrow .t small{color:#8697b6}
+/* Carte Aujourd'hui */
+.todaybox .tb-h b{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.todaybox .tb-h span{color:var(--mute);font-weight:500}
 
-/* ---------- Boutons avec relief ---------- */
-ion-button{--border-radius:14px;--box-shadow:0 8px 18px rgba(29,78,216,.26);font-weight:700;letter-spacing:-.01em;text-transform:none}
-ion-button[color="light"]{--box-shadow:0 4px 12px rgba(15,37,80,.08);--background:#fff;--color:var(--ion-color-primary)}
+/* Lignes d'activité : pastille pleine sobre. */
+.filrow .n{background:var(--ion-color-primary);color:#fff;font-weight:700}
+.filrow.done .n{background:var(--ok);color:#fff}
+.filrow .t small{color:var(--mute)}
 
-/* ---------- Micro : gros bouton avec halo ---------- */
-.mic{width:116px;height:116px;background:linear-gradient(135deg,#1d4ed8,#2f6bf0);box-shadow:0 14px 34px rgba(29,78,216,.42), 0 0 0 10px rgba(29,78,216,.10)}
-.mic.on{box-shadow:0 14px 34px rgba(224,64,64,.4), 0 0 0 12px rgba(224,64,64,.14);background:linear-gradient(135deg,#e03131,#f04444)}
-.saybox{padding:22px 18px;text-align:center}
-.saybox .zh{font-weight:800;letter-spacing:-.01em}
+/* Boutons : un seul primaire plein, ombre quasi nulle ; secondaire calme, sans relief. */
+ion-button{--border-radius:13px;--box-shadow:none;font-weight:700;letter-spacing:-.01em;text-transform:none}
+ion-button[color="light"]{--background:#eef1f7;--color:var(--ion-color-primary);--box-shadow:none}
+html.ion-palette-dark ion-button[color="light"]{--background:#1b2742}
 
-/* ---------- Barre d'onglets : icônes marine, actif bleu royal souligné de doré ---------- */
-ion-tab-bar{--background:#ffffff;--border:1px solid rgba(15,37,80,.07);--color:#7487a6;--color-selected:var(--ion-color-primary);padding-top:5px;box-shadow:0 -6px 18px rgba(15,37,80,.05)}
-ion-tab-button{position:relative}
-ion-tab-button ion-label{font-weight:700;font-size:10.5px}
-ion-tab-button.tab-selected::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:22px;height:3px;border-radius:999px;background:var(--fire)}
+/* Micro : plein, une ombre franche unique, aucun halo. */
+.mic{background:var(--ion-color-primary);box-shadow:0 6px 16px rgba(29,78,216,.28)}
+.mic.on{background:#e03131;box-shadow:0 6px 16px rgba(224,49,49,.3)}
+.saybox{padding:20px 16px;text-align:center}
 
-/* ---------- Segments (Français/English, thème, objectif) ---------- */
-.seg button.on{background:#fff;color:var(--ion-color-primary);box-shadow:0 2px 6px rgba(15,37,80,.1);font-weight:700}
-.goal.on{border-color:var(--ion-color-primary);box-shadow:0 6px 16px rgba(29,78,216,.14)}
+/* Options (niveau / rythme) : filet, l'actif en bleu franc. */
+.goal{border:1px solid var(--line);box-shadow:none}
+.goal.on{box-shadow:inset 0 0 0 2px var(--ion-color-primary);border-color:transparent}
+
+/* Barre d'onglets : blanche, actif bleu royal. */
+ion-tab-bar{--background:#fff;--border:1px solid var(--line);--color:var(--mute);--color-selected:var(--ion-color-primary);padding-top:4px}
+ion-tab-button ion-label{font-weight:600;font-size:10.5px}
+
+/* Segments (Français / English) */
+.seg{background:#eef1f7}
+.seg button.on{background:#fff;color:var(--ion-color-primary);box-shadow:0 1px 2px rgba(22,35,63,.12);font-weight:700}
