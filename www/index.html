@@ -1594,14 +1594,14 @@ function onboarding(){$('session').classList.remove('hidden');$('sBar').style.wi
   const draw=()=>{$('sBody').innerHTML=`<div class="onb">${PACK.mascotte?`<img class="mascot" src="img/${PACK.mascotte}" alt="" style="width:140px;height:140px;margin:0 auto 10px">`:''}<div class="bubble">${PACK.bulle}</div><h2>${PACK.titreOnb}</h2><p>${PACK.intro}</p>
     <div class="seg" id="onbLang" style="margin:0 auto 6px;width:max-content"><button data-l="fr" class="${S.lang==='fr'?'on':''}">Français</button><button data-l="en" class="${S.lang==='en'?'on':''}">English</button></div>
     <div class="sec" style="text-align:left">Ton niveau</div>
-    ${[[1,'Je débute','On commence au HSK 1'],[2,'J\'ai le niveau HSK 1','On commence au HSK 2'],[3,'J\'ai le niveau HSK 2','On commence au HSK 3'],[4,'J\'ai le niveau HSK 3','On commence au HSK 4'],[5,'J\'ai le niveau HSK 4 ou plus','On commence au HSK 5']].map(([v,l,t])=>`<button class="glass goal${b===v?' on':''}" data-b="${v}"><b>${l}</b><small>${t}</small></button>`).join('')}
+    ${(LATIN?[[1,'Je débute','On part des bases'],[2,'Je connais quelques mots','On avance un peu'],[3,'Je me débrouille déjà','On va plus vite']]:[[1,'Je débute','On commence au HSK 1'],[2,'J\'ai le niveau HSK 1','On commence au HSK 2'],[3,'J\'ai le niveau HSK 2','On commence au HSK 3'],[4,'J\'ai le niveau HSK 3','On commence au HSK 4'],[5,'J\'ai le niveau HSK 4 ou plus','On commence au HSK 5']]).map(([v,l,t])=>`<button class="glass goal${b===v?' on':''}" data-b="${v}"><b>${l}</b><small>${t}</small></button>`).join('')}
     <div class="sec" style="text-align:left">Combien de temps par jour ?</div>
     ${[[10,'Tranquille','1 séance · 5 min'],[20,'Régulier','2 séances · 10 min'],[30,'Sérieux','3 séances · 15 min']].map(([v,l,t])=>`<button class="glass goal${g===v?' on':''}" data-g="${v}"><b>${l}</b><small>${t}</small></button>`).join('')}</div>`;
     $('sBody').querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{g=+x.dataset.g;haptic();draw()});
     $('sBody').querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{b=+x.dataset.b;haptic();draw()});
     $('onbLang').onclick=e=>{const x=e.target.closest('button');if(!x||x.dataset.l===S.lang)return;S.lang=x.dataset.l;save();location.reload()}};
   draw();foot(`<ion-button expand="block" id="onbGo">Commencer la première leçon</ion-button>`);
-  $('onbGo').onclick=()=>{S.goal=g;S.base=b;S.onboarded=true;save();b>1?startHsk(b):startSons('tons')}}
+  $('onbGo').onclick=()=>{S.goal=g;S.base=b;S.onboarded=true;save();LATIN?startRead(1):(b>1?startHsk(b):startSons('tons'))}}
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)render()});
 boot();
