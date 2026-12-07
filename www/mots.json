@@ -1,0 +1,3972 @@
+{
+ "_": "Premier jet : fréquence (fr_50k) + API standard (api) et québécoise (api_qc). sens, g (franc-darin), cat, qc : à remplir par traduction pro + relecture native.",
+ "mots": [
+  {
+   "id": "de",
+   "mot": "de",
+   "rang": 1,
+   "api": "də"
+  },
+  {
+   "id": "je",
+   "mot": "je",
+   "rang": 2,
+   "api": "ʒə"
+  },
+  {
+   "id": "est",
+   "mot": "est",
+   "rang": 3,
+   "api": "ɛst",
+   "api_qc": "ast"
+  },
+  {
+   "id": "pas",
+   "mot": "pas",
+   "rang": 4,
+   "api": "pa",
+   "api_qc": "pɔ"
+  },
+  {
+   "id": "le",
+   "mot": "le",
+   "rang": 5,
+   "api": "lə"
+  },
+  {
+   "id": "que",
+   "mot": "que",
+   "rang": 6,
+   "api": "kə"
+  },
+  {
+   "id": "la",
+   "mot": "la",
+   "rang": 7,
+   "api": "la"
+  },
+  {
+   "id": "vous",
+   "mot": "vous",
+   "rang": 8,
+   "api": "vu"
+  },
+  {
+   "id": "tu",
+   "mot": "tu",
+   "rang": 9,
+   "api": "ty",
+   "api_qc": "t͡sy"
+  },
+  {
+   "id": "un",
+   "mot": "un",
+   "rang": 10,
+   "api": "œ̃",
+   "api_qc": "œ̃˞"
+  },
+  {
+   "id": "c",
+   "mot": "c'",
+   "rang": 11,
+   "api": "s"
+  },
+  {
+   "id": "a",
+   "mot": "à",
+   "rang": 12,
+   "api": "a"
+  },
+  {
+   "id": "et",
+   "mot": "et",
+   "rang": 13,
+   "api": "e"
+  },
+  {
+   "id": "il",
+   "mot": "il",
+   "rang": 14,
+   "api": "il",
+   "api_qc": "i"
+  },
+  {
+   "id": "a2",
+   "mot": "a",
+   "rang": 15,
+   "api": "a"
+  },
+  {
+   "id": "l",
+   "mot": "l'",
+   "rang": 16,
+   "api": "l"
+  },
+  {
+   "id": "ne",
+   "mot": "ne",
+   "rang": 17,
+   "api": "nə"
+  },
+  {
+   "id": "les",
+   "mot": "les",
+   "rang": 18,
+   "api": "le"
+  },
+  {
+   "id": "j",
+   "mot": "j'",
+   "rang": 19,
+   "api": "ʒ"
+  },
+  {
+   "id": "en",
+   "mot": "en",
+   "rang": 20,
+   "api": "ɑ̃",
+   "api_qc": "æ̃"
+  },
+  {
+   "id": "on",
+   "mot": "on",
+   "rang": 21,
+   "api": "ɔ̃",
+   "api_qc": "õũ̯"
+  },
+  {
+   "id": "ca",
+   "mot": "ça",
+   "rang": 22,
+   "api": "sa",
+   "api_qc": "sɔ"
+  },
+  {
+   "id": "une",
+   "mot": "une",
+   "rang": 23,
+   "api": "yn"
+  },
+  {
+   "id": "d",
+   "mot": "d'",
+   "rang": 24,
+   "api": "d"
+  },
+  {
+   "id": "ce",
+   "mot": "ce",
+   "rang": 25,
+   "api": "sə"
+  },
+  {
+   "id": "qu",
+   "mot": "qu'",
+   "rang": 26,
+   "api": "kə"
+  },
+  {
+   "id": "pour",
+   "mot": "pour",
+   "rang": 27,
+   "api": "puʁ",
+   "api_qc": "pʊʁ"
+  },
+  {
+   "id": "ai",
+   "mot": "ai",
+   "rang": 28,
+   "api": "ɛ",
+   "api_qc": "a"
+  },
+  {
+   "id": "n",
+   "mot": "n'",
+   "rang": 29,
+   "api": "n"
+  },
+  {
+   "id": "des",
+   "mot": "des",
+   "rang": 30,
+   "api": "de"
+  },
+  {
+   "id": "qui",
+   "mot": "qui",
+   "rang": 31,
+   "api": "ki"
+  },
+  {
+   "id": "mais",
+   "mot": "mais",
+   "rang": 32,
+   "api": "mɛ",
+   "api_qc": "ma"
+  },
+  {
+   "id": "dans",
+   "mot": "dans",
+   "rang": 33,
+   "api": "dɑ̃",
+   "api_qc": "dæ̃"
+  },
+  {
+   "id": "nous",
+   "mot": "nous",
+   "rang": 34,
+   "api": "nu"
+  },
+  {
+   "id": "elle",
+   "mot": "elle",
+   "rang": 35,
+   "api": "ɛl",
+   "api_qc": "al"
+  },
+  {
+   "id": "me",
+   "mot": "me",
+   "rang": 36,
+   "api": "mə"
+  },
+  {
+   "id": "bien",
+   "mot": "bien",
+   "rang": 37,
+   "api": "bjɛ̃",
+   "api_qc": "bjẽĩ̯"
+  },
+  {
+   "id": "si",
+   "mot": "si",
+   "rang": 38,
+   "api": "si"
+  },
+  {
+   "id": "du",
+   "mot": "du",
+   "rang": 39,
+   "api": "dy",
+   "api_qc": "d͡zy"
+  },
+  {
+   "id": "y",
+   "mot": "y",
+   "rang": 40,
+   "api": "i"
+  },
+  {
+   "id": "suis",
+   "mot": "suis",
+   "rang": 41,
+   "api": "sɥi"
+  },
+  {
+   "id": "non",
+   "mot": "non",
+   "rang": 42,
+   "api": "nɔ̃",
+   "api_qc": "nõũ̯"
+  },
+  {
+   "id": "t",
+   "mot": "t'",
+   "rang": 43,
+   "api": "t"
+  },
+  {
+   "id": "avec",
+   "mot": "avec",
+   "rang": 44,
+   "api": "avɛk",
+   "api_qc": "avak"
+  },
+  {
+   "id": "tout",
+   "mot": "tout",
+   "rang": 45,
+   "api": "tu"
+  },
+  {
+   "id": "plus",
+   "mot": "plus",
+   "rang": 46,
+   "api": "ply"
+  },
+  {
+   "id": "mon",
+   "mot": "mon",
+   "rang": 47,
+   "api": "mɔ̃",
+   "api_qc": "mõũ̯"
+  },
+  {
+   "id": "m",
+   "mot": "m'",
+   "rang": 48,
+   "api": "m"
+  },
+  {
+   "id": "te",
+   "mot": "te",
+   "rang": 49,
+   "api": "tə"
+  },
+  {
+   "id": "au",
+   "mot": "au",
+   "rang": 50,
+   "api": "o"
+  },
+  {
+   "id": "fait",
+   "mot": "fait",
+   "rang": 51,
+   "api": "fɛ",
+   "api_qc": "fa"
+  },
+  {
+   "id": "moi",
+   "mot": "moi",
+   "rang": 52,
+   "api": "mwa",
+   "api_qc": "mwɛ"
+  },
+  {
+   "id": "s",
+   "mot": "s'",
+   "rang": 53,
+   "api": "s"
+  },
+  {
+   "id": "oui",
+   "mot": "oui",
+   "rang": 54,
+   "api": "wi"
+  },
+  {
+   "id": "va",
+   "mot": "va",
+   "rang": 55,
+   "api": "va",
+   "api_qc": "vɔ"
+  },
+  {
+   "id": "etait",
+   "mot": "était",
+   "rang": 56,
+   "api": "etɛ",
+   "api_qc": "eta"
+  },
+  {
+   "id": "as",
+   "mot": "as",
+   "rang": 57,
+   "api": "a"
+  },
+  {
+   "id": "faire",
+   "mot": "faire",
+   "rang": 58,
+   "api": "fɛʁ",
+   "api_qc": "faʁ"
+  },
+  {
+   "id": "ils",
+   "mot": "ils",
+   "rang": 59,
+   "api": "il",
+   "api_qc": "i"
+  },
+  {
+   "id": "sur",
+   "mot": "sur",
+   "rang": 60,
+   "api": "syʁ",
+   "api_qc": "sʏʁ"
+  },
+  {
+   "id": "quoi",
+   "mot": "quoi",
+   "rang": 61,
+   "api": "kwa"
+  },
+  {
+   "id": "se",
+   "mot": "se",
+   "rang": 62,
+   "api": "sə"
+  },
+  {
+   "id": "comme",
+   "mot": "comme",
+   "rang": 63,
+   "api": "kɔm",
+   "api_qc": "kɑɔ̯m"
+  },
+  {
+   "id": "sais",
+   "mot": "sais",
+   "rang": 64,
+   "api": "sɛ",
+   "api_qc": "sa"
+  },
+  {
+   "id": "etre",
+   "mot": "être",
+   "rang": 65,
+   "api": "ɛtʁ",
+   "api_qc": "aɛ̯t"
+  },
+  {
+   "id": "veux",
+   "mot": "veux",
+   "rang": 66,
+   "api": "vø"
+  },
+  {
+   "id": "ici",
+   "mot": "ici",
+   "rang": 67,
+   "api": "isi"
+  },
+  {
+   "id": "ma",
+   "mot": "ma",
+   "rang": 68,
+   "api": "ma"
+  },
+  {
+   "id": "toi",
+   "mot": "toi",
+   "rang": 69,
+   "api": "twa",
+   "api_qc": "twɛ"
+  },
+  {
+   "id": "dit",
+   "mot": "dit",
+   "rang": 70,
+   "api": "di",
+   "api_qc": "d͡zi"
+  },
+  {
+   "id": "lui",
+   "mot": "lui",
+   "rang": 71,
+   "api": "lɥi"
+  },
+  {
+   "id": "votre",
+   "mot": "votre",
+   "rang": 72,
+   "api": "vɔtʁ",
+   "api_qc": "vɑɔ̯t"
+  },
+  {
+   "id": "es",
+   "mot": "es",
+   "rang": 73,
+   "api": "ɛ",
+   "api_qc": "a"
+  },
+  {
+   "id": "pourquoi",
+   "mot": "pourquoi",
+   "rang": 74,
+   "api": "puʁkwa",
+   "api_qc": "pʊʁkwa"
+  },
+  {
+   "id": "ou",
+   "mot": "où",
+   "rang": 75,
+   "api": "u"
+  },
+  {
+   "id": "la2",
+   "mot": "là",
+   "rang": 76,
+   "api": "la",
+   "api_qc": "lɔ"
+  },
+  {
+   "id": "rien",
+   "mot": "rien",
+   "rang": 77,
+   "api": "ʁjɛ̃",
+   "api_qc": "ʁjẽĩ̯"
+  },
+  {
+   "id": "cette",
+   "mot": "cette",
+   "rang": 78,
+   "api": "sɛt",
+   "api_qc": "sat"
+  },
+  {
+   "id": "sont",
+   "mot": "sont",
+   "rang": 79,
+   "api": "sɔ̃",
+   "api_qc": "sõũ̯"
+  },
+  {
+   "id": "quand",
+   "mot": "quand",
+   "rang": 80,
+   "api": "kɑ̃",
+   "api_qc": "kæ̃"
+  },
+  {
+   "id": "peux",
+   "mot": "peux",
+   "rang": 81,
+   "api": "pø"
+  },
+  {
+   "id": "dire",
+   "mot": "dire",
+   "rang": 82,
+   "api": "diʁ",
+   "api_qc": "d͡zɪʁ"
+  },
+  {
+   "id": "son",
+   "mot": "son",
+   "rang": 83,
+   "api": "sɔ̃",
+   "api_qc": "sõũ̯"
+  },
+  {
+   "id": "avez",
+   "mot": "avez",
+   "rang": 84,
+   "api": "ave"
+  },
+  {
+   "id": "vais",
+   "mot": "vais",
+   "rang": 85,
+   "api": "vɛ",
+   "api_qc": "va"
+  },
+  {
+   "id": "alors",
+   "mot": "alors",
+   "rang": 86,
+   "api": "alɔʁ",
+   "api_qc": "alɑɔ̯ʁ"
+  },
+  {
+   "id": "ton",
+   "mot": "ton",
+   "rang": 87,
+   "api": "tɔ̃",
+   "api_qc": "tõũ̯"
+  },
+  {
+   "id": "comment",
+   "mot": "comment",
+   "rang": 88,
+   "api": "kɔmɑ̃",
+   "api_qc": "kɑɔ̯mæ̃"
+  },
+  {
+   "id": "par",
+   "mot": "par",
+   "rang": 89,
+   "api": "paʁ"
+  },
+  {
+   "id": "ou2",
+   "mot": "ou",
+   "rang": 90,
+   "api": "u"
+  },
+  {
+   "id": "chose",
+   "mot": "chose",
+   "rang": 91,
+   "api": "ʃoz"
+  },
+  {
+   "id": "bon",
+   "mot": "bon",
+   "rang": 92,
+   "api": "bɔ̃",
+   "api_qc": "bõũ̯"
+  },
+  {
+   "id": "ont",
+   "mot": "ont",
+   "rang": 93,
+   "api": "ɔ̃",
+   "api_qc": "õũ̯"
+  },
+  {
+   "id": "merci",
+   "mot": "merci",
+   "rang": 94,
+   "api": "mɛʁsi",
+   "api_qc": "maʁsi"
+  },
+  {
+   "id": "juste",
+   "mot": "juste",
+   "rang": 95,
+   "api": "ʒyst",
+   "api_qc": "ʒys"
+  },
+  {
+   "id": "tres",
+   "mot": "très",
+   "rang": 96,
+   "api": "tʁɛ",
+   "api_qc": "tʁa"
+  },
+  {
+   "id": "jamais",
+   "mot": "jamais",
+   "rang": 97,
+   "api": "ʒamɛ",
+   "api_qc": "ʒama"
+  },
+  {
+   "id": "ete",
+   "mot": "été",
+   "rang": 98,
+   "api": "ete"
+  },
+  {
+   "id": "aussi",
+   "mot": "aussi",
+   "rang": 99,
+   "api": "osi"
+  },
+  {
+   "id": "avoir",
+   "mot": "avoir",
+   "rang": 100,
+   "api": "avwaʁ"
+  },
+  {
+   "id": "vraiment",
+   "mot": "vraiment",
+   "rang": 101,
+   "api": "vʁɛmɑ̃",
+   "api_qc": "vʁamæ̃"
+  },
+  {
+   "id": "voir",
+   "mot": "voir",
+   "rang": 102,
+   "api": "vwaʁ"
+  },
+  {
+   "id": "meme",
+   "mot": "même",
+   "rang": 103,
+   "api": "mɛm",
+   "api_qc": "mam"
+  },
+  {
+   "id": "sa",
+   "mot": "sa",
+   "rang": 104,
+   "api": "sa"
+  },
+  {
+   "id": "oh",
+   "mot": "oh",
+   "rang": 105,
+   "api": "o"
+  },
+  {
+   "id": "maintenant",
+   "mot": "maintenant",
+   "rang": 106,
+   "api": "mɛ̃tnɑ̃",
+   "api_qc": "mẽĩ̯tnæ̃"
+  },
+  {
+   "id": "tous",
+   "mot": "tous",
+   "rang": 107,
+   "api": "tu"
+  },
+  {
+   "id": "peut",
+   "mot": "peut",
+   "rang": 108,
+   "api": "pø"
+  },
+  {
+   "id": "deux",
+   "mot": "deux",
+   "rang": 109,
+   "api": "dø"
+  },
+  {
+   "id": "ces",
+   "mot": "ces",
+   "rang": 110,
+   "api": "sɛ",
+   "api_qc": "sa"
+  },
+  {
+   "id": "etes",
+   "mot": "êtes",
+   "rang": 111,
+   "api": "ɛt",
+   "api_qc": "at"
+  },
+  {
+   "id": "allez",
+   "mot": "allez",
+   "rang": 112,
+   "api": "ale"
+  },
+  {
+   "id": "ta",
+   "mot": "ta",
+   "rang": 113,
+   "api": "ta"
+  },
+  {
+   "id": "autre",
+   "mot": "autre",
+   "rang": 114,
+   "api": "otʁ",
+   "api_qc": "ot"
+  },
+  {
+   "id": "peu",
+   "mot": "peu",
+   "rang": 115,
+   "api": "pø"
+  },
+  {
+   "id": "temps",
+   "mot": "temps",
+   "rang": 116,
+   "api": "tɑ̃",
+   "api_qc": "tæ̃"
+  },
+  {
+   "id": "quelque",
+   "mot": "quelque",
+   "rang": 117,
+   "api": "kɛlkə",
+   "api_qc": "kalkə"
+  },
+  {
+   "id": "fais",
+   "mot": "fais",
+   "rang": 118,
+   "api": "fɛ",
+   "api_qc": "fa"
+  },
+  {
+   "id": "toujours",
+   "mot": "toujours",
+   "rang": 119,
+   "api": "tuʒuʁ"
+  },
+  {
+   "id": "encore",
+   "mot": "encore",
+   "rang": 120,
+   "api": "ɑ̃kɔʁ",
+   "api_qc": "ɑ̃kɑɔ̯ʁ"
+  },
+  {
+   "id": "notre",
+   "mot": "notre",
+   "rang": 121,
+   "api": "nɔtʁ",
+   "api_qc": "nɑɔ̯t"
+  },
+  {
+   "id": "mes",
+   "mot": "mes",
+   "rang": 122,
+   "api": "me"
+  },
+  {
+   "id": "besoin",
+   "mot": "besoin",
+   "rang": 123,
+   "api": "bəzwɛ̃",
+   "api_qc": "bəzwẽĩ̯"
+  },
+  {
+   "id": "avait",
+   "mot": "avait",
+   "rang": 124,
+   "api": "avɛ",
+   "api_qc": "ava"
+  },
+  {
+   "id": "accord",
+   "mot": "accord",
+   "rang": 125,
+   "api": "akɔʁ",
+   "api_qc": "akɑɔ̯ʁ"
+  },
+  {
+   "id": "faut",
+   "mot": "faut",
+   "rang": 126,
+   "api": "fo"
+  },
+  {
+   "id": "dois",
+   "mot": "dois",
+   "rang": 127,
+   "api": "dwa"
+  },
+  {
+   "id": "vie",
+   "mot": "vie",
+   "rang": 128,
+   "api": "vi"
+  },
+  {
+   "id": "peutetre",
+   "mot": "peut-être",
+   "rang": 129,
+   "api": "pøtɛtʁ",
+   "api_qc": "pøtat"
+  },
+  {
+   "id": "aller",
+   "mot": "aller",
+   "rang": 130,
+   "api": "ale"
+  },
+  {
+   "id": "fois",
+   "mot": "fois",
+   "rang": 131,
+   "api": "fwa"
+  },
+  {
+   "id": "vu",
+   "mot": "vu",
+   "rang": 132,
+   "api": "vy"
+  },
+  {
+   "id": "donc",
+   "mot": "donc",
+   "rang": 133,
+   "api": "dɔ̃k",
+   "api_qc": "dõũ̯k"
+  },
+  {
+   "id": "sans",
+   "mot": "sans",
+   "rang": 134,
+   "api": "sɑ̃",
+   "api_qc": "sæ̃"
+  },
+  {
+   "id": "monde",
+   "mot": "monde",
+   "rang": 135,
+   "api": "mɔ̃d",
+   "api_qc": "mõũ̯d"
+  },
+  {
+   "id": "etais",
+   "mot": "étais",
+   "rang": 136,
+   "api": "etɛ",
+   "api_qc": "eta"
+  },
+  {
+   "id": "avant",
+   "mot": "avant",
+   "rang": 137,
+   "api": "avɑ̃",
+   "api_qc": "avæ̃"
+  },
+  {
+   "id": "sur2",
+   "mot": "sûr",
+   "rang": 138,
+   "api": "syʁ",
+   "api_qc": "sʏʁ"
+  },
+  {
+   "id": "trop",
+   "mot": "trop",
+   "rang": 139,
+   "api": "tʁo"
+  },
+  {
+   "id": "parler",
+   "mot": "parler",
+   "rang": 140,
+   "api": "paʁle"
+  },
+  {
+   "id": "personne",
+   "mot": "personne",
+   "rang": 141,
+   "api": "pɛʁsɔn",
+   "api_qc": "paʁsɑɔ̯n"
+  },
+  {
+   "id": "avais",
+   "mot": "avais",
+   "rang": 142,
+   "api": "avɛ",
+   "api_qc": "ava"
+  },
+  {
+   "id": "pere",
+   "mot": "père",
+   "rang": 143,
+   "api": "pɛʁ",
+   "api_qc": "paʁ"
+  },
+  {
+   "id": "crois",
+   "mot": "crois",
+   "rang": 144,
+   "api": "kʁwa"
+  },
+  {
+   "id": "apres",
+   "mot": "après",
+   "rang": 145,
+   "api": "apʁɛ",
+   "api_qc": "apʁa"
+  },
+  {
+   "id": "aux",
+   "mot": "aux",
+   "rang": 146,
+   "api": "o"
+  },
+  {
+   "id": "dieu",
+   "mot": "dieu",
+   "rang": 147,
+   "api": "djø",
+   "api_qc": "d͡zjø"
+  },
+  {
+   "id": "ouais",
+   "mot": "ouais",
+   "rang": 148,
+   "api": "wɛ",
+   "api_qc": "wa"
+  },
+  {
+   "id": "ses",
+   "mot": "ses",
+   "rang": 149,
+   "api": "se"
+  },
+  {
+   "id": "pense",
+   "mot": "pense",
+   "rang": 150,
+   "api": "pɑ̃s",
+   "api_qc": "pãũ̯s"
+  },
+  {
+   "id": "eu",
+   "mot": "eu",
+   "rang": 151,
+   "api": "y"
+  },
+  {
+   "id": "aime",
+   "mot": "aime",
+   "rang": 152,
+   "api": "ɛm",
+   "api_qc": "am"
+  },
+  {
+   "id": "leur",
+   "mot": "leur",
+   "rang": 153,
+   "api": "lœʁ"
+  },
+  {
+   "id": "homme",
+   "mot": "homme",
+   "rang": 154,
+   "api": "ɔm",
+   "api_qc": "ɑɔ̯m"
+  },
+  {
+   "id": "viens",
+   "mot": "viens",
+   "rang": 155,
+   "api": "vjɛ̃",
+   "api_qc": "vjẽĩ̯"
+  },
+  {
+   "id": "vrai",
+   "mot": "vrai",
+   "rang": 156,
+   "api": "vʁɛ",
+   "api_qc": "vʁa"
+  },
+  {
+   "id": "femme",
+   "mot": "femme",
+   "rang": 157,
+   "api": "fam"
+  },
+  {
+   "id": "doit",
+   "mot": "doit",
+   "rang": 158,
+   "api": "dwa"
+  },
+  {
+   "id": "veut",
+   "mot": "veut",
+   "rang": 159,
+   "api": "vø"
+  },
+  {
+   "id": "ans",
+   "mot": "ans",
+   "rang": 160,
+   "api": "ɑ̃",
+   "api_qc": "æ̃"
+  },
+  {
+   "id": "mal",
+   "mot": "mal",
+   "rang": 161,
+   "api": "mal"
+  },
+  {
+   "id": "chez",
+   "mot": "chez",
+   "rang": 162,
+   "api": "ʃe"
+  },
+  {
+   "id": "deja",
+   "mot": "déjà",
+   "rang": 163,
+   "api": "deʒa",
+   "api_qc": "deʒɔ"
+  },
+  {
+   "id": "depuis",
+   "mot": "depuis",
+   "rang": 164,
+   "api": "dəpɥi"
+  },
+  {
+   "id": "beaucoup",
+   "mot": "beaucoup",
+   "rang": 165,
+   "api": "boku"
+  },
+  {
+   "id": "vos",
+   "mot": "vos",
+   "rang": 166,
+   "api": "vo"
+  },
+  {
+   "id": "bonne",
+   "mot": "bonne",
+   "rang": 167,
+   "api": "bɔn",
+   "api_qc": "bɑɔ̯n"
+  },
+  {
+   "id": "mort",
+   "mot": "mort",
+   "rang": 168,
+   "api": "mɔʁ",
+   "api_qc": "mɑɔ̯ʁ"
+  },
+  {
+   "id": "mieux",
+   "mot": "mieux",
+   "rang": 169,
+   "api": "mjø"
+  },
+  {
+   "id": "vas",
+   "mot": "vas",
+   "rang": 170,
+   "api": "va",
+   "api_qc": "vɔ"
+  },
+  {
+   "id": "mere",
+   "mot": "mère",
+   "rang": 171,
+   "api": "mɛʁ",
+   "api_qc": "maʁ"
+  },
+  {
+   "id": "sera",
+   "mot": "sera",
+   "rang": 172,
+   "api": "səʁa",
+   "api_qc": "səʁɔ"
+  },
+  {
+   "id": "dis",
+   "mot": "dis",
+   "rang": 173,
+   "api": "di",
+   "api_qc": "d͡zi"
+  },
+  {
+   "id": "fille",
+   "mot": "fille",
+   "rang": 174,
+   "api": "fij",
+   "api_qc": "fɪj"
+  },
+  {
+   "id": "tes",
+   "mot": "tes",
+   "rang": 175,
+   "api": "te"
+  },
+  {
+   "id": "gens",
+   "mot": "gens",
+   "rang": 176,
+   "api": "ʒɑ̃"
+  },
+  {
+   "id": "quel",
+   "mot": "quel",
+   "rang": 177,
+   "api": "kɛl",
+   "api_qc": "kal"
+  },
+  {
+   "id": "vois",
+   "mot": "vois",
+   "rang": 178,
+   "api": "vwa"
+  },
+  {
+   "id": "desole",
+   "mot": "désolé",
+   "rang": 179,
+   "api": "dezɔle",
+   "api_qc": "dezɑɔ̯le"
+  },
+  {
+   "id": "voila",
+   "mot": "voilà",
+   "rang": 180,
+   "api": "vwala",
+   "api_qc": "vwalɔ"
+  },
+  {
+   "id": "avons",
+   "mot": "avons",
+   "rang": 181,
+   "api": "avɔ̃",
+   "api_qc": "avõũ̯"
+  },
+  {
+   "id": "petit",
+   "mot": "petit",
+   "rang": 182,
+   "api": "pəti",
+   "api_qc": "pət͡si"
+  },
+  {
+   "id": "maison",
+   "mot": "maison",
+   "rang": 183,
+   "api": "mɛzɔ̃",
+   "api_qc": "mazõũ̯"
+  },
+  {
+   "id": "soit",
+   "mot": "soit",
+   "rang": 184,
+   "api": "swa"
+  },
+  {
+   "id": "cela",
+   "mot": "cela",
+   "rang": 185,
+   "api": "səla",
+   "api_qc": "səlɔ"
+  },
+  {
+   "id": "autres",
+   "mot": "autres",
+   "rang": 186,
+   "api": "otʁ",
+   "api_qc": "ot"
+  },
+  {
+   "id": "toute",
+   "mot": "toute",
+   "rang": 187,
+   "api": "tut",
+   "api_qc": "tʊt"
+  },
+  {
+   "id": "soir",
+   "mot": "soir",
+   "rang": 188,
+   "api": "swaʁ"
+  },
+  {
+   "id": "passe",
+   "mot": "passé",
+   "rang": 189,
+   "api": "pase"
+  },
+  {
+   "id": "prendre",
+   "mot": "prendre",
+   "rang": 190,
+   "api": "pʁɑ̃dʁ",
+   "api_qc": "pʁãũ̯d"
+  },
+  {
+   "id": "jour",
+   "mot": "jour",
+   "rang": 191,
+   "api": "ʒuʁ"
+  },
+  {
+   "id": "monsieur",
+   "mot": "monsieur",
+   "rang": 192,
+   "api": "məsjø"
+  },
+  {
+   "id": "nos",
+   "mot": "nos",
+   "rang": 193,
+   "api": "no"
+  },
+  {
+   "id": "savoir",
+   "mot": "savoir",
+   "rang": 194,
+   "api": "savwaʁ"
+  },
+  {
+   "id": "choses",
+   "mot": "choses",
+   "rang": 195,
+   "api": "ʃoz"
+  },
+  {
+   "id": "salut",
+   "mot": "salut",
+   "rang": 196,
+   "api": "saly"
+  },
+  {
+   "id": "cet",
+   "mot": "cet",
+   "rang": 197,
+   "api": "sɛt",
+   "api_qc": "sat"
+  },
+  {
+   "id": "nom",
+   "mot": "nom",
+   "rang": 198,
+   "api": "nɔ̃",
+   "api_qc": "nõũ̯"
+  },
+  {
+   "id": "argent",
+   "mot": "argent",
+   "rang": 199,
+   "api": "aʁʒɑ̃",
+   "api_qc": "aʁʒæ̃"
+  },
+  {
+   "id": "bonjour",
+   "mot": "bonjour",
+   "rang": 200,
+   "api": "bɔ̃ʒuʁ",
+   "api_qc": "bõũ̯ʒuʁ"
+  },
+  {
+   "id": "nuit",
+   "mot": "nuit",
+   "rang": 201,
+   "api": "nɥi"
+  },
+  {
+   "id": "raison",
+   "mot": "raison",
+   "rang": 202,
+   "api": "ʁɛzɔ̃",
+   "api_qc": "ʁazõũ̯"
+  },
+  {
+   "id": "moins",
+   "mot": "moins",
+   "rang": 203,
+   "api": "mwɛ̃",
+   "api_qc": "mwẽĩ̯"
+  },
+  {
+   "id": "arrive",
+   "mot": "arrive",
+   "rang": 204,
+   "api": "aʁiv",
+   "api_qc": "aʁɪv"
+  },
+  {
+   "id": "maman",
+   "mot": "maman",
+   "rang": 205,
+   "api": "mamɑ̃",
+   "api_qc": "mamæ̃"
+  },
+  {
+   "id": "reste",
+   "mot": "reste",
+   "rang": 206,
+   "api": "ʁɛst",
+   "api_qc": "ʁas"
+  },
+  {
+   "id": "moment",
+   "mot": "moment",
+   "rang": 207,
+   "api": "mɔmɑ̃",
+   "api_qc": "mɑɔ̯mæ̃"
+  },
+  {
+   "id": "voulais",
+   "mot": "voulais",
+   "rang": 208,
+   "api": "vulɛ",
+   "api_qc": "vʊla"
+  },
+  {
+   "id": "seul",
+   "mot": "seul",
+   "rang": 209,
+   "api": "sœl"
+  },
+  {
+   "id": "aider",
+   "mot": "aider",
+   "rang": 210,
+   "api": "ɛde",
+   "api_qc": "ade"
+  },
+  {
+   "id": "air",
+   "mot": "air",
+   "rang": 211,
+   "api": "ɛʁ",
+   "api_qc": "aʁ"
+  },
+  {
+   "id": "entre",
+   "mot": "entre",
+   "rang": 212,
+   "api": "ɑ̃tʁ",
+   "api_qc": "ãũ̯t"
+  },
+  {
+   "id": "papa",
+   "mot": "papa",
+   "rang": 213,
+   "api": "papa"
+  },
+  {
+   "id": "passe2",
+   "mot": "passe",
+   "rang": 214,
+   "api": "pas"
+  },
+  {
+   "id": "aurais",
+   "mot": "aurais",
+   "rang": 215,
+   "api": "ɔʁɛ",
+   "api_qc": "ɑɔ̯ʁa"
+  },
+  {
+   "id": "probleme",
+   "mot": "problème",
+   "rang": 216,
+   "api": "pʁɔblɛm",
+   "api_qc": "pʁɑɔ̯blam"
+  },
+  {
+   "id": "ah",
+   "mot": "ah",
+   "rang": 217,
+   "api": "a"
+  },
+  {
+   "id": "peur",
+   "mot": "peur",
+   "rang": 218,
+   "api": "pœʁ"
+  },
+  {
+   "id": "regarde",
+   "mot": "regarde",
+   "rang": 219,
+   "api": "ʁəgaʁd"
+  },
+  {
+   "id": "voulez",
+   "mot": "voulez",
+   "rang": 220,
+   "api": "vule",
+   "api_qc": "vʊle"
+  },
+  {
+   "id": "gars",
+   "mot": "gars",
+   "rang": 221,
+   "api": "ga",
+   "api_qc": "gɔ"
+  },
+  {
+   "id": "trouve",
+   "mot": "trouvé",
+   "rang": 222,
+   "api": "tʁuve",
+   "api_qc": "tʁʊve"
+  },
+  {
+   "id": "fils",
+   "mot": "fils",
+   "rang": 223,
+   "api": "fis",
+   "api_qc": "fɪs"
+  },
+  {
+   "id": "attends",
+   "mot": "attends",
+   "rang": 224,
+   "api": "atɑ̃",
+   "api_qc": "atæ̃"
+  },
+  {
+   "id": "savez",
+   "mot": "savez",
+   "rang": 225,
+   "api": "save"
+  },
+  {
+   "id": "jusqu",
+   "mot": "jusqu'",
+   "rang": 226,
+   "api": "ʒysk",
+   "api_qc": "ʒys"
+  },
+  {
+   "id": "trouver",
+   "mot": "trouver",
+   "rang": 227,
+   "api": "tʁuve",
+   "api_qc": "tʁʊve"
+  },
+  {
+   "id": "trois",
+   "mot": "trois",
+   "rang": 228,
+   "api": "tʁwa"
+  },
+  {
+   "id": "assez",
+   "mot": "assez",
+   "rang": 229,
+   "api": "ase"
+  },
+  {
+   "id": "famille",
+   "mot": "famille",
+   "rang": 230,
+   "api": "famij",
+   "api_qc": "famɪj"
+  },
+  {
+   "id": "du2",
+   "mot": "dû",
+   "rang": 231,
+   "api": "dy",
+   "api_qc": "d͡zy"
+  },
+  {
+   "id": "eh",
+   "mot": "eh",
+   "rang": 232,
+   "api": "e"
+  },
+  {
+   "id": "toutes",
+   "mot": "toutes",
+   "rang": 233,
+   "api": "tut",
+   "api_qc": "tʊt"
+  },
+  {
+   "id": "plait",
+   "mot": "plaît",
+   "rang": 234,
+   "api": "plɛ",
+   "api_qc": "pla"
+  },
+  {
+   "id": "pourrait",
+   "mot": "pourrait",
+   "rang": 235,
+   "api": "puʁɛ",
+   "api_qc": "pʊʁa"
+  },
+  {
+   "id": "travail",
+   "mot": "travail",
+   "rang": 236,
+   "api": "tʁavaj"
+  },
+  {
+   "id": "pris",
+   "mot": "pris",
+   "rang": 237,
+   "api": "pʁi"
+  },
+  {
+   "id": "pu",
+   "mot": "pu",
+   "rang": 238,
+   "api": "py"
+  },
+  {
+   "id": "tete",
+   "mot": "tête",
+   "rang": 239,
+   "api": "tɛt",
+   "api_qc": "tat"
+  },
+  {
+   "id": "quelle",
+   "mot": "quelle",
+   "rang": 240,
+   "api": "kɛl",
+   "api_qc": "kal"
+  },
+  {
+   "id": "sait",
+   "mot": "sait",
+   "rang": 241,
+   "api": "sɛ",
+   "api_qc": "sa"
+  },
+  {
+   "id": "sommes",
+   "mot": "sommes",
+   "rang": 242,
+   "api": "sɔm",
+   "api_qc": "sɑɔ̯m"
+  },
+  {
+   "id": "appelle",
+   "mot": "appelle",
+   "rang": 243,
+   "api": "apɛl",
+   "api_qc": "apal"
+  },
+  {
+   "id": "quelques",
+   "mot": "quelques",
+   "rang": 244,
+   "api": "kɛlkə",
+   "api_qc": "kalkə"
+  },
+  {
+   "id": "faites",
+   "mot": "faites",
+   "rang": 245,
+   "api": "fɛt",
+   "api_qc": "fat"
+  },
+  {
+   "id": "partir",
+   "mot": "partir",
+   "rang": 246,
+   "api": "paʁtiʁ",
+   "api_qc": "paʁt͡sɪʁ"
+  },
+  {
+   "id": "vite",
+   "mot": "vite",
+   "rang": 247,
+   "api": "vit",
+   "api_qc": "vɪt"
+  },
+  {
+   "id": "arrete",
+   "mot": "arrête",
+   "rang": 248,
+   "api": "aʁet"
+  },
+  {
+   "id": "seule",
+   "mot": "seule",
+   "rang": 249,
+   "api": "sœl"
+  },
+  {
+   "id": "serait",
+   "mot": "serait",
+   "rang": 250,
+   "api": "səʁɛ",
+   "api_qc": "səʁa"
+  },
+  {
+   "id": "voiture",
+   "mot": "voiture",
+   "rang": 251,
+   "api": "vwatyʁ",
+   "api_qc": "vwat͡sʏʁ"
+  },
+  {
+   "id": "enfants",
+   "mot": "enfants",
+   "rang": 252,
+   "api": "ɑ̃fɑ̃",
+   "api_qc": "ɑ̃fæ̃"
+  },
+  {
+   "id": "tuer",
+   "mot": "tuer",
+   "rang": 253,
+   "api": "tɥe"
+  },
+  {
+   "id": "merde",
+   "mot": "merde",
+   "rang": 254,
+   "api": "mɛʁd",
+   "api_qc": "maʁd"
+  },
+  {
+   "id": "he",
+   "mot": "hé",
+   "rang": 255,
+   "api": "ʼe"
+  },
+  {
+   "id": "pendant",
+   "mot": "pendant",
+   "rang": 256,
+   "api": "pɑ̃dɑ̃",
+   "api_qc": "pɑ̃dæ̃"
+  },
+  {
+   "id": "idee",
+   "mot": "idée",
+   "rang": 257,
+   "api": "ide"
+  },
+  {
+   "id": "chance",
+   "mot": "chance",
+   "rang": 258,
+   "api": "ʃɑ̃s",
+   "api_qc": "ʃãũ̯s"
+  },
+  {
+   "id": "parle",
+   "mot": "parle",
+   "rang": 259,
+   "api": "paʁl"
+  },
+  {
+   "id": "aurait",
+   "mot": "aurait",
+   "rang": 260,
+   "api": "ɔʁɛ",
+   "api_qc": "ɑɔ̯ʁa"
+  },
+  {
+   "id": "part",
+   "mot": "part",
+   "rang": 261,
+   "api": "paʁ"
+  },
+  {
+   "id": "elles",
+   "mot": "elles",
+   "rang": 262,
+   "api": "ɛl",
+   "api_qc": "i"
+  },
+  {
+   "id": "jours",
+   "mot": "jours",
+   "rang": 263,
+   "api": "ʒuʁ"
+  },
+  {
+   "id": "grand",
+   "mot": "grand",
+   "rang": 264,
+   "api": "gʁɑ̃",
+   "api_qc": "gʁæ̃"
+  },
+  {
+   "id": "aujourdhui",
+   "mot": "aujourd'hui",
+   "rang": 265,
+   "api": "oʒuʁdɥi"
+  },
+  {
+   "id": "venir",
+   "mot": "venir",
+   "rang": 266,
+   "api": "vəniʁ",
+   "api_qc": "vənɪʁ"
+  },
+  {
+   "id": "ami",
+   "mot": "ami",
+   "rang": 267,
+   "api": "ami"
+  },
+  {
+   "id": "demain",
+   "mot": "demain",
+   "rang": 268,
+   "api": "dəmɛ̃",
+   "api_qc": "dəmẽĩ̯"
+  },
+  {
+   "id": "hein",
+   "mot": "hein",
+   "rang": 269,
+   "api": "ʼɛ̃",
+   "api_qc": "ʼẽĩ̯"
+  },
+  {
+   "id": "tard",
+   "mot": "tard",
+   "rang": 270,
+   "api": "taʁ"
+  },
+  {
+   "id": "puis",
+   "mot": "puis",
+   "rang": 271,
+   "api": "pɥi"
+  },
+  {
+   "id": "truc",
+   "mot": "truc",
+   "rang": 272,
+   "api": "tʁyk",
+   "api_qc": "tʁʏk"
+  },
+  {
+   "id": "passer",
+   "mot": "passer",
+   "rang": 273,
+   "api": "pase"
+  },
+  {
+   "id": "petite",
+   "mot": "petite",
+   "rang": 274,
+   "api": "pətit",
+   "api_qc": "pət͡sɪt"
+  },
+  {
+   "id": "tant",
+   "mot": "tant",
+   "rang": 275,
+   "api": "tɑ̃",
+   "api_qc": "tæ̃"
+  },
+  {
+   "id": "connais",
+   "mot": "connais",
+   "rang": 276,
+   "api": "kɔnɛ",
+   "api_qc": "kɑɔ̯na"
+  },
+  {
+   "id": "combien",
+   "mot": "combien",
+   "rang": 277,
+   "api": "kɔ̃bjɛ̃",
+   "api_qc": "kõũ̯bjẽĩ̯"
+  },
+  {
+   "id": "mec",
+   "mot": "mec",
+   "rang": 278,
+   "api": "mɛk",
+   "api_qc": "mak"
+  },
+  {
+   "id": "sens",
+   "mot": "sens",
+   "rang": 279,
+   "api": "sɑ̃s"
+  },
+  {
+   "id": "pouvez",
+   "mot": "pouvez",
+   "rang": 280,
+   "api": "puve",
+   "api_qc": "pʊve"
+  },
+  {
+   "id": "porte",
+   "mot": "porte",
+   "rang": 281,
+   "api": "pɔʁt",
+   "api_qc": "pɑɔ̯ʁt"
+  },
+  {
+   "id": "sortir",
+   "mot": "sortir",
+   "rang": 282,
+   "api": "sɔʁtiʁ",
+   "api_qc": "sɑɔ̯ʁt͡sɪʁ"
+  },
+  {
+   "id": "super",
+   "mot": "super",
+   "rang": 283,
+   "api": "sypɛʁ",
+   "api_qc": "sʏpaʁ"
+  },
+  {
+   "id": "heure",
+   "mot": "heure",
+   "rang": 284,
+   "api": "œʁ"
+  },
+  {
+   "id": "contre",
+   "mot": "contre",
+   "rang": 285,
+   "api": "kɔ̃tʁ",
+   "api_qc": "kõũ̯t"
+  },
+  {
+   "id": "coup",
+   "mot": "coup",
+   "rang": 286,
+   "api": "ku"
+  },
+  {
+   "id": "comprends",
+   "mot": "comprends",
+   "rang": 287,
+   "api": "kɔ̃pʁɑ̃",
+   "api_qc": "kõũ̯pʁæ̃"
+  },
+  {
+   "id": "entendu",
+   "mot": "entendu",
+   "rang": 288,
+   "api": "ɑ̃tɑ̃dy",
+   "api_qc": "ɑ̃tɑ̃d͡zy"
+  },
+  {
+   "id": "vient",
+   "mot": "vient",
+   "rang": 289,
+   "api": "vjɛ̃",
+   "api_qc": "vjẽĩ̯"
+  },
+  {
+   "id": "allons",
+   "mot": "allons",
+   "rang": 290,
+   "api": "alɔ̃",
+   "api_qc": "alõũ̯"
+  },
+  {
+   "id": "ensemble",
+   "mot": "ensemble",
+   "rang": 291,
+   "api": "ɑ̃sɑ̃bl",
+   "api_qc": "ɑ̃sãũ̯b"
+  },
+  {
+   "id": "nouveau",
+   "mot": "nouveau",
+   "rang": 292,
+   "api": "nuvo",
+   "api_qc": "nʊvo"
+  },
+  {
+   "id": "amour",
+   "mot": "amour",
+   "rang": 293,
+   "api": "amuʁ",
+   "api_qc": "amʊʁ"
+  },
+  {
+   "id": "importe",
+   "mot": "importe",
+   "rang": 294,
+   "api": "ɛ̃pɔʁt",
+   "api_qc": "ẽĩ̯pɑɔ̯ʁt"
+  },
+  {
+   "id": "sang",
+   "mot": "sang",
+   "rang": 295,
+   "api": "sɑ̃",
+   "api_qc": "sæ̃"
+  },
+  {
+   "id": "desolee",
+   "mot": "désolée",
+   "rang": 296,
+   "api": "dezɔle",
+   "api_qc": "dezɑɔ̯le"
+  },
+  {
+   "id": "cas",
+   "mot": "cas",
+   "rang": 297,
+   "api": "ka",
+   "api_qc": "kɔ"
+  },
+  {
+   "id": "sous",
+   "mot": "sous",
+   "rang": 298,
+   "api": "su"
+  },
+  {
+   "id": "rester",
+   "mot": "rester",
+   "rang": 299,
+   "api": "ʁɛste",
+   "api_qc": "ʁaste"
+  },
+  {
+   "id": "amis",
+   "mot": "amis",
+   "rang": 300,
+   "api": "ami"
+  },
+  {
+   "id": "prends",
+   "mot": "prends",
+   "rang": 301,
+   "api": "pʁɑ̃",
+   "api_qc": "pʁæ̃"
+  },
+  {
+   "id": "fini",
+   "mot": "fini",
+   "rang": 302,
+   "api": "fini",
+   "api_qc": "fɪni"
+  },
+  {
+   "id": "hommes",
+   "mot": "hommes",
+   "rang": 303,
+   "api": "ɔm",
+   "api_qc": "ɑɔ̯m"
+  },
+  {
+   "id": "tue",
+   "mot": "tué",
+   "rang": 304,
+   "api": "tɥe"
+  },
+  {
+   "id": "question",
+   "mot": "question",
+   "rang": 305,
+   "api": "kɛstjɔ̃",
+   "api_qc": "kast͡sjõũ̯"
+  },
+  {
+   "id": "partie",
+   "mot": "partie",
+   "rang": 306,
+   "api": "paʁti",
+   "api_qc": "paʁt͡si"
+  },
+  {
+   "id": "histoire",
+   "mot": "histoire",
+   "rang": 307,
+   "api": "istwaʁ"
+  },
+  {
+   "id": "devrais",
+   "mot": "devrais",
+   "rang": 308,
+   "api": "dəvʁɛ",
+   "api_qc": "dəvʁa"
+  },
+  {
+   "id": "aide",
+   "mot": "aide",
+   "rang": 309,
+   "api": "ɛd",
+   "api_qc": "ad"
+  },
+  {
+   "id": "derniere",
+   "mot": "dernière",
+   "rang": 310,
+   "api": "dɛʁnjɛʁ",
+   "api_qc": "daʁnjaʁ"
+  },
+  {
+   "id": "demande",
+   "mot": "demande",
+   "rang": 311,
+   "api": "dəmɑ̃d",
+   "api_qc": "dəmãũ̯d"
+  },
+  {
+   "id": "chercher",
+   "mot": "chercher",
+   "rang": 312,
+   "api": "ʃɛʁʃe",
+   "api_qc": "ʃaʁʃe"
+  },
+  {
+   "id": "pensais",
+   "mot": "pensais",
+   "rang": 313,
+   "api": "pɑ̃sɛ",
+   "api_qc": "pɑ̃sa"
+  },
+  {
+   "id": "genre",
+   "mot": "genre",
+   "rang": 314,
+   "api": "ʒɑ̃ʁ",
+   "api_qc": "ʒãũ̯ʁ"
+  },
+  {
+   "id": "seulement",
+   "mot": "seulement",
+   "rang": 315,
+   "api": "sœlmɑ̃",
+   "api_qc": "sœlmæ̃"
+  },
+  {
+   "id": "police",
+   "mot": "police",
+   "rang": 316,
+   "api": "pɔlis",
+   "api_qc": "pɑɔ̯lɪs"
+  },
+  {
+   "id": "car",
+   "mot": "car",
+   "rang": 317,
+   "api": "kaʁ"
+  },
+  {
+   "id": "mois",
+   "mot": "mois",
+   "rang": 318,
+   "api": "mwa"
+  },
+  {
+   "id": "frere",
+   "mot": "frère",
+   "rang": 319,
+   "api": "fʁɛʁ",
+   "api_qc": "fʁaʁ"
+  },
+  {
+   "id": "laisser",
+   "mot": "laisser",
+   "rang": 320,
+   "api": "lɛse",
+   "api_qc": "lase"
+  },
+  {
+   "id": "aucun",
+   "mot": "aucun",
+   "rang": 321,
+   "api": "okœ̃",
+   "api_qc": "okœ̃˞"
+  },
+  {
+   "id": "mettre",
+   "mot": "mettre",
+   "rang": 322,
+   "api": "mɛtʁ",
+   "api_qc": "mat"
+  },
+  {
+   "id": "eux",
+   "mot": "eux",
+   "rang": 323,
+   "api": "ø"
+  },
+  {
+   "id": "laisse",
+   "mot": "laisse",
+   "rang": 324,
+   "api": "lɛs",
+   "api_qc": "las"
+  },
+  {
+   "id": "chaque",
+   "mot": "chaque",
+   "rang": 325,
+   "api": "ʃak"
+  },
+  {
+   "id": "ville",
+   "mot": "ville",
+   "rang": 326,
+   "api": "vil",
+   "api_qc": "vɪl"
+  },
+  {
+   "id": "arrive2",
+   "mot": "arrivé",
+   "rang": 327,
+   "api": "aʁive",
+   "api_qc": "aʁɪve"
+  },
+  {
+   "id": "devrait",
+   "mot": "devrait",
+   "rang": 328,
+   "api": "dəvʁɛ",
+   "api_qc": "dəvʁa"
+  },
+  {
+   "id": "parle2",
+   "mot": "parlé",
+   "rang": 329,
+   "api": "paʁle"
+  },
+  {
+   "id": "vont",
+   "mot": "vont",
+   "rang": 330,
+   "api": "vɔ̃",
+   "api_qc": "võũ̯"
+  },
+  {
+   "id": "longtemps",
+   "mot": "longtemps",
+   "rang": 331,
+   "api": "lɔ̃tɑ̃",
+   "api_qc": "lõũ̯tæ̃"
+  },
+  {
+   "id": "aucune",
+   "mot": "aucune",
+   "rang": 332,
+   "api": "okyn",
+   "api_qc": "okʏn"
+  },
+  {
+   "id": "heures",
+   "mot": "heures",
+   "rang": 333,
+   "api": "œʁ"
+  },
+  {
+   "id": "bebe",
+   "mot": "bébé",
+   "rang": 334,
+   "api": "bebe"
+  },
+  {
+   "id": "place",
+   "mot": "place",
+   "rang": 335,
+   "api": "plas"
+  },
+  {
+   "id": "revoir",
+   "mot": "revoir",
+   "rang": 336,
+   "api": "ʁəvwaʁ"
+  },
+  {
+   "id": "putain",
+   "mot": "putain",
+   "rang": 337,
+   "api": "pytɛ̃",
+   "api_qc": "pʏtẽĩ̯"
+  },
+  {
+   "id": "compris",
+   "mot": "compris",
+   "rang": 338,
+   "api": "kɔ̃pʁi",
+   "api_qc": "kõũ̯pʁi"
+  },
+  {
+   "id": "ni",
+   "mot": "ni",
+   "rang": 339,
+   "api": "ni"
+  },
+  {
+   "id": "savais",
+   "mot": "savais",
+   "rang": 340,
+   "api": "savɛ",
+   "api_qc": "sava"
+  },
+  {
+   "id": "leurs",
+   "mot": "leurs",
+   "rang": 341,
+   "api": "lœʁ"
+  },
+  {
+   "id": "etaient",
+   "mot": "étaient",
+   "rang": 342,
+   "api": "etɛ",
+   "api_qc": "eta"
+  },
+  {
+   "id": "attention",
+   "mot": "attention",
+   "rang": 343,
+   "api": "atɑ̃sjɔ̃",
+   "api_qc": "atɑ̃sjõũ̯"
+  },
+  {
+   "id": "donner",
+   "mot": "donner",
+   "rang": 344,
+   "api": "dɔne",
+   "api_qc": "dɑɔ̯ne"
+  },
+  {
+   "id": "affaire",
+   "mot": "affaire",
+   "rang": 345,
+   "api": "afɛʁ",
+   "api_qc": "afaʁ"
+  },
+  {
+   "id": "endroit",
+   "mot": "endroit",
+   "rang": 346,
+   "api": "ɑ̃dʁwa"
+  },
+  {
+   "id": "pourrais",
+   "mot": "pourrais",
+   "rang": 347,
+   "api": "puʁɛ",
+   "api_qc": "pʊʁa"
+  },
+  {
+   "id": "corps",
+   "mot": "corps",
+   "rang": 348,
+   "api": "kɔʁ",
+   "api_qc": "kɑɔ̯ʁ"
+  },
+  {
+   "id": "facon",
+   "mot": "façon",
+   "rang": 349,
+   "api": "fasɔ̃",
+   "api_qc": "fasõũ̯"
+  },
+  {
+   "id": "donne",
+   "mot": "donné",
+   "rang": 350,
+   "api": "dɔne",
+   "api_qc": "dɑɔ̯ne"
+  },
+  {
+   "id": "voici",
+   "mot": "voici",
+   "rang": 351,
+   "api": "vwasi"
+  },
+  {
+   "id": "train",
+   "mot": "train",
+   "rang": 352,
+   "api": "tʁɛ̃",
+   "api_qc": "tʁẽĩ̯"
+  },
+  {
+   "id": "dont",
+   "mot": "dont",
+   "rang": 353,
+   "api": "dɔ̃",
+   "api_qc": "dõũ̯"
+  },
+  {
+   "id": "ecoute",
+   "mot": "écoute",
+   "rang": 354,
+   "api": "ekut",
+   "api_qc": "ekʊt"
+  },
+  {
+   "id": "yeux",
+   "mot": "yeux",
+   "rang": 355,
+   "api": "jø"
+  },
+  {
+   "id": "trouve2",
+   "mot": "trouve",
+   "rang": 356,
+   "api": "tʁuv",
+   "api_qc": "tʁʊv"
+  },
+  {
+   "id": "pouvoir",
+   "mot": "pouvoir",
+   "rang": 357,
+   "api": "puvwaʁ",
+   "api_qc": "pʊvwaʁ"
+  },
+  {
+   "id": "type",
+   "mot": "type",
+   "rang": 358,
+   "api": "tip",
+   "api_qc": "t͡sɪp"
+  },
+  {
+   "id": "perdu",
+   "mot": "perdu",
+   "rang": 359,
+   "api": "pɛʁdy",
+   "api_qc": "paʁd͡zy"
+  },
+  {
+   "id": "premier",
+   "mot": "premier",
+   "rang": 360,
+   "api": "pʁəmje"
+  },
+  {
+   "id": "premiere",
+   "mot": "première",
+   "rang": 361,
+   "api": "pʁəmjɛʁ",
+   "api_qc": "pʁəmjaʁ"
+  },
+  {
+   "id": "cote",
+   "mot": "côté",
+   "rang": 362,
+   "api": "kote"
+  },
+  {
+   "id": "point",
+   "mot": "point",
+   "rang": 363,
+   "api": "pwɛ̃",
+   "api_qc": "pwẽĩ̯"
+  },
+  {
+   "id": "tellement",
+   "mot": "tellement",
+   "rang": 364,
+   "api": "tɛlmɑ̃",
+   "api_qc": "talmæ̃"
+  },
+  {
+   "id": "main",
+   "mot": "main",
+   "rang": 365,
+   "api": "mɛ̃",
+   "api_qc": "mẽĩ̯"
+  },
+  {
+   "id": "tiens",
+   "mot": "tiens",
+   "rang": 366,
+   "api": "tjɛ̃",
+   "api_qc": "t͡sjẽĩ̯"
+  },
+  {
+   "id": "sois",
+   "mot": "sois",
+   "rang": 367,
+   "api": "swa"
+  },
+  {
+   "id": "enfant",
+   "mot": "enfant",
+   "rang": 368,
+   "api": "ɑ̃fɑ̃",
+   "api_qc": "ɑ̃fæ̃"
+  },
+  {
+   "id": "vieux",
+   "mot": "vieux",
+   "rang": 369,
+   "api": "vjø"
+  },
+  {
+   "id": "matin",
+   "mot": "matin",
+   "rang": 370,
+   "api": "matɛ̃",
+   "api_qc": "matẽĩ̯"
+  },
+  {
+   "id": "venu",
+   "mot": "venu",
+   "rang": 371,
+   "api": "vəny"
+  },
+  {
+   "id": "pardon",
+   "mot": "pardon",
+   "rang": 372,
+   "api": "paʁdɔ̃",
+   "api_qc": "paʁdõũ̯"
+  },
+  {
+   "id": "labas",
+   "mot": "là-bas",
+   "rang": 373,
+   "api": "laba",
+   "api_qc": "labɔ"
+  },
+  {
+   "id": "suite",
+   "mot": "suite",
+   "rang": 374,
+   "api": "sɥit"
+  },
+  {
+   "id": "vers",
+   "mot": "vers",
+   "rang": 375,
+   "api": "vɛʁ",
+   "api_qc": "vaʁ"
+  },
+  {
+   "id": "minutes",
+   "mot": "minutes",
+   "rang": 376,
+   "api": "minyt",
+   "api_qc": "mɪnʏt"
+  },
+  {
+   "id": "demande2",
+   "mot": "demandé",
+   "rang": 377,
+   "api": "dəmɑ̃de"
+  },
+  {
+   "id": "venez",
+   "mot": "venez",
+   "rang": 378,
+   "api": "vəne"
+  },
+  {
+   "id": "devant",
+   "mot": "devant",
+   "rang": 379,
+   "api": "dəvɑ̃",
+   "api_qc": "dəvæ̃"
+  },
+  {
+   "id": "enfin",
+   "mot": "enfin",
+   "rang": 380,
+   "api": "ɑ̃fɛ̃",
+   "api_qc": "ɑ̃fẽĩ̯"
+  },
+  {
+   "id": "arreter",
+   "mot": "arrêter",
+   "rang": 381,
+   "api": "aʁete"
+  },
+  {
+   "id": "cause",
+   "mot": "cause",
+   "rang": 382,
+   "api": "koz"
+  },
+  {
+   "id": "nouvelle",
+   "mot": "nouvelle",
+   "rang": 383,
+   "api": "nuvɛl",
+   "api_qc": "nʊval"
+  },
+  {
+   "id": "attendez",
+   "mot": "attendez",
+   "rang": 384,
+   "api": "atɑ̃de"
+  },
+  {
+   "id": "chambre",
+   "mot": "chambre",
+   "rang": 385,
+   "api": "ʃɑ̃bʁ",
+   "api_qc": "ʃãũ̯b"
+  },
+  {
+   "id": "droit",
+   "mot": "droit",
+   "rang": 386,
+   "api": "dʁwa"
+  },
+  {
+   "id": "parti",
+   "mot": "parti",
+   "rang": 387,
+   "api": "paʁti",
+   "api_qc": "paʁt͡si"
+  },
+  {
+   "id": "mis",
+   "mot": "mis",
+   "rang": 388,
+   "api": "mi"
+  },
+  {
+   "id": "eau",
+   "mot": "eau",
+   "rang": 389,
+   "api": "o"
+  },
+  {
+   "id": "compte",
+   "mot": "compte",
+   "rang": 390,
+   "api": "kɔ̃t",
+   "api_qc": "kõũ̯t"
+  },
+  {
+   "id": "dirait",
+   "mot": "dirait",
+   "rang": 391,
+   "api": "diʁɛ",
+   "api_qc": "d͡zɪʁa"
+  },
+  {
+   "id": "terre",
+   "mot": "terre",
+   "rang": 392,
+   "api": "tɛʁ",
+   "api_qc": "taʁ"
+  },
+  {
+   "id": "belle",
+   "mot": "belle",
+   "rang": 393,
+   "api": "bɛl",
+   "api_qc": "bal"
+  },
+  {
+   "id": "espere",
+   "mot": "espère",
+   "rang": 394,
+   "api": "ɛspɛʁ",
+   "api_qc": "aspaʁ"
+  },
+  {
+   "id": "aimerais",
+   "mot": "aimerais",
+   "rang": 395,
+   "api": "ɛməʁɛ",
+   "api_qc": "aməʁa"
+  },
+  {
+   "id": "loin",
+   "mot": "loin",
+   "rang": 396,
+   "api": "lwɛ̃",
+   "api_qc": "lwẽĩ̯"
+  },
+  {
+   "id": "mari",
+   "mot": "mari",
+   "rang": 397,
+   "api": "maʁi"
+  },
+  {
+   "id": "donne2",
+   "mot": "donne",
+   "rang": 398,
+   "api": "dɔn",
+   "api_qc": "dɑɔ̯n"
+  },
+  {
+   "id": "fin",
+   "mot": "fin",
+   "rang": 399,
+   "api": "fɛ̃",
+   "api_qc": "fẽĩ̯"
+  },
+  {
+   "id": "croire",
+   "mot": "croire",
+   "rang": 400,
+   "api": "kʁwaʁ"
+  },
+  {
+   "id": "aura",
+   "mot": "aura",
+   "rang": 401,
+   "api": "oʁa"
+  },
+  {
+   "id": "gros",
+   "mot": "gros",
+   "rang": 402,
+   "api": "gʁo"
+  },
+  {
+   "id": "boulot",
+   "mot": "boulot",
+   "rang": 403,
+   "api": "bulo",
+   "api_qc": "bʊlo"
+  },
+  {
+   "id": "plutot",
+   "mot": "plutôt",
+   "rang": 404,
+   "api": "plyto",
+   "api_qc": "plʏto"
+  },
+  {
+   "id": "cherie",
+   "mot": "chérie",
+   "rang": 405,
+   "api": "ʃeʁi"
+  },
+  {
+   "id": "pret",
+   "mot": "prêt",
+   "rang": 406,
+   "api": "pʁɛ",
+   "api_qc": "pʁa"
+  },
+  {
+   "id": "filles",
+   "mot": "filles",
+   "rang": 407,
+   "api": "fij",
+   "api_qc": "fɪj"
+  },
+  {
+   "id": "bureau",
+   "mot": "bureau",
+   "rang": 408,
+   "api": "byʁo",
+   "api_qc": "bʏʁo"
+  },
+  {
+   "id": "mourir",
+   "mot": "mourir",
+   "rang": 409,
+   "api": "muʁiʁ",
+   "api_qc": "mʊʁɪʁ"
+  },
+  {
+   "id": "hier",
+   "mot": "hier",
+   "rang": 410,
+   "api": "ijɛʁ",
+   "api_qc": "ijaʁ"
+  },
+  {
+   "id": "possible",
+   "mot": "possible",
+   "rang": 411,
+   "api": "pɔsibl",
+   "api_qc": "pɑɔ̯sɪb"
+  },
+  {
+   "id": "jouer",
+   "mot": "jouer",
+   "rang": 412,
+   "api": "ʒwe"
+  },
+  {
+   "id": "demander",
+   "mot": "demander",
+   "rang": 413,
+   "api": "dəmɑ̃de"
+  },
+  {
+   "id": "celui",
+   "mot": "celui",
+   "rang": 414,
+   "api": "səlɥi"
+  },
+  {
+   "id": "voulait",
+   "mot": "voulait",
+   "rang": 415,
+   "api": "vulɛ",
+   "api_qc": "vʊla"
+  },
+  {
+   "id": "beau",
+   "mot": "beau",
+   "rang": 416,
+   "api": "bo"
+  },
+  {
+   "id": "jeune",
+   "mot": "jeune",
+   "rang": 417,
+   "api": "ʒœn"
+  },
+  {
+   "id": "euh",
+   "mot": "euh",
+   "rang": 418,
+   "api": "ø"
+  },
+  {
+   "id": "dehors",
+   "mot": "dehors",
+   "rang": 419,
+   "api": "dəɔʁ",
+   "api_qc": "dəɑɔ̯ʁ"
+  },
+  {
+   "id": "docteur",
+   "mot": "docteur",
+   "rang": 420,
+   "api": "dɔktœʁ",
+   "api_qc": "dɑɔ̯ktœʁ"
+  },
+  {
+   "id": "confiance",
+   "mot": "confiance",
+   "rang": 421,
+   "api": "kɔ̃fjɑ̃s",
+   "api_qc": "kõũ̯fjãũ̯s"
+  },
+  {
+   "id": "appeler",
+   "mot": "appeler",
+   "rang": 422,
+   "api": "aple"
+  },
+  {
+   "id": "annees",
+   "mot": "années",
+   "rang": 423,
+   "api": "ane"
+  },
+  {
+   "id": "verite",
+   "mot": "vérité",
+   "rang": 424,
+   "api": "veʁite",
+   "api_qc": "veʁɪte"
+  },
+  {
+   "id": "ecole",
+   "mot": "école",
+   "rang": 425,
+   "api": "ekɔl",
+   "api_qc": "ekɑɔ̯l"
+  },
+  {
+   "id": "chef",
+   "mot": "chef",
+   "rang": 426,
+   "api": "ʃɛf",
+   "api_qc": "ʃaf"
+  },
+  {
+   "id": "femmes",
+   "mot": "femmes",
+   "rang": 427,
+   "api": "fam"
+  },
+  {
+   "id": "propos",
+   "mot": "propos",
+   "rang": 428,
+   "api": "pʁɔpo",
+   "api_qc": "pʁɑɔ̯po"
+  },
+  {
+   "id": "semaine",
+   "mot": "semaine",
+   "rang": 429,
+   "api": "smɛn",
+   "api_qc": "sman"
+  },
+  {
+   "id": "vivre",
+   "mot": "vivre",
+   "rang": 430,
+   "api": "vivʁ",
+   "api_qc": "vɪv"
+  },
+  {
+   "id": "regardez",
+   "mot": "regardez",
+   "rang": 431,
+   "api": "ʁəgaʁde"
+  },
+  {
+   "id": "feu",
+   "mot": "feu",
+   "rang": 432,
+   "api": "fø"
+  },
+  {
+   "id": "journee",
+   "mot": "journée",
+   "rang": 433,
+   "api": "ʒuʁne"
+  },
+  {
+   "id": "madame",
+   "mot": "madame",
+   "rang": 434,
+   "api": "madam"
+  },
+  {
+   "id": "telephone",
+   "mot": "téléphone",
+   "rang": 435,
+   "api": "telefɔn",
+   "api_qc": "telefɑɔ̯n"
+  },
+  {
+   "id": "pres",
+   "mot": "près",
+   "rang": 436,
+   "api": "pʁɛ",
+   "api_qc": "pʁa"
+  },
+  {
+   "id": "affaires",
+   "mot": "affaires",
+   "rang": 437,
+   "api": "afɛʁ",
+   "api_qc": "afaʁ"
+  },
+  {
+   "id": "meilleur",
+   "mot": "meilleur",
+   "rang": 438,
+   "api": "mɛjœʁ",
+   "api_qc": "majœʁ"
+  },
+  {
+   "id": "devez",
+   "mot": "devez",
+   "rang": 439,
+   "api": "dəve"
+  },
+  {
+   "id": "dessus",
+   "mot": "dessus",
+   "rang": 440,
+   "api": "dəsy"
+  },
+  {
+   "id": "mains",
+   "mot": "mains",
+   "rang": 441,
+   "api": "mɛ̃",
+   "api_qc": "mẽĩ̯"
+  },
+  {
+   "id": "penses",
+   "mot": "penses",
+   "rang": 442,
+   "api": "pɑ̃s",
+   "api_qc": "pãũ̯s"
+  },
+  {
+   "id": "prie",
+   "mot": "prie",
+   "rang": 443,
+   "api": "pʁi"
+  },
+  {
+   "id": "equipe",
+   "mot": "équipe",
+   "rang": 444,
+   "api": "ekip",
+   "api_qc": "ekɪp"
+  },
+  {
+   "id": "grande",
+   "mot": "grande",
+   "rang": 445,
+   "api": "gʁɑ̃d",
+   "api_qc": "gʁãũ̯d"
+  },
+  {
+   "id": "manger",
+   "mot": "manger",
+   "rang": 446,
+   "api": "mɑ̃ʒe"
+  },
+  {
+   "id": "arriver",
+   "mot": "arriver",
+   "rang": 447,
+   "api": "aʁive",
+   "api_qc": "aʁɪve"
+  },
+  {
+   "id": "dur",
+   "mot": "dur",
+   "rang": 448,
+   "api": "dyʁ",
+   "api_qc": "d͡zʏʁ"
+  },
+  {
+   "id": "guerre",
+   "mot": "guerre",
+   "rang": 449,
+   "api": "gɛʁ",
+   "api_qc": "gaʁ"
+  },
+  {
+   "id": "ait",
+   "mot": "ait",
+   "rang": 450,
+   "api": "ɛ",
+   "api_qc": "a"
+  },
+  {
+   "id": "appele",
+   "mot": "appelé",
+   "rang": 451,
+   "api": "aple"
+  },
+  {
+   "id": "marche",
+   "mot": "marche",
+   "rang": 452,
+   "api": "maʁʃ"
+  },
+  {
+   "id": "securite",
+   "mot": "sécurité",
+   "rang": 453,
+   "api": "sekyʁite",
+   "api_qc": "sekʏʁɪte"
+  },
+  {
+   "id": "garcon",
+   "mot": "garçon",
+   "rang": 454,
+   "api": "gaʁsɔ̃",
+   "api_qc": "gaʁsõũ̯"
+  },
+  {
+   "id": "essaie",
+   "mot": "essaie",
+   "rang": 455,
+   "api": "ese"
+  },
+  {
+   "id": "important",
+   "mot": "important",
+   "rang": 456,
+   "api": "ɛ̃pɔʁtɑ̃",
+   "api_qc": "ẽĩ̯pɑɔ̯ʁtæ̃"
+  },
+  {
+   "id": "dites",
+   "mot": "dites",
+   "rang": 457,
+   "api": "dit",
+   "api_qc": "d͡zɪt"
+  },
+  {
+   "id": "exactement",
+   "mot": "exactement",
+   "rang": 458,
+   "api": "ɛgzaktəmɑ̃",
+   "api_qc": "agzaktəmæ̃"
+  },
+  {
+   "id": "font",
+   "mot": "font",
+   "rang": 459,
+   "api": "fɔ̃",
+   "api_qc": "fõũ̯"
+  },
+  {
+   "id": "fort",
+   "mot": "fort",
+   "rang": 460,
+   "api": "fɔʁ",
+   "api_qc": "fɑɔ̯ʁ"
+  },
+  {
+   "id": "presque",
+   "mot": "presque",
+   "rang": 461,
+   "api": "pʁɛsk",
+   "api_qc": "pʁas"
+  },
+  {
+   "id": "plein",
+   "mot": "plein",
+   "rang": 462,
+   "api": "plɛ̃",
+   "api_qc": "plẽĩ̯"
+  },
+  {
+   "id": "derriere",
+   "mot": "derrière",
+   "rang": 463,
+   "api": "dɛʁjɛʁ",
+   "api_qc": "daʁjaʁ"
+  },
+  {
+   "id": "ben",
+   "mot": "ben",
+   "rang": 464,
+   "api": "bɛ̃",
+   "api_qc": "bẽĩ̯"
+  },
+  {
+   "id": "mariage",
+   "mot": "mariage",
+   "rang": 465,
+   "api": "maʁjaʒ"
+  },
+  {
+   "id": "parents",
+   "mot": "parents",
+   "rang": 466,
+   "api": "paʁɑ̃",
+   "api_qc": "paʁæ̃"
+  },
+  {
+   "id": "capitaine",
+   "mot": "capitaine",
+   "rang": 467,
+   "api": "kapitɛn",
+   "api_qc": "kapɪtan"
+  },
+  {
+   "id": "dernier",
+   "mot": "dernier",
+   "rang": 468,
+   "api": "dɛʁnje",
+   "api_qc": "daʁnje"
+  },
+  {
+   "id": "fou",
+   "mot": "fou",
+   "rang": 469,
+   "api": "fu"
+  },
+  {
+   "id": "ceux",
+   "mot": "ceux",
+   "rang": 470,
+   "api": "sø"
+  },
+  {
+   "id": "tomber",
+   "mot": "tomber",
+   "rang": 471,
+   "api": "tɔ̃be",
+   "api_qc": "tõũ̯be"
+  },
+  {
+   "id": "attendre",
+   "mot": "attendre",
+   "rang": 472,
+   "api": "atɑ̃dʁ",
+   "api_qc": "atãũ̯d"
+  },
+  {
+   "id": "vue",
+   "mot": "vue",
+   "rang": 473,
+   "api": "vy"
+  },
+  {
+   "id": "pense2",
+   "mot": "pensé",
+   "rang": 474,
+   "api": "pɑ̃se"
+  },
+  {
+   "id": "souviens",
+   "mot": "souviens",
+   "rang": 475,
+   "api": "suvjɛ̃",
+   "api_qc": "sʊvjẽĩ̯"
+  },
+  {
+   "id": "envie",
+   "mot": "envie",
+   "rang": 476,
+   "api": "ɑ̃vi"
+  },
+  {
+   "id": "fete",
+   "mot": "fête",
+   "rang": 477,
+   "api": "fɛt",
+   "api_qc": "fat"
+  },
+  {
+   "id": "jeu",
+   "mot": "jeu",
+   "rang": 478,
+   "api": "ʒø"
+  },
+  {
+   "id": "genial",
+   "mot": "génial",
+   "rang": 479,
+   "api": "ʒenjal"
+  },
+  {
+   "id": "pays",
+   "mot": "pays",
+   "rang": 480,
+   "api": "pei"
+  },
+  {
+   "id": "garde",
+   "mot": "garde",
+   "rang": 481,
+   "api": "gaʁd"
+  },
+  {
+   "id": "cours",
+   "mot": "cours",
+   "rang": 482,
+   "api": "kuʁ",
+   "api_qc": "kʊʁ"
+  },
+  {
+   "id": "bientot",
+   "mot": "bientôt",
+   "rang": 483,
+   "api": "bjɛ̃to",
+   "api_qc": "bjẽĩ̯to"
+  },
+  {
+   "id": "numero",
+   "mot": "numéro",
+   "rang": 484,
+   "api": "nymeʁo",
+   "api_qc": "nʏmeʁo"
+  },
+  {
+   "id": "personnes",
+   "mot": "personnes",
+   "rang": 485,
+   "api": "pɛʁsɔn",
+   "api_qc": "paʁsɑɔ̯n"
+  },
+  {
+   "id": "cinq",
+   "mot": "cinq",
+   "rang": 486,
+   "api": "sɛ̃k",
+   "api_qc": "sãɪ̯̃k"
+  },
+  {
+   "id": "parfait",
+   "mot": "parfait",
+   "rang": 487,
+   "api": "paʁfɛ",
+   "api_qc": "paʁfa"
+  },
+  {
+   "id": "laisse2",
+   "mot": "laissé",
+   "rang": 488,
+   "api": "lɛse",
+   "api_qc": "lase"
+  },
+  {
+   "id": "ainsi",
+   "mot": "ainsi",
+   "rang": 489,
+   "api": "ɛ̃si",
+   "api_qc": "ẽĩ̯si"
+  },
+  {
+   "id": "retour",
+   "mot": "retour",
+   "rang": 490,
+   "api": "ʁətuʁ",
+   "api_qc": "ʁətʊʁ"
+  },
+  {
+   "id": "semble",
+   "mot": "semble",
+   "rang": 491,
+   "api": "sɑ̃bl",
+   "api_qc": "sãũ̯b"
+  },
+  {
+   "id": "autant",
+   "mot": "autant",
+   "rang": 492,
+   "api": "otɑ̃",
+   "api_qc": "otæ̃"
+  },
+  {
+   "id": "peine",
+   "mot": "peine",
+   "rang": 493,
+   "api": "pɛn",
+   "api_qc": "pan"
+  },
+  {
+   "id": "minute",
+   "mot": "minute",
+   "rang": 494,
+   "api": "minyt",
+   "api_qc": "mɪnʏt"
+  },
+  {
+   "id": "essaye",
+   "mot": "essayé",
+   "rang": 495,
+   "api": "eseje"
+  },
+  {
+   "id": "plan",
+   "mot": "plan",
+   "rang": 496,
+   "api": "plɑ̃",
+   "api_qc": "plæ̃"
+  },
+  {
+   "id": "instant",
+   "mot": "instant",
+   "rang": 497,
+   "api": "ɛ̃stɑ̃",
+   "api_qc": "ẽĩ̯stæ̃"
+  },
+  {
+   "id": "serai",
+   "mot": "serai",
+   "rang": 498,
+   "api": "səʁɛ",
+   "api_qc": "səʁa"
+  },
+  {
+   "id": "prison",
+   "mot": "prison",
+   "rang": 499,
+   "api": "pʁizɔ̃",
+   "api_qc": "pʁɪzõũ̯"
+  },
+  {
+   "id": "penser",
+   "mot": "penser",
+   "rang": 500,
+   "api": "pɑ̃se"
+  },
+  {
+   "id": "essayer",
+   "mot": "essayer",
+   "rang": 501,
+   "api": "eseje"
+  },
+  {
+   "id": "prend",
+   "mot": "prend",
+   "rang": 502,
+   "api": "pʁɑ̃",
+   "api_qc": "pʁæ̃"
+  },
+  {
+   "id": "arme",
+   "mot": "arme",
+   "rang": 503,
+   "api": "aʁm"
+  },
+  {
+   "id": "mauvais",
+   "mot": "mauvais",
+   "rang": 504,
+   "api": "movɛ",
+   "api_qc": "mova"
+  },
+  {
+   "id": "mot",
+   "mot": "mot",
+   "rang": 505,
+   "api": "mo"
+  },
+  {
+   "id": "travailler",
+   "mot": "travailler",
+   "rang": 506,
+   "api": "tʁavaje"
+  },
+  {
+   "id": "quatre",
+   "mot": "quatre",
+   "rang": 507,
+   "api": "katʁ",
+   "api_qc": "kat"
+  },
+  {
+   "id": "rentrer",
+   "mot": "rentrer",
+   "rang": 508,
+   "api": "ʁɑ̃tʁe"
+  },
+  {
+   "id": "regarder",
+   "mot": "regarder",
+   "rang": 509,
+   "api": "ʁəgaʁde"
+  },
+  {
+   "id": "choix",
+   "mot": "choix",
+   "rang": 510,
+   "api": "ʃwa"
+  },
+  {
+   "id": "parfois",
+   "mot": "parfois",
+   "rang": 511,
+   "api": "paʁfwa"
+  },
+  {
+   "id": "film",
+   "mot": "film",
+   "rang": 512,
+   "api": "film",
+   "api_qc": "fɪlm"
+  },
+  {
+   "id": "abord",
+   "mot": "abord",
+   "rang": 513,
+   "api": "abɔʁ",
+   "api_qc": "abɑɔ̯ʁ"
+  },
+  {
+   "id": "voyez",
+   "mot": "voyez",
+   "rang": 514,
+   "api": "vwaje"
+  },
+  {
+   "id": "faute",
+   "mot": "faute",
+   "rang": 515,
+   "api": "fot"
+  },
+  {
+   "id": "facile",
+   "mot": "facile",
+   "rang": 516,
+   "api": "fasil",
+   "api_qc": "fasɪl"
+  },
+  {
+   "id": "croyais",
+   "mot": "croyais",
+   "rang": 517,
+   "api": "kʁwajɛ",
+   "api_qc": "kʁwaja"
+  },
+  {
+   "id": "bas",
+   "mot": "bas",
+   "rang": 518,
+   "api": "ba"
+  },
+  {
+   "id": "changer",
+   "mot": "changer",
+   "rang": 519,
+   "api": "ʃɑ̃ʒe"
+  },
+  {
+   "id": "entendre",
+   "mot": "entendre",
+   "rang": 520,
+   "api": "ɑ̃tɑ̃dʁ",
+   "api_qc": "ɑ̃tãũ̯d"
+  },
+  {
+   "id": "plaisir",
+   "mot": "plaisir",
+   "rang": 521,
+   "api": "pleziʁ",
+   "api_qc": "plezɪʁ"
+  },
+  {
+   "id": "heureux",
+   "mot": "heureux",
+   "rang": 522,
+   "api": "œʁø"
+  },
+  {
+   "id": "entrer",
+   "mot": "entrer",
+   "rang": 523,
+   "api": "ɑ̃tʁe"
+  },
+  {
+   "id": "voudrais",
+   "mot": "voudrais",
+   "rang": 524,
+   "api": "vudʁɛ",
+   "api_qc": "vʊdʁa"
+  },
+  {
+   "id": "propre",
+   "mot": "propre",
+   "rang": 525,
+   "api": "pʁɔpʁ",
+   "api_qc": "pʁɑɔ̯pʁ"
+  },
+  {
+   "id": "etiez",
+   "mot": "étiez",
+   "rang": 526,
+   "api": "etje",
+   "api_qc": "et͡sje"
+  },
+  {
+   "id": "tour",
+   "mot": "tour",
+   "rang": 527,
+   "api": "tuʁ",
+   "api_qc": "tʊʁ"
+  },
+  {
+   "id": "fera",
+   "mot": "fera",
+   "rang": 528,
+   "api": "fɛʁa",
+   "api_qc": "faʁɔ"
+  },
+  {
+   "id": "ensuite",
+   "mot": "ensuite",
+   "rang": 529,
+   "api": "ɑ̃sɥit"
+  },
+  {
+   "id": "garder",
+   "mot": "garder",
+   "rang": 530,
+   "api": "gaʁde"
+  },
+  {
+   "id": "agent",
+   "mot": "agent",
+   "rang": 531,
+   "api": "aʒɑ̃",
+   "api_qc": "aʒæ̃"
+  },
+  {
+   "id": "allait",
+   "mot": "allait",
+   "rang": 532,
+   "api": "alɛ",
+   "api_qc": "ala"
+  },
+  {
+   "id": "lit",
+   "mot": "lit",
+   "rang": 533,
+   "api": "li"
+  },
+  {
+   "id": "travaille",
+   "mot": "travaille",
+   "rang": 534,
+   "api": "tʁavaj"
+  },
+  {
+   "id": "adore",
+   "mot": "adore",
+   "rang": 535,
+   "api": "adɔʁ",
+   "api_qc": "adɑɔ̯ʁ"
+  },
+  {
+   "id": "amie",
+   "mot": "amie",
+   "rang": 536,
+   "api": "ami"
+  },
+  {
+   "id": "rendre",
+   "mot": "rendre",
+   "rang": 537,
+   "api": "ʁɑ̃dʁ",
+   "api_qc": "ʁãũ̯d"
+  },
+  {
+   "id": "route",
+   "mot": "route",
+   "rang": 538,
+   "api": "ʁut",
+   "api_qc": "ʁʊt"
+  },
+  {
+   "id": "lieu",
+   "mot": "lieu",
+   "rang": 539,
+   "api": "ljø"
+  },
+  {
+   "id": "annee",
+   "mot": "année",
+   "rang": 540,
+   "api": "ane"
+  },
+  {
+   "id": "voit",
+   "mot": "voit",
+   "rang": 541,
+   "api": "vwa"
+  },
+  {
+   "id": "commence",
+   "mot": "commence",
+   "rang": 542,
+   "api": "kɔmɑ̃s",
+   "api_qc": "kɑɔ̯mãũ̯s"
+  },
+  {
+   "id": "service",
+   "mot": "service",
+   "rang": 543,
+   "api": "sɛʁvis",
+   "api_qc": "saʁvɪs"
+  },
+  {
+   "id": "devoir",
+   "mot": "devoir",
+   "rang": 544,
+   "api": "dəvwaʁ"
+  },
+  {
+   "id": "attend",
+   "mot": "attend",
+   "rang": 545,
+   "api": "atɑ̃",
+   "api_qc": "atæ̃"
+  },
+  {
+   "id": "drole",
+   "mot": "drôle",
+   "rang": 546,
+   "api": "dʁol"
+  },
+  {
+   "id": "difficile",
+   "mot": "difficile",
+   "rang": 547,
+   "api": "difisil",
+   "api_qc": "d͡zɪfɪsɪl"
+  },
+  {
+   "id": "pire",
+   "mot": "pire",
+   "rang": 548,
+   "api": "piʁ",
+   "api_qc": "pɪʁ"
+  },
+  {
+   "id": "peuvent",
+   "mot": "peuvent",
+   "rang": 549,
+   "api": "pœv"
+  },
+  {
+   "id": "sujet",
+   "mot": "sujet",
+   "rang": 550,
+   "api": "syʒɛ",
+   "api_qc": "syʒa"
+  },
+  {
+   "id": "etat",
+   "mot": "état",
+   "rang": 551,
+   "api": "eta",
+   "api_qc": "etɔ"
+  },
+  {
+   "id": "ceci",
+   "mot": "ceci",
+   "rang": 552,
+   "api": "səsi"
+  },
+  {
+   "id": "impossible",
+   "mot": "impossible",
+   "rang": 553,
+   "api": "ɛ̃pɔsibl",
+   "api_qc": "ẽĩ̯pɑɔ̯sɪb"
+  },
+  {
+   "id": "sorte",
+   "mot": "sorte",
+   "rang": 554,
+   "api": "sɔʁt",
+   "api_qc": "sɑɔ̯ʁt"
+  },
+  {
+   "id": "perdre",
+   "mot": "perdre",
+   "rang": 555,
+   "api": "pɛʁdʁ",
+   "api_qc": "paʁd"
+  },
+  {
+   "id": "dollars",
+   "mot": "dollars",
+   "rang": 556,
+   "api": "dɔlaʁ",
+   "api_qc": "dɑɔ̯laʁ"
+  },
+  {
+   "id": "voulu",
+   "mot": "voulu",
+   "rang": 557,
+   "api": "vuly",
+   "api_qc": "vʊly"
+  },
+  {
+   "id": "morte",
+   "mot": "morte",
+   "rang": 558,
+   "api": "mɔʁt",
+   "api_qc": "mɑɔ̯ʁt"
+  },
+  {
+   "id": "ira",
+   "mot": "ira",
+   "rang": 559,
+   "api": "iʁa",
+   "api_qc": "iʁɔ"
+  },
+  {
+   "id": "faisait",
+   "mot": "faisait",
+   "rang": 560,
+   "api": "fɛzɛ",
+   "api_qc": "faza"
+  },
+  {
+   "id": "bizarre",
+   "mot": "bizarre",
+   "rang": 561,
+   "api": "bizaʁ",
+   "api_qc": "bɪzaʁ"
+  },
+  {
+   "id": "oublie",
+   "mot": "oublié",
+   "rang": 562,
+   "api": "ublije",
+   "api_qc": "ublɪje"
+  },
+  {
+   "id": "arretez",
+   "mot": "arrêtez",
+   "rang": 563,
+   "api": "aʁete"
+  },
+  {
+   "id": "ferai",
+   "mot": "ferai",
+   "rang": 564,
+   "api": "fɛʁɛ",
+   "api_qc": "faʁa"
+  },
+  {
+   "id": "serais",
+   "mot": "serais",
+   "rang": 565,
+   "api": "səʁɛ",
+   "api_qc": "səʁa"
+  },
+  {
+   "id": "tot",
+   "mot": "tôt",
+   "rang": 566,
+   "api": "to"
+  },
+  {
+   "id": "inquiete",
+   "mot": "inquiète",
+   "rang": 567,
+   "api": "ɛ̃kjɛt",
+   "api_qc": "ẽĩ̯kjat"
+  },
+  {
+   "id": "payer",
+   "mot": "payer",
+   "rang": 568,
+   "api": "pɛje",
+   "api_qc": "paje"
+  },
+  {
+   "id": "des2",
+   "mot": "dès",
+   "rang": 569,
+   "api": "dɛ",
+   "api_qc": "da"
+  },
+  {
+   "id": "pouvais",
+   "mot": "pouvais",
+   "rang": 570,
+   "api": "puvɛ",
+   "api_qc": "pʊva"
+  },
+  {
+   "id": "reviens",
+   "mot": "reviens",
+   "rang": 571,
+   "api": "ʁəvjɛ̃",
+   "api_qc": "ʁəvjẽĩ̯"
+  },
+  {
+   "id": "chien",
+   "mot": "chien",
+   "rang": 572,
+   "api": "ʃjɛ̃",
+   "api_qc": "ʃjẽĩ̯"
+  },
+  {
+   "id": "prenez",
+   "mot": "prenez",
+   "rang": 573,
+   "api": "pʁəne"
+  },
+  {
+   "id": "pensez",
+   "mot": "pensez",
+   "rang": 574,
+   "api": "pɑ̃se"
+  },
+  {
+   "id": "cafe",
+   "mot": "café",
+   "rang": 575,
+   "api": "kafe"
+  },
+  {
+   "id": "calme",
+   "mot": "calme",
+   "rang": 576,
+   "api": "kalm"
+  },
+  {
+   "id": "cherche",
+   "mot": "cherche",
+   "rang": 577,
+   "api": "ʃɛʁʃ",
+   "api_qc": "ʃaʁʃ"
+  },
+  {
+   "id": "montrer",
+   "mot": "montrer",
+   "rang": 578,
+   "api": "mɔ̃tʁe",
+   "api_qc": "mõũ̯tʁe"
+  },
+  {
+   "id": "parles",
+   "mot": "parles",
+   "rang": 579,
+   "api": "paʁl"
+  },
+  {
+   "id": "photo",
+   "mot": "photo",
+   "rang": 580,
+   "api": "fɔto",
+   "api_qc": "fɑɔ̯to"
+  },
+  {
+   "id": "ferme",
+   "mot": "ferme",
+   "rang": 581,
+   "api": "fɛʁm",
+   "api_qc": "faʁm"
+  },
+  {
+   "id": "problemes",
+   "mot": "problèmes",
+   "rang": 582,
+   "api": "pʁɔblɛm",
+   "api_qc": "pʁɑɔ̯blam"
+  },
+  {
+   "id": "cur",
+   "mot": "cœur",
+   "rang": 583,
+   "api": "kœʁ"
+  },
+  {
+   "id": "surement",
+   "mot": "sûrement",
+   "rang": 584,
+   "api": "syʁmɑ̃",
+   "api_qc": "sʏʁmæ̃"
+  },
+  {
+   "id": "verre",
+   "mot": "verre",
+   "rang": 585,
+   "api": "vɛʁ",
+   "api_qc": "vaʁ"
+  },
+  {
+   "id": "aimes",
+   "mot": "aimes",
+   "rang": 586,
+   "api": "ɛm",
+   "api_qc": "am"
+  },
+  {
+   "id": "devons",
+   "mot": "devons",
+   "rang": 587,
+   "api": "dəvɔ̃",
+   "api_qc": "dəvõũ̯"
+  },
+  {
+   "id": "veulent",
+   "mot": "veulent",
+   "rang": 588,
+   "api": "vøl"
+  },
+  {
+   "id": "doute",
+   "mot": "doute",
+   "rang": 589,
+   "api": "dut",
+   "api_qc": "dʊt"
+  },
+  {
+   "id": "musique",
+   "mot": "musique",
+   "rang": 590,
+   "api": "myzik",
+   "api_qc": "mʏzɪk"
+  },
+  {
+   "id": "courant",
+   "mot": "courant",
+   "rang": 591,
+   "api": "kuʁɑ̃",
+   "api_qc": "kʊʁæ̃"
+  },
+  {
+   "id": "sauf",
+   "mot": "sauf",
+   "rang": 592,
+   "api": "sof"
+  },
+  {
+   "id": "moyen",
+   "mot": "moyen",
+   "rang": 593,
+   "api": "mwajɛ̃",
+   "api_qc": "mwajẽĩ̯"
+  },
+  {
+   "id": "nouvelles",
+   "mot": "nouvelles",
+   "rang": 594,
+   "api": "nuvɛl",
+   "api_qc": "nʊval"
+  },
+  {
+   "id": "avis",
+   "mot": "avis",
+   "rang": 595,
+   "api": "avi"
+  },
+  {
+   "id": "sauver",
+   "mot": "sauver",
+   "rang": 596,
+   "api": "sove"
+  },
+  {
+   "id": "hopital",
+   "mot": "hôpital",
+   "rang": 597,
+   "api": "ɔpital",
+   "api_qc": "ɑɔ̯pɪtal"
+  },
+  {
+   "id": "questions",
+   "mot": "questions",
+   "rang": 598,
+   "api": "kɛstjɔ̃",
+   "api_qc": "kast͡sjõũ̯"
+  },
+  {
+   "id": "meurtre",
+   "mot": "meurtre",
+   "rang": 599,
+   "api": "mœʁtʁ",
+   "api_qc": "mœʁt"
+  },
+  {
+   "id": "serieux",
+   "mot": "sérieux",
+   "rang": 600,
+   "api": "seʁjø"
+  }
+ ]
+}

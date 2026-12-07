@@ -530,9 +530,7 @@ ion-toolbar .chip.star svg{fill:#ffd76a;stroke:#ffd76a}
   <section id="v-motsdici" class="hidden">
     <div class="glass" style="padding:20px"><h3 style="margin:0 0 6px">Mots d'ici</h3><p class="note" style="margin:0">Ta collection de mots et d'expressions du Québec arrive bientôt.</p></div>
   </section>
-  <section id="v-defis" class="hidden">
-    <div class="glass" style="padding:20px"><h3 style="margin:0 0 6px">Défis</h3><p class="note" style="margin:0">Le défi des 600 et les défis entre amis arrivent bientôt.</p></div>
-  </section>
+  <section id="v-defis" class="hidden"><div id="defisBody"></div></section>
 </main>
 </ion-content>
 <ion-footer>
@@ -654,7 +652,7 @@ function render(){
   $('streakN').textContent=liveStreak();$('chipStreak').classList.toggle('off',!doneToday());
   $('starsN').textContent=Object.keys(S.learned).length;
   const d=due().length+dueW().length+dueP().length;$('dueDot').textContent=d;$('dueDot').classList.toggle('hidden',!d);
-  ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings,parcours:()=>{},motsdici:()=>{},defis:()=>{}})[view]()}
+  ({learn:renderLearn,listen:renderListen,review:renderReview,streak:renderStreak,settings:renderSettings,parcours:()=>{},motsdici:()=>{},defis:renderDefis})[view]()}
 
 function renderLearn(){renderHsk().then(renderV3);renderFil();renderStoryCard();renderTexts();renderToday();
   {const D=Object.assign({best:0,today:{}},S.d600||{}),t=D.today&&D.today[dkey()];$('d600P').textContent=t!=null?T("Aujourd'hui {n} · record {b}",{n:t,b:D.best}):T("Record {b} · pas encore joué aujourd'hui",{b:D.best})}
@@ -1521,11 +1519,19 @@ async function startRead(n){const TD=await txData(),t=TD[n-1];if(!t)return;
   else{await hskData();t.lines.forEach(l=>l.zh.split(/(?<=[。！？])/).map(x=>x.replace(/[“”‘’「」]/g,'').trim()).filter(x=>/[㐀-鿿]/.test(x)).forEach(x=>parts.push(x)));}
   mode='read';curRead={n,parts};Q=parts.map((z,i)=>({t:'say',x:{c:'r'+i},z,i}));begin()}
 let curRead=null;
+let MOTS=null;
+async function motsData(){if(!MOTS){try{MOTS=(await (await fetch('mots.json')).json()).mots||[]}catch(e){MOTS=[]}}return MOTS}
+async function renderDefis(){const M=await motsData();
+  $('defisBody').innerHTML=`<div class="glass essc" id="defiCard" style="padding:18px;cursor:pointer"><h3 style="margin:0 0 4px">${T('Défi des 600 mots')}</h3><p class="note" style="margin:0">${T('Dis chaque mot à voix haute, le micro vérifie. Les plus utiles d\'abord.')}</p></div>
+    <p class="note" style="margin:12px 2px 0">${M.length?T('{n} mots au total. Tu les travailles 10 à la fois.',{n:M.length}):T('Les mots arrivent bientôt.')}</p>`;
+  const c=$('defiCard');if(c)c.onclick=()=>{haptic();startDefi600()}}
+async function startDefi600(){const M=await motsData();if(!M.length)return;const batch=M.slice(0,10);
+  mode='defi';curRead={parts:batch.map(w=>w.mot)};Q=batch.map((w,i)=>({t:'say',x:{c:'w'+w.id},z:w.mot,i,api:w.api,api_qc:w.api_qc}));begin()}
 const sayLatin=(q,B)=>{
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean);
   const target=norm(q.z);
-  const draw=(res)=>{B.innerHTML=kind(IC.mic,T('Lecture à voix haute · {i} / {n}',{i:q.i+1,n:curRead.parts.length}))+`<div class="glass saybox"><div class="zh" style="font-size:22px;line-height:1.4">${esc(q.z)}</div>${res||''}</div>
-    <button class="mic" id="rMic" aria-label="${T('Parler')}">${IC.mic}</button><p class="mic-l" id="rMsg">${canSpeak()?T('Touche le micro et lis la phrase.'):T('La reconnaissance vocale n\'est pas disponible ici. Ouvre l\'app sur ton téléphone ou dans Chrome.')}</p>`;
+  const draw=(res)=>{B.innerHTML=kind(IC.mic,T(mode==='defi'?'Défi des 600 · {i} / {n}':'Lecture à voix haute · {i} / {n}',{i:q.i+1,n:curRead.parts.length}))+`<div class="glass saybox"><div class="zh" style="font-size:${mode==='defi'?26:22}px;line-height:1.3">${esc(q.z)}</div>${q.api?`<div class="py" style="font-size:15px;margin:6px 0 0;color:var(--mute)">[${esc(q.api)}]${q.api_qc?' · QC ['+esc(q.api_qc)+']':''}</div>`:''}${res||''}</div>
+    <button class="mic" id="rMic" aria-label="${T('Parler')}">${IC.mic}</button><p class="mic-l" id="rMsg">${canSpeak()?(mode==='defi'?T('Touche le micro et dis le mot.'):T('Touche le micro et lis la phrase.')):T('La reconnaissance vocale n\'est pas disponible ici. Ouvre l\'app sur ton téléphone ou dans Chrome.')}</p>`;
     $('rMic').onclick=go1};
   const go1=async()=>{if(!canSpeak())return;const m=$('rMic');m.classList.add('on');$('rMsg').textContent=T('Je t\'écoute…');let matches=[];
     try{matches=await listen(Math.max(5000,q.z.length*120))}catch(e){matches=[]}m.classList.remove('on');
