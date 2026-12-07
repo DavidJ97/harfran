@@ -1513,12 +1513,14 @@ async function startRead(n){const TD=await txData(),t=TD[n-1];if(!t)return;
 let curRead=null;
 let MOTS=null;
 async function motsData(){if(!MOTS){try{MOTS=(await (await fetch('mots.json')).json()).mots||[]}catch(e){MOTS=[]}}return MOTS}
-async function renderDefis(){const M=await motsData();
-  $('defisBody').innerHTML=`<div class="glass essc" id="defiCard" style="padding:18px;cursor:pointer"><h3 style="margin:0 0 4px">${T('Défi des 600 mots')}</h3><p class="note" style="margin:0">${T('Dis chaque mot à voix haute, le micro vérifie. Les plus utiles d\'abord.')}</p></div>
-    <p class="note" style="margin:12px 2px 0">${M.length?T('{n} mots au total. Tu les travailles 10 à la fois.',{n:M.length}):T('Les mots arrivent bientôt.')}</p>`;
+async function renderDefis(){const M=await motsData();const ok=Object.keys((S.defi&&S.defi.ok)||{}).length;
+  $('defisBody').innerHTML=`<div class="glass essc" id="defiCard" style="padding:18px;cursor:pointer"><h3 style="margin:0 0 4px">${T('Défi des 600 mots')}</h3><p class="note" style="margin:0 0 10px">${T('Dis chaque mot à voix haute, le micro vérifie. Les plus utiles d\'abord.')}</p><div class="meta">${T('Mots réussis')} : ${ok} / ${M.length||600}</div></div>
+    <p class="note" style="margin:12px 2px 0">${M.length?T('Tu les travailles 10 à la fois.'):T('Les mots arrivent bientôt.')}</p>`;
   const c=$('defiCard');if(c)c.onclick=()=>{haptic();startDefi600()}}
-async function startDefi600(){const M=await motsData();if(!M.length)return;const batch=M.slice(0,10);
-  mode='defi';curRead={parts:batch.map(w=>w.mot)};Q=batch.map((w,i)=>({t:'say',x:{c:'w'+w.id},z:w.mot,i,api:w.api,api_qc:w.api_qc}));begin()}
+async function startDefi600(){const M=await motsData();if(!M.length)return;const ok=(S.defi&&S.defi.ok)||{};
+  const batch=M.filter(w=>!ok[w.id]).slice(0,10);
+  if(!batch.length)return modal(`<h3>${T('Bravo !')}</h3><p>${T('Tu as dit les 600 mots. Reviens pour les revoir.')}</p><ion-button expand="block" data-close>${T('Fermer')}</ion-button>`);
+  mode='defi';curRead={parts:batch.map(w=>w.mot)};Q=batch.map((w,i)=>({t:'say',x:{c:'w'+w.id},z:w.mot,i,api:w.api,api_qc:w.api_qc,wid:w.id}));begin()}
 const sayLatin=(q,B)=>{
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean);
   const target=norm(q.z);
@@ -1528,7 +1530,7 @@ const sayLatin=(q,B)=>{
   const go1=async()=>{if(!canSpeak())return;const m=$('rMic');m.classList.add('on');$('rMsg').textContent=T('Je t\'écoute…');let matches=[];
     try{matches=await listen(Math.max(5000,q.z.length*120))}catch(e){matches=[]}m.classList.remove('on');
     let best=null;for(const h of matches){const hw=norm(h),hit=target.filter(w=>hw.includes(w)).length;if(!best||hit>best.hit)best={hw,hit,h}}
-    if(best&&best.hit>=Math.ceil(target.length*0.8)){sfx.ok();haptic('ok');firstOk++;qi++;setTimeout(step,500);draw(`<p style="color:var(--ok);font-weight:600;margin:10px 0 0">${T('Parfait')}</p>`);return}
+    if(best&&best.hit>=Math.ceil(target.length*0.8)){sfx.ok();haptic('ok');firstOk++;qi++;if(mode==='defi'&&q.wid){S.defi=S.defi||{ok:{}};S.defi.ok[q.wid]=1;save()}setTimeout(step,500);draw(`<p style="color:var(--ok);font-weight:600;margin:10px 0 0">${T('Parfait')}</p>`);return}
     sfx.no&&sfx.no();haptic('no');const hw=best?best.hw:[];
     draw(`<div class="sylr">${target.map(w=>`<span class="${hw.includes(w)?'y':'n'}">${esc(w)}</span>`).join(' ')}</div><p class="meta" style="margin:8px 0 0">${best?T('Entendu')+' : '+esc(best.h):T('Je n\'ai rien entendu.')} · ${T('Recommence la phrase.')}</p>`)};
   draw();foot(`<ion-button expand="block" color="light" id="rListen">${IC.vol} ${T('Écouter le modèle')}</ion-button>`);$('rListen').onclick=()=>tts(q.z,.8)};
