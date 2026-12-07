@@ -155,7 +155,7 @@ if not os.path.exists(f"{OUT}/config.js"):
 open(f"{OUT}/lib/pack-lib.js", "w").write("\n".join(open(f).read() for f in PACK.get("lib", [])))
 # PACK : réglages du pack lus à l'exécution (langue de la voix et du micro, sens d'écriture, API).
 PACK_RT = {k: PACK.get(k) for k in ("code", "langue", "voix", "micro", "sens", "api",
-                                    "marque", "slogan", "mascotte", "bulle", "titreOnb", "intro")}
+                                    "marque", "slogan", "mascotte", "bulle", "titreOnb", "intro", "credits")}
 open(f"{OUT}/pack.js", "w").write("const PACK=" + json.dumps(PACK_RT, ensure_ascii=False) + ";\nconst ITEMS="
                                   + json.dumps(items, ensure_ascii=False) + ";\nconst STROKES="
                                   + json.dumps(strokes, ensure_ascii=False, separators=(",", ":")) + ";\n")

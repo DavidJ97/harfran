@@ -512,16 +512,7 @@ ion-toolbar .chip.star svg{fill:#ffd76a;stroke:#ffd76a}
       <div class="li"><div class="l">Effacer la progression<small>Réservé aux parents</small></div><button class="icon-btn" id="resetBtn" style="color:var(--red)" aria-label="Effacer"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </svg></button></div>
     </div>
     <div class="sec">À propos</div>
-    <div class="glass credits">
-      <b>Pandao</b> · version 2.0<br>
-      Ordre des traits : Hanzi Writer (MIT), données Make Me a Hanzi (Arphic Public License).<br>
-      Liste des clés et traductions : chinese-radicals, Nicolas Jaussaud.<br>
-      Enregistrements audio : mp3-chinese-pinyin-sound (domaine public).<br>
-      Vocabulaire HSK : complete-hsk-vocabulary (MIT). Dictionnaire français : CFDICT, Chine-Informations.com (CC BY-SA 3.0). Phrases graduées : hsk-sentences-audio (CC BY-SA 4.0), traductions françaises HSK 1-3 réalisées pour l'app (CC BY-SA 4.0).<br>
-      Formes anciennes : hanzi-glyphs-svg (CC0 ; os oraculaires : Li & Bian, CC BY 4.0). Origines : Make Me a Hanzi. Pinyin : pinyin-pro (MIT).<br>
-      Polices : Inter et Noto Serif SC (SIL Open Font License). Icônes : Lucide (ISC). Mascotte Bao : Fluent Emoji de Microsoft (MIT).<br>
-      Enregistrements : phrases hsk-sentences-audio (CC BY-SA 4.0) ; mots audio-cmn, voix de Yue Tan, Shtooka (CC BY-SA).
-    </div>
+    <div class="glass credits" id="creditsBox"></div>
   </section>
 
   <section id="v-parcours" class="hidden">
@@ -698,6 +689,7 @@ function renderStreak(){
   $('bestN').textContent=S.streak.best;$('frzN').textContent=S.streak.frz;$('daysN').textContent=S.days.length;$('xpN').textContent=S.xp;renderCharts()}
 
 function renderSettings(){renderAcct();
+  {const cb=$('creditsBox');if(cb)cb.innerHTML=`<b>${esc(PACK.marque||'')}</b><br>`+(PACK.credits||[]).map(c=>`${esc(c.nom)}${c.licence?' ('+esc(c.licence)+')':''}`).join('<br>');}
   document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===themePref()));
   document.querySelectorAll('#goalSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.g===S.goal));
